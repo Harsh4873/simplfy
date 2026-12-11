@@ -793,6 +793,22 @@ service cloud.firestore {
       }
     }
 
+    // Personal TAMU credentials belong to one signed-in member, even in a shared vault.
+    match /recall_credentials/{uid} {
+      function ownsCredential() {
+        return hasOwnerMembership()
+          && request.auth.uid == uid
+          && get(membershipPath()).data.status == 'active';
+      }
+
+      allow get, delete: if ownsCredential();
+      allow create, update: if ownsCredential()
+        && request.resource.data.keys().hasOnly(['apiKey'])
+        && request.resource.data.apiKey is string
+        && request.resource.data.apiKey.size() > 0
+        && request.resource.data.apiKey.size() <= 4096;
+    }
+
     // Degree Canvas (MSCS degree planner) --------------------------
     function ownsDegreeData(userId) {
       return canWritePrivateData(userId);
@@ -1149,6 +1165,32 @@ service cloud.firestore {
     match /goals_baselines/{vaultId} {
       allow read: if hasVaultAccess(vaultId);
       allow write: if false;
+    }
+
+    // Cars (swipe deck history) ---------------------------------
+    function isValidCarsHistory() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['schemaVersion', 'history', 'updatedAt', 'updatedAtMs', 'clientId', 'syncedAt'])
+        && data.keys().hasOnly(['schemaVersion', 'history', 'updatedAt', 'updatedAtMs', 'clientId', 'syncedAt'])
+        && data.schemaVersion == 1
+        && data.history is list
+        && data.history.size() <= 500
+        && data.updatedAt is string
+        && data.updatedAtMs is int
+        && data.updatedAtMs > 0
+        && data.clientId is string
+        && data.clientId.size() > 0
+        && data.clientId.size() <= 128
+        && data.syncedAt == request.time;
+    }
+
+    match /users/{userId}/cars/core {
+      allow read: if canReadPrivateData(userId);
+      allow create: if canWritePrivateData(userId) && isValidCarsHistory();
+      allow update: if canWritePrivateData(userId)
+        && isValidCarsHistory()
+        && request.resource.data.updatedAtMs >= resource.data.updatedAtMs;
+      allow delete: if false;
     }
 
     match /{document=**} {
