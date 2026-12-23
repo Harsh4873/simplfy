@@ -4,7 +4,6 @@ import type { Route } from "../app/routes";
 import type { StudioApi } from "../studio/useStudio";
 import { ModuleCard } from "./ModuleCard";
 import { VisualPlate } from "../visuals/VisualPlate";
-import { lessonFromModule } from "../lesson/fromModule";
 import { cx } from "../ui/cx";
 import { ExternalLink } from "../ui/ExternalLink";
 import { textKey } from "../ui/textKey";
@@ -30,28 +29,22 @@ export function ShelfPage({
       .filter((row) => domain === "all" || row.domain === domain);
   }, [api.hits, api.modules, api.query, domain]);
 
-  const open = (module: StudyModule) => {
-    navigate({ name: "shelf", id: module.id });
-  };
-
   const start = (module: StudyModule) => {
     void api.touchLesson(module, "teach");
     navigate({ name: "learn", id: module.id, step: "teach" });
   };
 
   if (selected) {
-    const lesson = lessonFromModule(selected);
     return (
       <div className="page shelf-detail">
         <p className="kicker">
           <button type="button" className="text-btn" onClick={() => navigate({ name: "shelf" })}>
-            ← All plates
+            Back to all topics
           </button>
         </p>
         <header className="lesson-head">
           <p className="kicker">
-            <span className={cx("domain", selected.domain)}>{selected.domain === "tb" ? "TB" : "Stats"}</span>
-            Reference
+            <span className={cx("domain", selected.domain)}>{selected.domain === "tb" ? "TB" : "Statistics"}</span>
           </p>
           <h1>{selected.title}</h1>
           <p className="dek">{selected.dek}</p>
@@ -61,12 +54,7 @@ export function ShelfPage({
             </button>
           </div>
         </header>
-        <aside className="callout analogy">
-          <p className="kicker">Analogy</p>
-          <h2>{lesson.overlay.analogy.title}</h2>
-          <p>{lesson.overlay.analogy.body}</p>
-        </aside>
-        <VisualPlate spec={selected.visual} kicker={`Fig · ${selected.visual.kind.replaceAll("-", " ")}`} />
+        <VisualPlate spec={selected.visual} />
         <div className="story">
           {selected.story.map((para, index) => (
             <p key={textKey(para, index)}>{para}</p>
@@ -95,10 +83,7 @@ export function ShelfPage({
                 ) : (
                   <span>{source.title}</span>
                 )}
-                <span className="muted">
-                  {" "}
-                  — {source.attribution} ({source.license})
-                </span>
+                <span className="muted"> ({source.license})</span>
               </li>
             ))}
           </ul>
@@ -110,11 +95,9 @@ export function ShelfPage({
   return (
     <div className="page">
       <header className="page-head">
-        <p className="kicker">Reference cabinet</p>
-        <h1>Shelf</h1>
+        <h1>All topics</h1>
         <p className="lede">
-          Every bundled plate, as an encyclopedia. Open one to read the dense notes, or start the
-          six-step lesson from there. Type in the header to filter.
+          Pick a topic to start its lesson, or type in the search box to narrow the list.
         </p>
         <div className="chips" role="group" aria-label="Domain">
           {(["all", "stats", "tb"] as const).map((item) => (
@@ -124,15 +107,19 @@ export function ShelfPage({
               className={cx("chip", domain === item && "is-active")}
               onClick={() => setDomain(item)}
             >
-              {item === "all" ? `All · ${api.modules.length}` : item === "stats" ? "Stats" : "TB"}
+              {item === "all" ? `All ${api.modules.length}` : item === "stats" ? "Statistics" : "TB"}
             </button>
           ))}
         </div>
       </header>
-      <p className="hint">{list.length} plate{list.length === 1 ? "" : "s"}</p>
+      {list.length === api.modules.length ? null : (
+        <p className="hint">
+          {list.length} topic{list.length === 1 ? "" : "s"}
+        </p>
+      )}
       <div className="card-grid dense">
         {list.map((module) => (
-          <ModuleCard key={module.id} module={module} onOpen={open} kicker={module.visual.kind.replaceAll("-", " ")} />
+          <ModuleCard key={module.id} module={module} onOpen={start} />
         ))}
       </div>
     </div>

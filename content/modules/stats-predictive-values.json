@@ -17,7 +17,7 @@
     "TB"
   ],
   "story": [
-    "PPV = Se π / (Se π + (1−Sp)(1−π)). NPV = Sp (1−π) / ((1−Se)π + Sp(1−π)). Same Bayes as the Beta–Binomial plate, now with a binary test. If you remember one formula from screening, remember that PPV is not Se.",
+    "PPV = Se π / (Se π + (1−Sp)(1−π)). NPV = Sp (1−π) / ((1−Se)π + Sp(1−π)). Same Bayes as the Beta–Binomial topic, now with a binary test. If you remember one formula from screening, remember that PPV is not Se.",
     "Community TB screening: π might be 1%. Even Sp = 0.99 and Se = 0.90 give PPV ≈ 0.48. Half of positives are false in that arithmetic. Clinic triage with π = 20% using the same test has PPV ≈ 0.96. Prevalence changed the number you should quote, not the cartridge.",
     "Predictive values estimated in a case-control diagnostic study (50% diseased by design) are not the PPV in the field. Either recompute with a local π or sample the target population."
   ],
@@ -129,7 +129,7 @@
       },
       {
         "title": "Policy",
-        "body": "A confirmatory algorithm for T+ is not optional at this π. Quoting Se=90% to the community as if it were PPV is the error this plate exists to prevent."
+        "body": "A confirmatory algorithm for T+ is not optional at this π. Quoting Se=90% to the community as if it were PPV is the error this topic exists to prevent."
       }
     ],
     "takeaway": "Compute expected TP and FP from π, Se, Sp. PPV is their ratio, not the cartridge brochure."
@@ -183,7 +183,7 @@
         "That LR+ includes π"
       ],
       "answer": "That the test’s Se did not change with π; PPV did",
-      "why": "The plate is a prevalence slide, not a worse cartridge.",
+      "why": "The topic is a prevalence slide, not a worse cartridge.",
       "whyWrong": {
         "That Se is PPV": "The opposite lesson.",
         "That NPV equals Se": "No.",

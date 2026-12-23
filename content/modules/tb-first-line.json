@@ -14,17 +14,24 @@
     "rifapentine",
     "first-line"
   ],
-  "tags": ["treatment", "KatG", "InhA", "PncA", "EmbB", "sterilizing"],
+  "tags": [
+    "treatment",
+    "KatG",
+    "InhA",
+    "PncA",
+    "EmbB",
+    "sterilizing"
+  ],
   "story": [
     "Isoniazid is a prodrug. KatG (catalase-peroxidase) activates it; the INH–NAD adduct inhibits InhA and collapses FAS-II mycolate synthesis. It is rapidly cidal against replicating bacilli. katG S315T is the common high-level resistance allele; inhA promoter up-regulation gives lower-level INH resistance and ethionamide cross-resistance.",
-    "Rifampin is the sterilizing rifamycin of the classical backbone (see the rifampin plate). Pyrazinamide is also a prodrug: PncA (pyrazinamidase) yields pyrazinoic acid. Activity is strongly pH-dependent and especially useful in acidic, inflammatory, necrotic lesions. Ethambutol inhibits arabinosyltransferases (EmbCAB, clinically EmbB) and is the companion that protects against resistance while susceptibility is still being proven.",
+    "Rifampin is the sterilizing rifamycin of the classical backbone (see the rifampin topic). Pyrazinamide is also a prodrug: PncA (pyrazinamidase) yields pyrazinoic acid. Activity is strongly pH-dependent and especially useful in acidic, inflammatory, necrotic lesions. Ethambutol inhibits arabinosyltransferases (EmbCAB, clinically EmbB) and is the companion that protects against resistance while susceptibility is still being proven.",
     "Standard DS-TB was 2HRZE/4HR. WHO now also recommends a 4-month regimen of isoniazid, rifapentine, moxifloxacin, and pyrazinamide (HPMZ) for eligible patients. Knowing both is part of not being stuck in 2010."
   ],
   "deepTitle": "Activation, lesions, and what “first-line” hides",
   "deep": [
     "INH and PZA both require bacterial enzymes. Loss-of-function is an easy resistance route: missense in katG, and a long tail of pncA coding and promoter mutations scattered across the gene (no tidy RRDR). That is why pncA needs whole-gene interrogation, not a five-probe cartridge.",
     "EmbB Met306 variants are the common ethambutol story, but ethambutol DST has always been fiddly; WGS catalogues are more honest if you report confidence grades.",
-    "Rifapentine is a longer-half-life rifamycin used in LTBI (3HP) and in the 4-month HPMZ DS-TB regimen. CYP3A4 induction still happens. Moxifloxacin in HPMZ is a first-line drug in that regimen and a second-line drug in RR-TB — the same molecule, different neighbors.",
+    "Rifapentine is a longer-half-life rifamycin used in LTBI (3HP) and in the 4-month HPMZ DS-TB regimen. CYP3A4 induction still happens. Moxifloxacin in HPMZ is a first-line drug in that regimen and a second-line drug in RR-TB, the same molecule, different neighbors.",
     "HIV, pregnancy, and extensive disease still force regimen thinking beyond a mnemonic. PZA is often used in TB meningitis; EMB’s optic neuropathy is the monitoring tax.",
     "WHO writes the 4-month regimen as 2HPMZ/2HPM (PZA for two months). CDC/IDSA 2025 uses the same skeleton as 2HPZM/2HPM. Letter order differs; the drugs do not. Do not confuse the P (rifapentine) with pretomanid."
   ],
@@ -32,24 +39,111 @@
     "kind": "mechanism-map",
     "caption": "Four classical first-line agents as arrows onto envelope and information machinery. Prodrugs are marked by their activating enzyme.",
     "nodes": [
-      { "id": "inh", "label": "INH", "group": "drug", "x": 10, "y": 22, "sub": "prodrug" },
-      { "id": "katg", "label": "KatG", "group": "enzyme", "x": 28, "y": 22, "sub": "activation" },
-      { "id": "inha", "label": "InhA / FAS-II", "group": "target", "x": 50, "y": 22, "sub": "mycolate" },
-      { "id": "rif", "label": "RIF", "group": "drug", "x": 10, "y": 50 },
-      { "id": "rpob", "label": "RpoB", "group": "target", "x": 50, "y": 50, "sub": "RNAP β" },
-      { "id": "pza", "label": "PZA", "group": "drug", "x": 10, "y": 78, "sub": "prodrug" },
-      { "id": "pnca", "label": "PncA", "group": "enzyme", "x": 28, "y": 78, "sub": "activation" },
-      { "id": "poa", "label": "POA / CoA stress", "group": "target", "x": 50, "y": 78, "sub": "acid pH" },
-      { "id": "emb", "label": "EMB", "group": "drug", "x": 72, "y": 50 },
-      { "id": "embb", "label": "EmbCAB", "group": "target", "x": 90, "y": 50, "sub": "AG" }
+      {
+        "id": "inh",
+        "label": "INH",
+        "group": "drug",
+        "x": 10,
+        "y": 22,
+        "sub": "prodrug"
+      },
+      {
+        "id": "katg",
+        "label": "KatG",
+        "group": "enzyme",
+        "x": 28,
+        "y": 22,
+        "sub": "activation"
+      },
+      {
+        "id": "inha",
+        "label": "InhA / FAS-II",
+        "group": "target",
+        "x": 50,
+        "y": 22,
+        "sub": "mycolate"
+      },
+      {
+        "id": "rif",
+        "label": "RIF",
+        "group": "drug",
+        "x": 10,
+        "y": 50
+      },
+      {
+        "id": "rpob",
+        "label": "RpoB",
+        "group": "target",
+        "x": 50,
+        "y": 50,
+        "sub": "RNAP β"
+      },
+      {
+        "id": "pza",
+        "label": "PZA",
+        "group": "drug",
+        "x": 10,
+        "y": 78,
+        "sub": "prodrug"
+      },
+      {
+        "id": "pnca",
+        "label": "PncA",
+        "group": "enzyme",
+        "x": 28,
+        "y": 78,
+        "sub": "activation"
+      },
+      {
+        "id": "poa",
+        "label": "POA / CoA stress",
+        "group": "target",
+        "x": 50,
+        "y": 78,
+        "sub": "acid pH"
+      },
+      {
+        "id": "emb",
+        "label": "EMB",
+        "group": "drug",
+        "x": 72,
+        "y": 50
+      },
+      {
+        "id": "embb",
+        "label": "EmbCAB",
+        "group": "target",
+        "x": 90,
+        "y": 50,
+        "sub": "AG"
+      }
     ],
     "edges": [
-      { "from": "inh", "to": "katg" },
-      { "from": "katg", "to": "inha", "label": "INH–NAD" },
-      { "from": "rif", "to": "rpob" },
-      { "from": "pza", "to": "pnca" },
-      { "from": "pnca", "to": "poa" },
-      { "from": "emb", "to": "embb" }
+      {
+        "from": "inh",
+        "to": "katg"
+      },
+      {
+        "from": "katg",
+        "to": "inha",
+        "label": "INH–NAD"
+      },
+      {
+        "from": "rif",
+        "to": "rpob"
+      },
+      {
+        "from": "pza",
+        "to": "pnca"
+      },
+      {
+        "from": "pnca",
+        "to": "poa"
+      },
+      {
+        "from": "emb",
+        "to": "embb"
+      }
     ]
   },
   "sources": [
@@ -66,7 +160,14 @@
       "license": "CC BY-SA 4.0"
     }
   ],
-  "related": ["tb-rifampin", "tb-isoniazid", "tb-pyrazinamide", "tb-ethambutol", "tb-hrze", "tb-hpzm"],
+  "related": [
+    "tb-rifampin",
+    "tb-isoniazid",
+    "tb-pyrazinamide",
+    "tb-ethambutol",
+    "tb-hrze",
+    "tb-hpzm"
+  ],
   "example": {
     "title": "Low-level INH resistance and ethionamide",
     "setup": "WGS: inhA c-15t promoter mutation, katG wild type. Phenotypic INH MIC is 0.25 µg/mL (above the 0.1 critical concentration, below high-level). The team wants to know about ethionamide.",

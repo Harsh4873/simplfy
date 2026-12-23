@@ -1,7 +1,7 @@
 {
   "id": "tb-hr-tb",
   "title": "Isoniazid-resistant, rifampin-susceptible TB",
-  "dek": "Hr-TB is not MDR. WHO: 6 months of rifampin, ethambutol, pyrazinamide, and levofloxacin. Do not add INH as theatre, and do not escalate to BPaLM without RR.",
+  "dek": "Hr-TB is not MDR. WHO: 6 months of rifampin, ethambutol, pyrazinamide, and levofloxacin. Do not add INH for show, and do not escalate to BPaLM without RR.",
   "domain": "tb",
   "aliases": [
     "Hr-TB",
@@ -19,7 +19,7 @@
   ],
   "story": [
     "Hr-TB means isoniazid resistance with preserved rifampin. It is commoner than programmes admit because INH DST is not on the Xpert cartridge. katG S315T versus inhA promoter changes whether high-dose INH or ETH could ever have counted; for the WHO 6-month Hr regimen they mostly do not have to.",
-    "WHO recommends 6 months of RIF, EMB, PZA, plus levofloxacin (6REZ-Lfx) for Hr-TB. INH is omitted. Duration is not 2HRZE/4HR with a shrug. If FQ cannot be used, longer REZ-type constructs exist in the handbook — inferior, not imaginary.",
+    "WHO recommends 6 months of RIF, EMB, PZA, plus levofloxacin (6REZ-Lfx) for Hr-TB. INH is omitted. Duration is not 2HRZE/4HR with a shrug. If FQ cannot be used, longer REZ-type constructs exist in the handbook, inferior, not imaginary.",
     "If the “Hr” call was really a missed RR (Xpert false S, I491F), you have been treating MDR with a FQ-augmented DS backbone. Discordant RIF NAAT/phenotype is a reason to sequence rpoB fully before celebrating a simple Hr regimen."
   ],
   "deepTitle": "Finding Hr-TB in a RIF-first world",
@@ -27,7 +27,7 @@
     "LPAs (MTBDRplus), tNGS, and WGS find katG/inhA while Xpert only watched rpoB. Programmes that skip INH genotyping will misfile Hr as DS.",
     "High-dose INH does not rescue S315T. inhA-only strains are the historical high-dose INH story; WHO’s 6REZ-Lfx simply sidesteps INH.",
     "Do not use moxifloxacin-containing HPMZ for known Hr without thinking: you may still want a FQ, but the H in HPMZ is dead.",
-    "Contacts of Hr-TB: TPT is not 6Lfx (that is for RR/MDR contacts). INH-based TPT is misbuilt; rifamycin TPT (4R/3HR) is the logical DS-minus-INH idea — NTP-specific."
+    "Contacts of Hr-TB: TPT is not 6Lfx (that is for RR/MDR contacts). INH-based TPT is misbuilt; rifamycin TPT (4R/3HR) is the logical DS-minus-INH idea, NTP-specific."
   ],
   "visual": {
     "kind": "mutation-grid",
@@ -79,7 +79,7 @@
     },
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     }

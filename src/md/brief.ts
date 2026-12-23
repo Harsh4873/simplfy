@@ -274,20 +274,24 @@ export function inventTitle(stripped: string, hits: NamedHit[]): string {
   if (count && names.length === 1) return `${prettyCount(Number(count[1]))} LRT workbooks: ${names[0]}`;
   if (count) return `${prettyCount(Number(count[1]))} LRT workbooks`;
 
+  const top = stripped.match(/^\s{0,3}#{1,6}\s+(.+?)\s*#*$/m);
+  if (top) return tidyHeading(top[1]).slice(0, 90);
+
   const bold = stripped.match(/\*\*([^*]{6,80})\*\*/);
   if (bold) return tidyHeading(bold[1]).slice(0, 72);
 
   const plain = stripped.replace(/\*\*/g, "").trim();
-  const sentence = plain.split(/(?<=[.!?])\s+/)[0] ?? "Field note";
+  const sentence = plain.split(/(?<=[.!?])\s+/)[0] ?? "Untitled notes";
   const title = tidyHeading(sentence);
-  return title.length > 72 ? `${title.slice(0, 69)}…` : title || "Field note";
+  return title.length > 72 ? `${title.slice(0, 69)}…` : title || "Untitled notes";
 }
 
 export function inventDek(stripped: string, hits: NamedHit[]): string {
   const contrasts = [...new Set(hits.map((hit) => hit.contrast).filter(Boolean))].slice(0, 3);
-  if (contrasts.length) return `Named hits across ${contrasts.join(", ")}. Original dump kept in this browser.`;
-  const first = stripped.replace(/\*\*/g, "").split(/(?<=[.!?])\s+/).find(Boolean);
-  return first ? first.slice(0, 220) : "Local field note, stored only in this browser.";
+  if (contrasts.length) return `Results for ${contrasts.join(", ")}.`;
+  const body = stripped.replace(/^\s{0,3}#{1,6}\s.*$/gm, "").replace(/^\s*(?:[-*+]|\d+[.)])\s+/gm, "").replace(/\*\*/g, "").trim();
+  const first = body.split(/(?<=[.!?])\s+|\n{2,}/).find(Boolean);
+  return first ? first.replace(/\s+/g, " ").slice(0, 220) : "";
 }
 
 export function headingForParagraph(para: string): string | undefined {

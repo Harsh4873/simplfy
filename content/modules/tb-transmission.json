@@ -25,7 +25,7 @@
   "deepTitle": "Infection control is applied physics",
   "deep": [
     "Airborne precautions (N95/FFP2, negative pressure or at least ventilation, source control) until the person is on effective therapy and meeting programme criteria. RR-TB does not change droplet size; it changes the cost of a missed quantum.",
-    "Sputum smear conversion is a rough infectiousness biomarker; culture conversion is slower. NAAT can stay positive on dead DNA — do not keep someone isolated forever because Ultra is still trace.",
+    "Sputum smear conversion is a rough infectiousness biomarker; culture conversion is slower. NAAT can stay positive on dead DNA, do not keep someone isolated forever because Ultra is still trace.",
     "Household contact yield is highest in the first year. That is why contact investigation is time-sensitive and why TPT belongs next to the index’s sputum cup.",
     "Outdoor vs indoor, choir vs brief hallway pass: dose is time × quanta × inhalation. A 10-minute triage encounter with a 3+ cavity is not a zero."
   ],
@@ -107,7 +107,7 @@
   "sources": [
     {
       "title": "CDC Core Curriculum — transmission and infection control",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },

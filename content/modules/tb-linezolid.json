@@ -1,7 +1,7 @@
 {
   "id": "tb-linezolid",
   "title": "Linezolid",
-  "dek": "Oxazolidinone, 50S PTC, Group A. WHO BPaLM dose 600 mg daily. Myelosuppression and neuropathy limit duration. rplC/rrl resistance is still uncommon — toxicity is not.",
+  "dek": "Oxazolidinone, 50S PTC, Group A. WHO BPaLM dose 600 mg daily. Myelosuppression and neuropathy limit duration. rplC/rrl resistance is still uncommon, toxicity is not.",
   "domain": "tb",
   "aliases": [
     "LZD",
@@ -20,7 +20,7 @@
   "story": [
     "Linezolid is a protein-synthesis inhibitor that became Group A because it is bactericidal against Mtb and because Nix/ZeNix/PRACTECAL needed a third (or fourth) solid drug. WHO dose inside BPaLM/BPaL is 600 mg once daily, not the 1200 mg Nix-TB start as routine. Some 9-month recipes use 600 mg then step down.",
     "Mitochondrial toxicity in the host looks like the bacterial mechanism: marrow suppression (watch FBC), peripheral and optic neuropathy, lactic acidosis rarely. TDM (trough <2 µg/mL in some US expert practice) is how you keep the drug for 26 weeks.",
-    "Resistance genes rplC/rrl are sparse in surveys — for now. A WT ribosome does not mean you get to ignore the platelet count. SSRIs and LZD risk serotonin syndrome — a med-rec issue, not a BAM issue."
+    "Resistance genes rplC/rrl are sparse in surveys, for now. A WT ribosome does not mean you get to ignore the platelet count. SSRIs and LZD risk serotonin syndrome, a med-rec issue, not a BAM issue."
   ],
   "deepTitle": "Duration vs dose",
   "deep": [

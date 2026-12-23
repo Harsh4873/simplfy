@@ -23,10 +23,10 @@
   ],
   "deepTitle": "Contrasts, aliasing, and GLMs on a design",
   "deep": [
-    "Main-effect contrast for a two-level factor: average of Y at + minus average at −, over the other factors. Interaction contrast: half the difference of those simple effects. In a balanced 2^2 these are orthogonal — SEs share σ²/n_cell geometry.",
+    "Main-effect contrast for a two-level factor: average of Y at + minus average at −, over the other factors. Interaction contrast: half the difference of those simple effects. In a balanced 2^2 these are orthogonal, SEs share σ²/n_cell geometry.",
     "Fractional factorials alias higher-order interactions with mains. That is a designed bet that some interactions are negligible. Write the alias structure; do not treat a 2^{k−p} as a full 2^k.",
     "Analysis: OLS or a GLM with dummy/coding for factors, plus the products for interactions. Blocking and randomisation still apply: randomise run order, block by day. A designed X matrix does not make ε spherical if drift exists.",
-    "In observational genomics, “factorial” is sometimes used loosely for a cross-tab of lineage × HIV. That is not a designed factorial; interactions are still scientifically real, but identification is the causal plates, not NIST’s run table."
+    "In observational genomics, “factorial” is sometimes used loosely for a cross-tab of lineage × HIV. That is not a designed factorial; interactions are still scientifically real, but identification is the causal topics, not NIST’s run table."
   ],
   "formulas": [
     {
@@ -115,7 +115,7 @@
     "steps": [
       {
         "title": "Simple effects of medium",
-        "body": "For drug1, medium shift +0.1. For drug2, +0.8. Interaction contrast 0.7 on the log scale — a big deal, not a nuisance."
+        "body": "For drug1, medium shift +0.1. For drug2, +0.8. Interaction contrast 0.7 on the log scale, a big deal, not a nuisance."
       },
       {
         "title": "OFAT trap",

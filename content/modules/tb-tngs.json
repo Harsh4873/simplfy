@@ -18,7 +18,7 @@
     "DST"
   ],
   "story": [
-    "Targeted NGS (tNGS) sequences a panel of resistance-associated genes/loci — typically rpoB (whole or RRDR+), katG, inhA, pncA, embB, gyrA/B, rrs/eis, Rv0678, atpE, rplC/rrl, ddn/fbi — directly from clinical specimens. WHO has a path for tNGS as a follow-on DST after RR-TB is found, and increasingly as a broader WRD class when products meet evaluation bars.",
+    "Targeted NGS (tNGS) sequences a panel of resistance-associated genes/loci, typically rpoB (whole or RRDR+), katG, inhA, pncA, embB, gyrA/B, rrs/eis, Rv0678, atpE, rplC/rrl, ddn/fbi, directly from clinical specimens. WHO has a path for tNGS as a follow-on DST after RR-TB is found, and increasingly as a broader WRD class when products meet evaluation bars.",
     "The selling point versus Xpert is breadth plus allele fraction. The selling point versus WGS-from-culture is time. The failure modes are amplicon dropout (lineage SNPs under primers), incomplete pncA/Rv0678 coverage, and calling phylogenetic SNPs as resistance.",
     "A tNGS report that says “embB mutation detected” without the amino-acid change, grade, AF, and depth is not a result. Same discipline as WGS."
   ],
@@ -115,7 +115,7 @@
     },
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     }

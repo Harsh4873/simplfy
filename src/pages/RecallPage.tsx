@@ -25,7 +25,7 @@ function cardAnswer(api: StudioApi, card: RecallCard): { title: string; answer: 
     return { title: label, answer: card.answer, why: "" };
   }
   const module = api.byId.get(card.moduleId);
-  if (!module) return { title: "Unknown plate", answer: "This plate is no longer in the catalogue.", why: "" };
+  if (!module) return { title: "Unknown topic", answer: "This topic is no longer available.", why: "" };
   if (card.checkId === "say-back") {
     const overlay = lessonFromModule(module).overlay;
     return { title: module.title, answer: overlay.sayBackModel, why: overlay.sayBackPrompt };
@@ -33,7 +33,7 @@ function cardAnswer(api: StudioApi, card: RecallCard): { title: string; answer: 
   const item = module.check.find((row) => row.id === card.checkId);
   return {
     title: module.title,
-    answer: item?.answer ?? "Answer missing.",
+    answer: item?.answer ?? "There’s no answer saved for this question.",
     why: item?.why ?? "",
   };
 }
@@ -89,21 +89,25 @@ export function RecallPage({
   if (!card || !face) {
     return (
       <div className="page">
-        <p className="kicker">Quizlet-style deck{scopeLabel ? ` · ${scopeLabel}` : ""}</p>
-        <h1>{scopeLabel ? `${scopeLabel} is empty` : "Deck empty"}</h1>
+        <h1>{scopeLabel ? currentNote ? `No flashcards left in ${scopeLabel}` : `No flashcards in ${scopeLabel} yet` : "No flashcards yet"}</h1>
         <p className="lede">
           {currentNote
-            ? "This dump needs headings, Abstract/Introduction sections, or longer paragraphs before we can cut flip cards."
+            ? "If you’ve been through them all, start again with the full set. Notes without headings or full paragraphs don’t make any."
             : currentClass
-              ? "Drop an update folder into this class, add a PDF, or paste markdown. We cut recall cards from those notes."
-              : "Paste a markdown dump, drop a PDF, drop a class pack, or miss a catalogue check. Then flip here."}
+              ? "Add files to this class and they become flashcards."
+              : "Miss a practice question or add your own notes, and the cards show up here."}
         </p>
+        {currentNote ? (
+          <button type="button" className="solid" onClick={() => void api.restoreDeck(currentNote.id)}>
+            Start again
+          </button>
+        ) : null}{" "}
         <button
           type="button"
-          className="solid"
+          className={currentNote ? "ghost" : "solid"}
           onClick={() => navigate(currentNote ? libraryNoteRoute(currentNote.id, currentNote.collectionId) : { name: "desk" })}
         >
-          {currentNote ? "Open source" : "Open Sources"}
+          {currentNote ? "Open the notes" : "Add your own notes"}
         </button>
       </div>
     );
@@ -113,12 +117,12 @@ export function RecallPage({
 
   return (
     <div className="page recall-page">
+      <h1>Flashcards</h1>
       <p className="kicker">
-        Recall{scopeLabel ? ` · ${scopeLabel}` : ""} · {index + 1} / {cards.length}
+        {scopeLabel ? `${scopeLabel}: ` : ""}card {index + 1} of {cards.length}
       </p>
-      <h1>Flip until it sticks</h1>
       {hasDeckTabs ? (
-        <div className="chips" role="tablist" aria-label="Recall by deck" onKeyDown={onTabListKeyDown}>
+        <div className="chips" role="tablist" aria-label="Decks" onKeyDown={onTabListKeyDown}>
           <button
             id="recall-tab-all"
             type="button"
@@ -165,8 +169,7 @@ export function RecallPage({
       ) : null}
       <div id={hasDeckTabs ? "recall-panel" : undefined} role={hasDeckTabs ? "tabpanel" : undefined} aria-labelledby={selectedTabId}>
       <p className="lede">
-        Front is the prompt. Back is the answer you should be able to say. “Still shaky” keeps the
-        card and bumps the miss count. “Knew it” takes it off the deck.
+        Try to answer before you flip. “Knew it” takes the card out of the set. “Not yet” keeps it.
       </p>
       <button
         type="button"
@@ -175,7 +178,7 @@ export function RecallPage({
         aria-pressed={flipped}
       >
         <p className="kicker">
-          {card.kind} · {face.title} · missed {card.misses}×
+          {face.title}{card.misses > 0 ? `, missed ${card.misses} ${card.misses === 1 ? "time" : "times"}` : ""}
         </p>
         {flipped ? (
           <>
@@ -214,7 +217,7 @@ export function RecallPage({
             void api.bumpRecall(card.id);
           }}
         >
-          Still shaky
+          Not yet
         </button>
         <button
           type="button"
@@ -229,7 +232,7 @@ export function RecallPage({
             if (module) navigate({ name: "learn", id: module.id, step: "teach" });
           }}
         >
-          {card.noteId ? "Open source" : "Open lesson"}
+          {card.noteId ? "Open the notes" : "Open the lesson"}
         </button>
       </div>
       </div>

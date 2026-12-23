@@ -75,7 +75,7 @@
     },
     {
       "title": "CDC/IDSA 2025 DR-TB overlay",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -104,7 +104,7 @@
       },
       {
         "title": "BDLLfxC then drop Lfx",
-        "body": "BDLC (BDQ, DLM, LZD, CFZ) — but LZD is failing clinically."
+        "body": "BDLC (BDQ, DLM, LZD, CFZ), but LZD is failing clinically."
       },
       {
         "title": "Individualise from groups",

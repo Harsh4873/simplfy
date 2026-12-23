@@ -1,6 +1,6 @@
 {
   "id": "stats-mcmc",
-  "title": "MCMC without theatre",
+  "title": "MCMC in practice",
   "dek": "Markov chain Monte Carlo draws from a posterior by simulating a Markov chain whose stationary law is p(θ | y). Diagnostics are part of the result; pretty traces are not a posterior.",
   "domain": "stats",
   "aliases": [
@@ -153,7 +153,7 @@
       },
       {
         "title": "What to print",
-        "body": "R̂ and ESS for the functionals in the abstract, plus a sentence that the two coefficients are not separately identified. A pretty density of β_snp alone is theatre."
+        "body": "R̂ and ESS for the functionals in the abstract, plus a sentence that the two coefficients are not separately identified. A pretty density of β_snp alone means little."
       }
     ],
     "takeaway": "MCMC estimates the posterior you wrote. If that posterior is a ridge, the honest output is a ridge."
@@ -198,7 +198,7 @@
     {
       "id": "mcmc-figure",
       "kind": "figure",
-      "prompt": "On the MCMC flow plate, why does “posterior summaries” sit behind a diagnostics node?",
+      "prompt": "On the MCMC figure, why does “posterior summaries” sit behind a diagnostics node?",
       "figureHint": "R̂, ESS, traps before summaries.",
       "choices": [
         "Because traces are the scientific estimand",
@@ -207,7 +207,7 @@
         "Because ESS must equal n, the sample size of y"
       ],
       "answer": "Because a histogram of unmixed draws is not yet a trustworthy estimate of p(θ|y)",
-      "why": "The plate’s whole point: computation, then argument for mixing, then numbers in the paper.",
+      "why": "The topic’s whole point: computation, then argument for mixing, then numbers in the paper.",
       "whyWrong": {
         "Because traces are the scientific estimand": "θ is.",
         "Because Metropolis forbids summaries": "No.",

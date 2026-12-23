@@ -9,7 +9,7 @@ const SYNC_LABELS = {
   syncing: "Syncing",
   synced: "Synced",
   offline: "Offline",
-  "signed-out": "Sign in",
+  "signed-out": "Saved here",
   "action-needed": "Sync issue",
 } as const;
 
@@ -74,14 +74,13 @@ export function TopBar({
 
   const openRow = (index: number) => {
     if (!trimmed) return;
-    if (index <= 0) {
-      void api.touchPapers(trimmed);
+    const hit = hits[index];
+    if (!hit) {
+      void api.touchPapers(trimmed, `Papers about ${trimmed}`);
       api.setQuery("");
       navigate({ name: "papers", q: trimmed });
       return;
     }
-    const hit = hits[index - 1];
-    if (!hit) return;
     api.setQuery("");
     if (hit.kind === "module") {
       void api.touchLesson(hit.module, "teach");
@@ -102,8 +101,7 @@ export function TopBar({
 
   const optionId = (index: number) => {
     if (!rowCount) return undefined;
-    if (index <= 0) return "search-opt-lookup";
-    const hit = hits[index - 1];
+    const hit = hits[index];
     if (!hit) return "search-opt-lookup";
     return hit.kind === "module" ? `search-opt-m-${hit.module.id}` : `search-opt-l-${hit.item.id}`;
   };
@@ -130,14 +128,14 @@ export function TopBar({
 
   const nav: { route: Route; label: string; match: boolean }[] = [
     { route: { name: "home" }, label: "Home", match: route.name === "home" },
-    { route: { name: "desk" }, label: "Sources", match: isSourcesRoute(route) },
+    { route: { name: "desk" }, label: "My material", match: isSourcesRoute(route) },
     {
       route: learnRoute,
-      label: "Learn",
+      label: "Lesson",
       match: route.name === "learn",
     },
-    { route: { name: "shelf" }, label: "Shelf", match: route.name === "shelf" },
-    { route: { name: "recall" }, label: "Recall", match: route.name === "recall" },
+    { route: { name: "shelf" }, label: "All topics", match: route.name === "shelf" },
+    { route: { name: "recall" }, label: "Flashcards", match: route.name === "recall" },
   ];
 
   return (
@@ -169,7 +167,6 @@ export function TopBar({
         </svg>
         <span>
           <span className="wordmark">Simplfy</span>
-          <span className="edition">study buddy</span>
         </span>
       </button>
       <nav className="nav" aria-label="Primary">
@@ -184,10 +181,10 @@ export function TopBar({
             }}
           >
             {item.label}
-            {item.label === "Sources" && sourceCount ? (
+            {item.label === "My material" && sourceCount ? (
               <span className="badge quiet">{sourceCount}</span>
             ) : null}
-            {item.label === "Recall" && api.recall.length ? (
+            {item.label === "Flashcards" && api.recall.length ? (
               <span className="badge">{api.recall.length}</span>
             ) : null}
           </a>
@@ -195,7 +192,7 @@ export function TopBar({
       </nav>
       <div className="search-inline" ref={searchRootRef}>
         <label className="search-label" htmlFor="studio-search">
-          Name a term
+          Search
         </label>
         <div className="search-row">
           <input
@@ -238,7 +235,7 @@ export function TopBar({
                 openRow(Math.min(activeRef.current, Math.max(rowCount - 1, 0)));
               }
             }}
-            placeholder="TnSeq, prpD, CLT…"
+            placeholder="Search topics"
             autoComplete="off"
             role="combobox"
             aria-autocomplete="list"
@@ -255,25 +252,7 @@ export function TopBar({
               pointerInResultsRef.current = true;
             }}
           >
-            <ul id="studio-search-list" role="listbox" aria-label="Search hits">
-              <li role="presentation">
-                <button
-                  type="button"
-                  role="option"
-                  id="search-opt-lookup"
-                  tabIndex={-1}
-                  aria-selected={shown === 0}
-                  className={cx("hit", shown === 0 && "is-active")}
-                  onMouseEnter={() => {
-                    activeRef.current = 0;
-                    setActive(0);
-                  }}
-                  onClick={() => openRow(0)}
-                >
-                  <span className="domain library">Papers</span>
-                  <span className="hit-title">Look up {trimmed}</span>
-                </button>
-              </li>
+            <ul id="studio-search-list" role="listbox" aria-label="Search results">
               {hits.map((hit, index) =>
                 hit.kind === "module" ? (
                   <li key={`m-${hit.module.id}`} role="presentation">
@@ -282,15 +261,15 @@ export function TopBar({
                       role="option"
                       id={`search-opt-m-${hit.module.id}`}
                       tabIndex={-1}
-                      aria-selected={shown === index + 1}
-                      className={cx("hit", shown === index + 1 && "is-active")}
+                      aria-selected={shown === index}
+                      className={cx("hit", shown === index && "is-active")}
                       onMouseEnter={() => {
-                        activeRef.current = index + 1;
-                        setActive(index + 1);
+                        activeRef.current = index;
+                        setActive(index);
                       }}
-                      onClick={() => openRow(index + 1)}
+                      onClick={() => openRow(index)}
                     >
-                      <span className={cx("domain", hit.module.domain)}>{hit.module.domain === "tb" ? "TB" : "Stats"}</span>
+                      <span className={cx("domain", hit.module.domain)}>{hit.module.domain === "tb" ? "TB" : "Statistics"}</span>
                       <span className="hit-title">{hit.module.title}</span>
                     </button>
                   </li>
@@ -301,22 +280,40 @@ export function TopBar({
                       role="option"
                       id={`search-opt-l-${hit.item.id}`}
                       tabIndex={-1}
-                      aria-selected={shown === index + 1}
-                      className={cx("hit", shown === index + 1 && "is-active")}
+                      aria-selected={shown === index}
+                      className={cx("hit", shown === index && "is-active")}
                       onMouseEnter={() => {
-                        activeRef.current = index + 1;
-                        setActive(index + 1);
+                        activeRef.current = index;
+                        setActive(index);
                       }}
-                      onClick={() => openRow(index + 1)}
+                      onClick={() => openRow(index)}
                     >
-                      <span className="domain library">Local</span>
+                      <span className="domain library">Yours</span>
                       <span className="hit-title">{hit.item.name}</span>
                     </button>
                   </li>
                 ),
               )}
+              <li role="presentation">
+                <button
+                  type="button"
+                  role="option"
+                  id="search-opt-lookup"
+                  tabIndex={-1}
+                  aria-selected={shown === hits.length}
+                  className={cx("hit", shown === hits.length && "is-active")}
+                  onMouseEnter={() => {
+                    activeRef.current = hits.length;
+                    setActive(hits.length);
+                  }}
+                  onClick={() => openRow(hits.length)}
+                >
+                  <span className="domain library">Papers</span>
+                  <span className="hit-title">Papers about {trimmed}</span>
+                </button>
+              </li>
             </ul>
-            {hits.length === 0 ? <p className="hint">No plates for that term.</p> : null}
+            {hits.length === 0 ? <p className="hint">No lessons match.</p> : null}
           </div>
         ) : null}
       </div>
@@ -327,11 +324,11 @@ export function TopBar({
             {SYNC_LABELS[api.sync.status]}
           </summary>
           <div className="sync-popover">
-            <strong>{api.sync.user ? "Private cloud sync" : "Sync this study desk"}</strong>
+            <strong>{api.sync.user ? "Synced" : "Saved in this browser"}</strong>
             {api.sync.user ? (
               <p>{api.sync.user.displayName || api.sync.user.email || "Signed in with Google"}</p>
             ) : null}
-            <p>{api.sync.message || "Sources, classes, canvases, recall cards, and your resume point are up to date."}</p>
+            <p>{api.sync.message || (api.sync.user ? "Your material and flashcards are up to date." : "Your notes, flashcards and place stay in this browser. Sync is only set up for the site owner.")}</p>
             {api.sync.user ? (
               <button
                 type="button"
@@ -339,7 +336,7 @@ export function TopBar({
                 disabled={api.sync.signingOut}
                 onClick={() => {
                   const confirmed = window.confirm(
-                    "Sign out of Simplfy on this device? Simplfy will finish syncing, then remove the synced study desk here. Other signed-in devices keep the synced copy. Files and oversized notes that never reached the cloud stay on this device.",
+                    "Sign out on this device? Your synced material is removed here and stays on your other devices.",
                   );
                   if (confirmed) void api.sync.signOut();
                 }}
@@ -347,8 +344,8 @@ export function TopBar({
                 {api.sync.signingOut ? "Finishing sync…" : "Sign out"}
               </button>
             ) : (
-              <button type="button" className="solid" onClick={() => void api.sync.signIn()}>
-                Sign in with Google
+              <button type="button" className="ghost" onClick={() => void api.sync.signIn()}>
+                Owner sign-in
               </button>
             )}
           </div>

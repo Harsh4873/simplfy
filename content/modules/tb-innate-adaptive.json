@@ -21,22 +21,52 @@
     "Adaptive immunity is the slow, clonally selected layer: CD4 T cells polarised toward a Th1 IFN-γ programme, CD8 T cells, and B-cell responses whose role in human TB is still not a WRD. IFN-γ and TNF returning to the macrophage are how a granuloma becomes a structured lesion rather than an abscess of neutrophils alone. Mendelian defects in the IL-12/IFN-γ axis are the human knockout proof; HIV is the common acquired phenocopy.",
     "Mtb is not a toxin producer waiting to be opsonised in blood. It is an intracellular organism that arrests phagosome maturation, accesses the cytosol via ESX-1, and persists in necrotic debris. Vaccine and TPT conversations sit on this two-layer picture: BCG and “trained immunity” argue about the innate layer; IGRA conversion argues about the adaptive layer. Neither test is a CFU."
   ],
-  "deepTitle": "Why the split still earns a plate",
+  "deepTitle": "Why the split still earns a topic",
   "deep": [
     "Timing: innate programmes start at first contact. Detectable IFN-γ responses to RD1 antigens take weeks. A negative IGRA in the first fortnight after exposure is not a sterilising-innate certificate.",
     "Neutrophils: abundant in progressive human disease and in some mouse models; they can be host-protective or tissue-destructive depending on the lesion. They are innate. They are not a reason to skip CD4 counts in HIV.",
     "Antibodies: measurable, sometimes correlated, not a WHO diagnostic for disease. Do not replace sputum NAAT with an IgG.",
-    "Trained innate immunity (BCG, epigenetic monocyte programmes) is a research-layer hypothesis about why BCG can have off-target effects. It does not make BCG a reliable adult pulmonary-TB vaccine (own BCG plates).",
-    "The IFN-γ, Th1, macrophage, and phagosome plates are the named children. This plate is the parent split so searches for “innate vs adaptive TB” do not bounce only to a cytokine glossary."
+    "Trained innate immunity (BCG, epigenetic monocyte programmes) is a research-layer hypothesis about why BCG can have off-target effects. It does not make BCG a reliable adult pulmonary-TB vaccine (own BCG topics).",
+    "The IFN-γ, Th1, macrophage, and phagosome topics are the named children. This topic is the parent split so searches for “innate vs adaptive TB” do not bounce only to a cytokine glossary."
   ],
   "visual": {
     "kind": "hierarchy",
     "caption": "Two layers, one lesion. Innate cells and receptors first; adaptive CD4/IFN-γ help second; the granuloma is the tissue programme that uses both. HIV subtracts the adaptive layer.",
     "layers": [
-      { "title": "Innate (hours)", "nodes": ["Mϕ / monocytes", "neutrophils", "TLR/NOD", "NK"] },
-      { "title": "Adaptive (days–weeks)", "nodes": ["CD4 Th1", "IFN-γ", "CD8", "memory"] },
-      { "title": "Shared tissue programme", "nodes": ["granuloma", "TNF", "caseum"] },
-      { "title": "Common failure", "nodes": ["HIV CD4 loss", "anti-TNF", "MSMD"] }
+      {
+        "title": "Innate (hours)",
+        "nodes": [
+          "Mϕ / monocytes",
+          "neutrophils",
+          "TLR/NOD",
+          "NK"
+        ]
+      },
+      {
+        "title": "Adaptive (days–weeks)",
+        "nodes": [
+          "CD4 Th1",
+          "IFN-γ",
+          "CD8",
+          "memory"
+        ]
+      },
+      {
+        "title": "Shared tissue programme",
+        "nodes": [
+          "granuloma",
+          "TNF",
+          "caseum"
+        ]
+      },
+      {
+        "title": "Common failure",
+        "nodes": [
+          "HIV CD4 loss",
+          "anti-TNF",
+          "MSMD"
+        ]
+      }
     ]
   },
   "sources": [
@@ -63,9 +93,7 @@
     "tb-tlr-nod",
     "tb-pathogenesis",
     "tb-phagosome-arrest",
-    "wiki-macrophage",
     "tb-host-ifng",
-    "wiki-th1-glossary",
     "tb-tnf-cd4"
   ],
   "example": {
@@ -136,11 +164,11 @@
         "Innate and adaptive are the same word"
       ],
       "answer": "The lesion is built from innate recruitment and adaptive maintenance, not from one layer alone",
-      "why": "The plate’s point is the meeting point, not a winner-take-all immunology.",
+      "why": "The topic’s point is the meeting point, not a winner-take-all immunology.",
       "whyWrong": {
         "Caseum is an antibody titre": "Caseum is necrotic debris.",
         "TNF is a NAAT target": "TNF is a cytokine.",
-        "Innate and adaptive are the same word": "The plate exists because they are not."
+        "Innate and adaptive are the same word": "The topic exists because they are not."
       }
     }
   ]

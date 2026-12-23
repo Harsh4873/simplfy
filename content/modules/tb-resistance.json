@@ -12,7 +12,13 @@
     "pncA",
     "gyrA"
   ],
-  "tags": ["mutations", "MIC", "WHO catalogue", "fitness", "DST"],
+  "tags": [
+    "mutations",
+    "MIC",
+    "WHO catalogue",
+    "fitness",
+    "DST"
+  ],
   "story": [
     "M. tuberculosis has no relevant horizontal plasmid DST story in the clinic. Resistance is almost always a chromosomal mutation: target modification (rpoB, gyrA, rrl, rrs), loss of a prodrug activator (katG, pncA, ddn/fbi), promoter overexpression of a target (inhA), or loss of a repressor that unleashes efflux (Rv0678).",
     "MDR-TB is still defined around isoniazid plus rifampin. Pre-XDR adds fluoroquinolone resistance. XDR adds resistance to a Group A drug (bedaquiline or linezolid) on top of that. Definitions moved; genomes did not get the memo, so a 2015 “XDR” paper and a 2024 “XDR” paper are not the same object.",
@@ -30,15 +36,60 @@
     "kind": "mutation-grid",
     "caption": "A first-wave genotype–drug map. This is not the WHO catalogue. It is the set of alleles you should be able to interpret without opening a tab.",
     "rows": [
-      { "gene": "katG S315T", "drug": "INH", "canonical": "high-level R", "note": "activation loss" },
-      { "gene": "inhA c-15t", "drug": "INH (±ETH)", "canonical": "low-level R", "note": "target overexpression" },
-      { "gene": "rpoB S450L", "drug": "RIF", "canonical": "high-level R", "note": "RRDR; Xpert visible" },
-      { "gene": "rpoB I491F", "drug": "RIF", "canonical": "R", "note": "outside RRDR; Xpert miss" },
-      { "gene": "pncA coding", "drug": "PZA", "canonical": "usually R", "note": "scattered; whole gene" },
-      { "gene": "embB M306V", "drug": "EMB", "canonical": "often R", "note": "DST historically noisy" },
-      { "gene": "gyrA D94G", "drug": "MXF/LFX", "canonical": "FQ-R", "note": "QRDR" },
-      { "gene": "Rv0678 LOF", "drug": "BDQ (±CFZ)", "canonical": "MIC up", "note": "efflux, not atpE" },
-      { "gene": "rrs 1401 a>g", "drug": "AMK/KAN", "canonical": "R", "note": "16S" }
+      {
+        "gene": "katG S315T",
+        "drug": "INH",
+        "canonical": "high-level R",
+        "note": "activation loss"
+      },
+      {
+        "gene": "inhA c-15t",
+        "drug": "INH (±ETH)",
+        "canonical": "low-level R",
+        "note": "target overexpression"
+      },
+      {
+        "gene": "rpoB S450L",
+        "drug": "RIF",
+        "canonical": "high-level R",
+        "note": "RRDR; Xpert visible"
+      },
+      {
+        "gene": "rpoB I491F",
+        "drug": "RIF",
+        "canonical": "R",
+        "note": "outside RRDR; Xpert miss"
+      },
+      {
+        "gene": "pncA coding",
+        "drug": "PZA",
+        "canonical": "usually R",
+        "note": "scattered; whole gene"
+      },
+      {
+        "gene": "embB M306V",
+        "drug": "EMB",
+        "canonical": "often R",
+        "note": "DST historically noisy"
+      },
+      {
+        "gene": "gyrA D94G",
+        "drug": "MXF/LFX",
+        "canonical": "FQ-R",
+        "note": "QRDR"
+      },
+      {
+        "gene": "Rv0678 LOF",
+        "drug": "BDQ (±CFZ)",
+        "canonical": "MIC up",
+        "note": "efflux, not atpE"
+      },
+      {
+        "gene": "rrs 1401 a>g",
+        "drug": "AMK/KAN",
+        "canonical": "R",
+        "note": "16S"
+      }
     ]
   },
   "sources": [
@@ -55,7 +106,14 @@
       "license": "CC BY-SA 4.0"
     }
   ],
-  "related": ["tb-rifampin", "tb-dr-definitions", "tb-who-catalogue", "tb-wgs-dst", "tb-heteroresistance", "tb-tbprofiler"],
+  "related": [
+    "tb-rifampin",
+    "tb-dr-definitions",
+    "tb-who-catalogue",
+    "tb-wgs-dst",
+    "tb-heteroresistance",
+    "tb-tbprofiler"
+  ],
   "example": {
     "title": "A 8% S450L minority",
     "setup": "Direct sputum targeted NGS: rpoB S450L at 8% frequency. Xpert: RIF resistance not detected. MGIT culture later grows a RIF-susceptible majority with a resistant subcolony on 7H11.",

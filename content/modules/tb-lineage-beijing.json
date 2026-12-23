@@ -1,7 +1,7 @@
 {
   "id": "tb-lineage-beijing",
   "title": "Lineage 2/Beijing as a covariate",
-  "dek": "L2 is over-represented in many MDR datasets. That is epidemiology plus maybe mutation supply — not a licence to call BDQ-R from a spoligotype.",
+  "dek": "L2 is over-represented in many MDR datasets. That is epidemiology plus maybe mutation supply, not a licence to call BDQ-R from a spoligotype.",
   "domain": "tb",
   "aliases": [
     "Beijing genotype",
@@ -17,7 +17,7 @@
     "barcode"
   ],
   "story": [
-    "Coll’s SNP barcode (and later expansions) assigns MTBC to lineages L1–L7, with L8/L9 rare. Lineage 2 (East-Asian, including Beijing families) is a successful human-adapted clade. It is over-represented among MDR/RR isolates in Eastern Europe, Central and East Asia, and some southern African outbreaks. That is transmission of already-resistant clones plus possibly a slightly higher mutation rate — both are hypotheses you test, not a DST rule.",
+    "Coll’s SNP barcode (and later expansions) assigns MTBC to lineages L1–L7, with L8/L9 rare. Lineage 2 (East-Asian, including Beijing families) is a successful human-adapted clade. It is over-represented among MDR/RR isolates in Eastern Europe, Central and East Asia, and some southern African outbreaks. That is transmission of already-resistant clones plus possibly a slightly higher mutation rate, both are hypotheses you test, not a DST rule.",
     "Modern Beijing sublineages carried successful rpoB S450L plus compensatory rpoC alleles across continents. Ancient Beijing and non-Beijing L2 are not the same object. A “Beijing” label from old spoligotyping is coarser than a barcode.",
     "PE/PPE content, PDIM/PGL, and DosR regulon nuances differ by lineage. None of that lets you skip katG. Lineage is a prior for interpretation (some fbi or pncA SNPs are phylogenetic) and a clustering covariate, not a drug."
   ],
@@ -159,7 +159,7 @@
         "As a first-line drug"
       ],
       "answer": "Inside L2, under human-adapted lineages",
-      "why": "Nested phylogeny is the point of the plate.",
+      "why": "Nested phylogeny is the point of the topic.",
       "whyWrong": {
         "Beside MTBC as a sister complex": "Beijing is MTBC L2.",
         "Inside XDR definitions": "Drugs, not clades.",

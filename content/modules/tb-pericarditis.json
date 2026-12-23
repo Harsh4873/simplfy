@@ -1,7 +1,7 @@
 {
   "id": "tb-pericarditis",
   "title": "TB pericarditis and steroids",
-  "dek": "Effusive pericardial TB is extra-pulmonary disease with tamponade risk. Adjuvant steroids are a WHO-conditional, HIV-stratified decision — not a copy-paste from TBM.",
+  "dek": "Effusive pericardial TB is extra-pulmonary disease with tamponade risk. Adjuvant steroids are a WHO-conditional, HIV-stratified decision, not a copy-paste from TBM.",
   "domain": "tb",
   "aliases": [
     "TB pericarditis",
@@ -18,8 +18,8 @@
   ],
   "story": [
     "Tuberculous pericarditis presents as effusion, tamponade, or constriction. Diagnosis is a pericardial fluid WRD/culture/biopsy problem plus the pulmonary workup you must not skip. Treat as TB disease with a full regimen; TPT has no role once disease is present.",
-    "Adjunctive corticosteroids: TBM has a clearer mortality rationale. Pericarditis evidence (including IMPI) is mixed and HIV-stratified — steroids may reduce constriction in some HIV-negative patients and have not been a free lunch in HIV-positive pericarditis. Follow the current WHO extra-pulmonary overlay, not a TBM protocol copied onto the pericardium.",
-    "Tamponade is drainage, not a molecular DST delay. Constriction is surgery in selected chronic cases. Rifamycins still induce the steroid you just started — dose accordingly."
+    "Adjunctive corticosteroids: TBM has a clearer mortality rationale. Pericarditis evidence (including IMPI) is mixed and HIV-stratified, steroids may reduce constriction in some HIV-negative patients and have not been a free lunch in HIV-positive pericarditis. Follow the current WHO extra-pulmonary overlay, not a TBM protocol copied onto the pericardium.",
+    "Tamponade is drainage, not a molecular DST delay. Constriction is surgery in selected chronic cases. Rifamycins still induce the steroid you just started, dose accordingly."
   ],
   "deepTitle": "Fluid is not sputum",
   "deep": [
@@ -110,7 +110,7 @@
     },
     {
       "title": "CDC Core Curriculum — extra-pulmonary TB",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -177,11 +177,11 @@
       "prompt": "Copying TBM steroid protocols onto HIV-positive pericardial TB is:",
       "choices": [
         "WHO-mandatory identical",
-        "Not automatic — evidence is mixed and HIV-stratified",
+        "Not automatic, evidence is mixed and HIV-stratified",
         "Forbidden because steroids always kill",
         "Required to activate INH"
       ],
-      "answer": "Not automatic — evidence is mixed and HIV-stratified",
+      "answer": "Not automatic, evidence is mixed and HIV-stratified",
       "why": "TBM mortality data do not transplant cleanly.",
       "whyWrong": {
         "WHO-mandatory identical": "Over-copy.",

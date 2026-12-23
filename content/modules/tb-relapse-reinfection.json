@@ -16,9 +16,9 @@
     "recurrence"
   ],
   "story": [
-    "Recurrent TB after treatment is two different scientific objects. Relapse (or persistence) is the same strain returning — residual bacilli, often from a poorly sterilised lesion, sometimes with acquired resistance. Reinfection is a new strain, common in high-incidence settings and in HIV, and a reason that “cure” at six months is not lifelong immunity.",
+    "Recurrent TB after treatment is two different scientific objects. Relapse (or persistence) is the same strain returning, residual bacilli, often from a poorly sterilised lesion, sometimes with acquired resistance. Reinfection is a new strain, common in high-incidence settings and in HIV, and a reason that “cure” at six months is not lifelong immunity.",
     "WGS made the fork operational: a pairwise SNP distance, a tree, sometimes mixed-allele fractions. Near-identity (after a stated mask) supports relapse. A different lineage, or a large distance within a lineage, supports reinfection. Heteroresistance and mixed infection sit in the middle and can fool a single colony pick.",
-    "Epidemiology still has to speak. A 2-SNP pair six years later can be relapse with a slow clock, or a common source still circulating. A 80-SNP pair in two weeks is mixed infection or a sample swap until proven otherwise. The transmission-genomics stats plate is the caveat engine; this plate is the clinical fork."
+    "Epidemiology still has to speak. A 2-SNP pair six years later can be relapse with a slow clock, or a common source still circulating. A 80-SNP pair in two weeks is mixed infection or a sample swap until proven otherwise. The transmission-genomics stats topic is the caveat engine; this topic is the clinical fork."
   ],
   "deepTitle": "How to write the report",
   "deep": [
@@ -31,21 +31,82 @@
     "kind": "flow-map",
     "caption": "Recurrent isolate in, then a genomic comparison. Near-identity heads to relapse/persistence; a distant or different-lineage genome heads to reinfection. Mixed BAM or sample-swap is the decision node you must not skip.",
     "nodes": [
-      { "id": "rec", "label": "Recurrent isolate", "x": 8, "y": 48, "tone": "start" },
-      { "id": "cmp", "label": "Distance vs baseline", "x": 32, "y": 48, "tone": "decision" },
-      { "id": "near", "label": "Near-identical", "x": 56, "y": 22, "tone": "process", "detail": "same strain" },
-      { "id": "far", "label": "Distant / other lineage", "x": 56, "y": 48, "tone": "process" },
-      { "id": "mix", "label": "Mixed / swap?", "x": 56, "y": 76, "tone": "decision" },
-      { "id": "rel", "label": "Relapse / persistence", "x": 82, "y": 22, "tone": "end" },
-      { "id": "rei", "label": "Reinfection", "x": 82, "y": 48, "tone": "end" }
+      {
+        "id": "rec",
+        "label": "Recurrent isolate",
+        "x": 8,
+        "y": 48,
+        "tone": "start"
+      },
+      {
+        "id": "cmp",
+        "label": "Distance vs baseline",
+        "x": 32,
+        "y": 48,
+        "tone": "decision"
+      },
+      {
+        "id": "near",
+        "label": "Near-identical",
+        "x": 56,
+        "y": 22,
+        "tone": "process",
+        "detail": "same strain"
+      },
+      {
+        "id": "far",
+        "label": "Distant / other lineage",
+        "x": 56,
+        "y": 48,
+        "tone": "process"
+      },
+      {
+        "id": "mix",
+        "label": "Mixed / swap?",
+        "x": 56,
+        "y": 76,
+        "tone": "decision"
+      },
+      {
+        "id": "rel",
+        "label": "Relapse / persistence",
+        "x": 82,
+        "y": 22,
+        "tone": "end"
+      },
+      {
+        "id": "rei",
+        "label": "Reinfection",
+        "x": 82,
+        "y": 48,
+        "tone": "end"
+      }
     ],
     "edges": [
-      { "from": "rec", "to": "cmp" },
-      { "from": "cmp", "to": "near" },
-      { "from": "cmp", "to": "far" },
-      { "from": "cmp", "to": "mix" },
-      { "from": "near", "to": "rel" },
-      { "from": "far", "to": "rei" }
+      {
+        "from": "rec",
+        "to": "cmp"
+      },
+      {
+        "from": "cmp",
+        "to": "near"
+      },
+      {
+        "from": "cmp",
+        "to": "far"
+      },
+      {
+        "from": "cmp",
+        "to": "mix"
+      },
+      {
+        "from": "near",
+        "to": "rel"
+      },
+      {
+        "from": "far",
+        "to": "rei"
+      }
     ]
   },
   "sources": [
@@ -76,7 +137,7 @@
     "steps": [
       {
         "title": "Same strain plus evolution",
-        "body": "3 SNPs and a shared barcode is a relapse/persistence picture, not a new L2 reinfection. D94G on that background is acquired FQ-R (or unmasking of a minority) under pressure if a FQ was used — check the history."
+        "body": "3 SNPs and a shared barcode is a relapse/persistence picture, not a new L2 reinfection. D94G on that background is acquired FQ-R (or unmasking of a minority) under pressure if a FQ was used, check the history."
       },
       {
         "title": "Do not over-call reinfection because incidence is high",

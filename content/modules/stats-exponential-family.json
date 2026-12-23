@@ -20,13 +20,13 @@
   "story": [
     "An exponential family is a sampling model whose log-density is linear in a finite sufficient statistic T(y). Once you write f(y | η) = h(y) exp{T(y)ᵀη − A(η)}, the whole dance of MLEs, Fisher information, and GLMs is derivatives of the log-partition A.",
     "Bernoulli, Poisson, Gaussian with known variance, gamma, and multinomial all sit in this class (or a dispersion extension). The canonical parameter η is not always the mean: for Bernoulli, η = logit(π); for Poisson, η = log λ. That is why those links are called canonical.",
-    "Sufficiency is the practical punchline: the MLE depends on the data only through T(y). For iid Bernoulli, T = ∑ yᵢ. For iid Gaussian mean, T = ∑ yᵢ. If your “model” needs the whole list of residuals as a sufficient statistic, you have left the exponential family — not a crime, but you should know you left."
+    "Sufficiency is the practical punchline: the MLE depends on the data only through T(y). For iid Bernoulli, T = ∑ yᵢ. For iid Gaussian mean, T = ∑ yᵢ. If your “model” needs the whole list of residuals as a sufficient statistic, you have left the exponential family, not a crime, but you should know you left."
   ],
   "deepTitle": "Mean, variance, and the GLM hook",
   "deep": [
-    "Natural-form density (scalar, for a lab notebook): f(y | θ, φ) = exp{(yθ − b(θ))/a(φ) + c(y,φ)}. Then E[Y] = b′(θ) and Var(Y) = b″(θ) a(φ). Fisher information for θ in one observation is b″(θ)/a(φ). The score (y − μ)/ (φ V(μ) g′(μ)) in a GLM is this derivative in costume.",
+    "Natural-form density (scalar, for a lab notebook): f(y | θ, φ) = exp{(yθ − b(θ))/a(φ) + c(y,φ)}. Then E[Y] = b′(θ) and Var(Y) = b″(θ) a(φ). Fisher information for θ in one observation is b″(θ)/a(φ). The score (y − μ)/ (φ V(μ) g′(μ)) in a GLM is this same derivative.",
     "Canonical link: set the linear predictor equal to the natural parameter, g(μ) = θ(μ). Logit is canonical for Bernoulli because θ = log(π/(1−π)). Log is canonical for Poisson because θ = log λ. Non-canonical links (probit, complementary log-log, identity-for-Poisson) are allowed; IRLS still works; interpretation and small-sample behaviour change.",
-    "Dispersion φ is known in strict Bernoulli/Poisson (φ = 1) and estimated in Gaussian and gamma. Quasi-likelihood keeps the mean–variance map V(μ) without committing to a full exponential-family density — the estimating equation is the same, the likelihood ratio is not.",
+    "Dispersion φ is known in strict Bernoulli/Poisson (φ = 1) and estimated in Gaussian and gamma. Quasi-likelihood keeps the mean–variance map V(μ) without committing to a full exponential-family density, the estimating equation is the same, the likelihood ratio is not.",
     "In TB WGS–DST, a Bernoulli likelihood for a binary catalogue call is an exponential family. A finite-mixture of resistant and susceptible subpopulations is not a one-parameter exponential family in the mixture weight; the sufficient statistic is no longer a single count, and boundary issues appear."
   ],
   "formulas": [
@@ -39,7 +39,7 @@
     {
       "id": "canon",
       "label": "Canonical examples",
-      "expression": "Bernoulli: θ = logit(π);   Poisson: θ = log λ;   N(μ,σ²): θ = μ/σ²",
+      "expression": "Bernoulli: θ = logit(π); Poisson: θ = log λ; N(μ,σ²): θ = μ/σ²",
       "note": "The GLM canonical link is the map μ ↦ θ(μ)."
     }
   ],
@@ -125,7 +125,7 @@
   ],
   "example": {
     "title": "Poisson as an exponential family",
-    "setup": "Colony counts Y ~ Poisson(λ) on a plate with exposure t already absorbed into λ. Write the density in exponential form and read off μ, V(μ), and the MLE from n iid plates.",
+    "setup": "Colony counts Y ~ Poisson(λ) on a topic with exposure t already absorbed into λ. Write the density in exponential form and read off μ, V(μ), and the MLE from n iid topics.",
     "steps": [
       {
         "title": "Rewrite the pmf",
@@ -183,7 +183,7 @@
     {
       "id": "exp-figure",
       "kind": "figure",
-      "prompt": "On the constellation plate, why is “mixture: not 1-p expfam” listed among the families?",
+      "prompt": "On the figure, why is “mixture: not 1-p expfam” listed among the families?",
       "figureHint": "Terms include Bernoulli/logit and a mixture warning.",
       "choices": [
         "Because mixtures are the canonical link for Poisson",
@@ -192,7 +192,7 @@
         "Because T(y) is undefined for counts"
       ],
       "answer": "To mark that a finite mixture generally leaves the one-parameter exponential family, so a single count is no longer sufficient",
-      "why": "The plate is a workshop map, including the exit door. Heteroresistance mixtures are the TB-shaped version of that exit.",
+      "why": "The topic is a workshop map, including the exit door. Heteroresistance mixtures are the TB-shaped version of that exit.",
       "whyWrong": {
         "Because mixtures are the canonical link for Poisson": "They are not a link.",
         "Because exponential families forbid extra variance": "Dispersion and negative binomial exist.",

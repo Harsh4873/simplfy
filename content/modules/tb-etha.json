@@ -18,7 +18,7 @@
   ],
   "story": [
     "Ethionamide (and prothionamide) require EthA activation. Loss-of-function in ethA is a common ETH-R route that need not raise INH MIC. That is the mirror image of katG S315T (INH-R, ETH often spared). Shared-target inhA promoter-up raises both.",
-    "ethA is a long, indel-friendly gene, more pncA than rpoB. Catalogue confidence varies by variant class. Some ethA mutations are phylogenetic. mshA and ndh appear in older literature as adjunct ETH/INH paths — footnotes, not first-line LPA targets.",
+    "ethA is a long, indel-friendly gene, more pncA than rpoB. Catalogue confidence varies by variant class. Some ethA mutations are phylogenetic. mshA and ndh appear in older literature as adjunct ETH/INH paths, footnotes, not first-line LPA targets.",
     "WHO 2025 pregnancy and many 9-month recipes already replace ETH with linezolid for a stretch. The gene still matters when someone reaches for ETH salvage or interprets an LPA ETH lane."
   ],
   "deepTitle": "LPAs and the missing gene",

@@ -25,7 +25,7 @@
   "deep": [
     "A 2015 “XDR” isolate that is FQ-R + KM-R + BDQ-S + LZD-S is pre-XDR in 2021 language, not 2021-XDR.",
     "Capreomycin is not a kinder KM.",
-    "Streptomycin is not KM. gidB does not answer this plate.",
+    "Streptomycin is not KM. gidB does not answer this topic.",
     "Never pair two injectables."
   ],
   "visual": {
@@ -157,7 +157,7 @@
       "whyWrong": {
         "Leftmost WT curve": "WT.",
         "eis curve only": "Modest shift.",
-        "A QTc axis": "Wrong plate."
+        "A QTc axis": "Wrong topic."
       },
       "figureHint": "Rightmost curve."
     }

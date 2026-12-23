@@ -50,10 +50,10 @@ describe("lab brief pipeline", () => {
   it("files the golden paste as a readable brief on the canvas", async () => {
     const user = userEvent.setup();
     render(<Studio />);
-    await user.click(screen.getByRole("link", { name: /^sources/i }));
-    const submit = await screen.findByRole("button", { name: /file in the studio/i });
+    await user.click(screen.getByRole("link", { name: /^my material/i }));
+    const submit = await screen.findByRole("button", { name: /^save$/i });
     await waitFor(() => expect(submit).toBeEnabled());
-    const area = screen.getByLabelText(/paste markdown/i);
+    const area = screen.getByLabelText(/^your notes$/i);
     await user.click(area);
     await user.paste(GOLDEN_LRT_NOTE);
     await user.click(submit);
@@ -79,7 +79,7 @@ describe("lab brief pipeline", () => {
     expect(css).toMatch(/--solid-face/);
     expect(css).toMatch(/-webkit-appearance:\s*none/);
     expect(css).toMatch(/-webkit-text-fill-color:\s*var\(--solid-ink\)/);
-    expect(css).toMatch(/\.viz\s*,/);
+    expect(css).toMatch(/\.viz\s*\{/);
     for (const token of CREAM_STAGE) {
       expect(css).not.toContain(`--well: ${token}`);
       expect(css).not.toContain(`--plate: ${token}`);

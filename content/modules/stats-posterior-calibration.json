@@ -17,7 +17,7 @@
     "diagnostics"
   ],
   "story": [
-    "Bayesian computation produces numbers. Calibration asks whether those numbers match frequencies in a world you are willing to describe. If you simulate θ from a prior (or from a hierarchical hyperprior), then y from the likelihood, then form 90% credible intervals, about 90% should cover θ — for that data-generating process.",
+    "Bayesian computation produces numbers. Calibration asks whether those numbers match frequencies in a world you are willing to describe. If you simulate θ from a prior (or from a hierarchical hyperprior), then y from the likelihood, then form 90% credible intervals, about 90% should cover θ, for that data-generating process.",
     "If the likelihood omitted clustering, intervals will be too short. If the prior was wildly concentrated, they will cover the prior’s favourite neighbourhood, not the lab’s. Posterior predictive checks (replicate y_rep from p(y_rep | y) and compare to y) catch some of this without needing the true θ.",
     "A 95% credible interval is still not a 95% confidence interval. You can have approximate frequentist coverage as a bonus of a well-specified model and a not-insane prior. You cannot rename the bonus as the definition."
   ],
@@ -139,11 +139,11 @@
       "prompt": "A 90% credible interval is guaranteed to have 90% frequentist coverage:",
       "choices": [
         "Always, by Bayes’ theorem",
-        "Only under extra conditions (model and prior matching the DGP, regularity, honest computation) — not by the word “credible”",
+        "Only under extra conditions (model and prior matching the DGP, regularity, honest computation), not by the word “credible”",
         "Never",
         "When n>30"
       ],
-      "answer": "Only under extra conditions (model and prior matching the DGP, regularity, honest computation) — not by the word “credible”",
+      "answer": "Only under extra conditions (model and prior matching the DGP, regularity, honest computation), not by the word “credible”",
       "why": "Definition is posterior probability. Coverage is a sampling property you can check.",
       "whyWrong": {
         "Always, by Bayes’ theorem": "Bayes gives p(θ|y), not automatic coverage.",

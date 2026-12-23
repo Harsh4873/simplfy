@@ -20,34 +20,97 @@
   "story": [
     "Macrophages do not recognise “M. tuberculosis” as a species name. They bind molecular patterns: mannose-capped LAM and some lipoproteins through TLR2 (with heterodimer partners), peptidoglycan fragments including muramyl dipeptide through NOD2, and trehalose dimycolate (cord factor) through MINCLE and related C-type lectins. Several receptors fire on one bacillus. Knocking out one in a mouse is not a complete innate-blind animal.",
     "Adaptor logic: many TLRs use MyD88; NOD2 uses RIP2. Downstream NF-κB and interferon-stimulated programmes produce TNF, IL-12, and chemokines that recruit the adaptive layer. Mendelian MyD88/IRAK4 defects are more often pyogenic-bacteria stories than classic MSMD, which is a reminder that TB control is not a single TLR.",
-    "ManLAM of pathogenic mycobacteria is a quieter TLR agonist than some NTM PILAM stories; that is envelope chemistry (own LAM plate), not a reason to skip immunology. None of these receptors is an Xpert probe."
+    "ManLAM of pathogenic mycobacteria is a quieter TLR agonist than some NTM PILAM stories; that is envelope chemistry (own LAM topic), not a reason to skip immunology. None of these receptors is an Xpert probe."
   ],
   "deepTitle": "What to keep, what to leave in the review article",
   "deep": [
     "Vitamin D / cathelicidin and autophagy papers sit downstream of some of these receptors. They are research-layer. They do not change HRZE.",
     "Anti-TNF remains the clinical innate/adaptive hole you actually screen for. TLR SNPs in GWAS are population priors, not individual TPT rules.",
-    "ESX-1 and phagosome rupture change which ligands become cytosolic (NOD2) versus vacuolar. Pathogenesis plates own that geometry.",
+    "ESX-1 and phagosome rupture change which ligands become cytosolic (NOD2) versus vacuolar. Pathogenesis topics own that geometry.",
     "Do not order a “TLR panel” to diagnose pulmonary TB."
   ],
   "visual": {
     "kind": "mechanism-map",
-    "caption": "Three ligand classes onto three receptor names, then a shared cytokine trunk toward IL-12/TNF. The adaptive plate sits off this map; DST does not sit on it at all.",
+    "caption": "Three ligand classes onto three receptor names, then a shared cytokine trunk toward IL-12/TNF. The adaptive topic sits off this map; DST does not sit on it at all.",
     "nodes": [
-      { "id": "lam", "label": "LAM / lipoproteins", "group": "drug", "x": 10, "y": 22, "sub": "envelope" },
-      { "id": "mdp", "label": "MDP / PGN", "group": "drug", "x": 10, "y": 50, "sub": "cytosol/vacuole" },
-      { "id": "tdm", "label": "TDM (cord factor)", "group": "drug", "x": 10, "y": 78 },
-      { "id": "tlr2", "label": "TLR2", "group": "enzyme", "x": 40, "y": 22 },
-      { "id": "nod2", "label": "NOD2", "group": "enzyme", "x": 40, "y": 50 },
-      { "id": "minc", "label": "MINCLE", "group": "enzyme", "x": 40, "y": 78 },
-      { "id": "cyt", "label": "IL-12 / TNF axis", "group": "target", "x": 78, "y": 50, "sub": "to adaptive plate" }
+      {
+        "id": "lam",
+        "label": "LAM / lipoproteins",
+        "group": "drug",
+        "x": 10,
+        "y": 22,
+        "sub": "envelope"
+      },
+      {
+        "id": "mdp",
+        "label": "MDP / PGN",
+        "group": "drug",
+        "x": 10,
+        "y": 50,
+        "sub": "cytosol/vacuole"
+      },
+      {
+        "id": "tdm",
+        "label": "TDM (cord factor)",
+        "group": "drug",
+        "x": 10,
+        "y": 78
+      },
+      {
+        "id": "tlr2",
+        "label": "TLR2",
+        "group": "enzyme",
+        "x": 40,
+        "y": 22
+      },
+      {
+        "id": "nod2",
+        "label": "NOD2",
+        "group": "enzyme",
+        "x": 40,
+        "y": 50
+      },
+      {
+        "id": "minc",
+        "label": "MINCLE",
+        "group": "enzyme",
+        "x": 40,
+        "y": 78
+      },
+      {
+        "id": "cyt",
+        "label": "IL-12 / TNF axis",
+        "group": "target",
+        "x": 78,
+        "y": 50,
+        "sub": "to adaptive topic"
+      }
     ],
     "edges": [
-      { "from": "lam", "to": "tlr2" },
-      { "from": "mdp", "to": "nod2" },
-      { "from": "tdm", "to": "minc" },
-      { "from": "tlr2", "to": "cyt" },
-      { "from": "nod2", "to": "cyt" },
-      { "from": "minc", "to": "cyt" }
+      {
+        "from": "lam",
+        "to": "tlr2"
+      },
+      {
+        "from": "mdp",
+        "to": "nod2"
+      },
+      {
+        "from": "tdm",
+        "to": "minc"
+      },
+      {
+        "from": "tlr2",
+        "to": "cyt"
+      },
+      {
+        "from": "nod2",
+        "to": "cyt"
+      },
+      {
+        "from": "minc",
+        "to": "cyt"
+      }
     ]
   },
   "sources": [
@@ -66,16 +129,13 @@
     {
       "title": "Cord factor (TDM) as a named glycolipid",
       "url": "https://en.wikipedia.org/wiki/Trehalose_dimycolate",
-      "attribution": "Ligand naming; MINCLE teaching is original. Related plate: wiki-cord-factor.",
+      "attribution": "Ligand naming; MINCLE teaching is original. Related topic: wiki-cord-factor.",
       "license": "CC BY-SA 4.0"
     }
   ],
   "related": [
     "tb-innate-adaptive",
-    "wiki-lam",
-    "wiki-cord-factor",
     "tb-cell-envelope",
-    "wiki-macrophage",
     "tb-host-ifng"
   ],
   "example": {
@@ -92,7 +152,7 @@
       },
       {
         "title": "Keep the map for reading papers",
-        "body": "When a paper claims “Mtb is not seen by innate immunity,” ask which ligand–receptor pair they actually deleted. This plate is that checklist."
+        "body": "When a paper claims “Mtb is not seen by innate immunity,” ask which ligand–receptor pair they actually deleted. This topic is that checklist."
       }
     ],
     "takeaway": "Several receptors see Mtb. None of them is a TPT assay."
@@ -119,7 +179,7 @@
     {
       "id": "prr-tdm",
       "kind": "calculation",
-      "prompt": "Trehalose dimycolate (cord factor) is mapped on this plate to:",
+      "prompt": "Trehalose dimycolate (cord factor) is mapped on this figure to:",
       "choices": [
         "MINCLE (a C-type lectin), not to rrs",
         "gyrA QRDR",

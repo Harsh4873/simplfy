@@ -13,16 +13,22 @@
     "NAAT",
     "diagnosis"
   ],
-  "tags": ["Xpert", "culture", "smear", "IGRA", "DST"],
+  "tags": [
+    "Xpert",
+    "culture",
+    "smear",
+    "IGRA",
+    "DST"
+  ],
   "story": [
-    "Three questions are easy to conflate: is MTBC present, is it metabolically viable, and is it resistant. Smear answers “are there acid-fast bodies in this sputum?” quickly and cheaply, and a high grade predicts transmission — but it is insensitive in children, HIV, and extrapulmonary disease, and it does not identify species.",
+    "Three questions are easy to conflate: is MTBC present, is it metabolically viable, and is it resistant. Smear answers “are there acid-fast bodies in this sputum?” quickly and cheaply, and a high grade predicts transmission, but it is insensitive in children, HIV, and extrapulmonary disease, and it does not identify species.",
     "Nucleic-acid amplification (Xpert MTB/RIF Ultra and cousins) is the WHO-preferred initial diagnostic in most settings: it identifies MTBC DNA and interrogates rpoB RRDR in the same cartridge. Culture (MGIT liquid, Löwenstein–Jensen solid) remains the reference for viability and the substrate for phenotypic DST and for recovery when NAAT is negative and suspicion is high.",
     "IGRAs and the tuberculin skin test detect T-cell memory. They help decide LTBI treatment after disease has been excluded. They do not rule in pulmonary TB and they do not rule it out."
   ],
   "deepTitle": "How the tests actually fail",
   "deep": [
     "Xpert sensitivity drops with paucibacillary disease. Ultra improved limit of detection by adding IS6110/IS1081 targets and melt analysis, at the cost of more “trace” calls that need context (especially in people previously treated, where DNA may linger).",
-    "Culture contamination and time-to-positivity are data, not nuisances. Rapid MGIT positivity correlates with burden. Negative culture after a clearly positive Xpert can be prior treatment, dead bacilli, or a lab problem — not a paradox to ignore.",
+    "Culture contamination and time-to-positivity are data, not nuisances. Rapid MGIT positivity correlates with burden. Negative culture after a clearly positive Xpert can be prior treatment, dead bacilli, or a lab problem, not a paradox to ignore.",
     "Phenotypic DST depends on critical concentrations that are historical. Borderline rpoB mutations and some inhA promoter alleles are the canonical places where genotype and a single critical concentration disagree. MIC or a catalogue-aware WGS call is the resolution, not shouting at the MGIT.",
     "For RR/MDR, follow-on tests (Xpert XDR, targeted NGS, WGS, phenotypic second-line DST) are how you learn about FQ, BDQ, LZD, and the injectables. A RIF-resistant Xpert is the start of a DST algorithm, not the end.",
     "Pediatric stool Ultra, urine LF-LAM in advanced HIV, and CAD-read CXR for adult screening are WHO-endorsed adjuncts, not replacements for a WRD-plus-culture spine. IGRA still does not diagnose disease."
@@ -31,22 +37,91 @@
     "kind": "flow-map",
     "caption": "A working diagnostic spine: NAAT first for MTBC + rifampin window, culture for viability and full DST, immune tests only after disease is off the table.",
     "nodes": [
-      { "id": "spec", "label": "Specimen", "x": 8, "y": 48, "tone": "start" },
-      { "id": "xpert", "label": "Xpert / NAAT", "x": 30, "y": 28, "tone": "decision", "detail": "MTBC + RRDR" },
-      { "id": "smear", "label": "Smear", "x": 30, "y": 72, "tone": "process", "detail": "burden / infection control" },
-      { "id": "rifS", "label": "RIF-S algorithm", "x": 55, "y": 14, "tone": "end" },
-      { "id": "rifR", "label": "RR-TB algorithm", "x": 55, "y": 42, "tone": "end" },
-      { "id": "cult", "label": "Culture ± pDST / WGS", "x": 78, "y": 72, "tone": "process" },
-      { "id": "igra", "label": "IGRA/TST if disease excluded", "x": 78, "y": 28, "tone": "end" }
+      {
+        "id": "spec",
+        "label": "Specimen",
+        "x": 8,
+        "y": 48,
+        "tone": "start"
+      },
+      {
+        "id": "xpert",
+        "label": "Xpert / NAAT",
+        "x": 30,
+        "y": 28,
+        "tone": "decision",
+        "detail": "MTBC + RRDR"
+      },
+      {
+        "id": "smear",
+        "label": "Smear",
+        "x": 30,
+        "y": 72,
+        "tone": "process",
+        "detail": "burden / infection control"
+      },
+      {
+        "id": "rifS",
+        "label": "RIF-S algorithm",
+        "x": 55,
+        "y": 14,
+        "tone": "end"
+      },
+      {
+        "id": "rifR",
+        "label": "RR-TB algorithm",
+        "x": 55,
+        "y": 42,
+        "tone": "end"
+      },
+      {
+        "id": "cult",
+        "label": "Culture ± pDST / WGS",
+        "x": 78,
+        "y": 72,
+        "tone": "process"
+      },
+      {
+        "id": "igra",
+        "label": "IGRA/TST if disease excluded",
+        "x": 78,
+        "y": 28,
+        "tone": "end"
+      }
     ],
     "edges": [
-      { "from": "spec", "to": "xpert" },
-      { "from": "spec", "to": "smear" },
-      { "from": "xpert", "to": "rifS", "label": "RIF not detected" },
-      { "from": "xpert", "to": "rifR", "label": "RIF detected" },
-      { "from": "smear", "to": "cult" },
-      { "from": "xpert", "to": "cult", "label": "discordant / follow-on DST" },
-      { "from": "rifS", "to": "igra", "label": "if not disease" }
+      {
+        "from": "spec",
+        "to": "xpert"
+      },
+      {
+        "from": "spec",
+        "to": "smear"
+      },
+      {
+        "from": "xpert",
+        "to": "rifS",
+        "label": "RIF not detected"
+      },
+      {
+        "from": "xpert",
+        "to": "rifR",
+        "label": "RIF detected"
+      },
+      {
+        "from": "smear",
+        "to": "cult"
+      },
+      {
+        "from": "xpert",
+        "to": "cult",
+        "label": "discordant / follow-on DST"
+      },
+      {
+        "from": "rifS",
+        "to": "igra",
+        "label": "if not disease"
+      }
     ]
   },
   "sources": [
@@ -63,7 +138,18 @@
       "license": "CC BY-SA 4.0"
     }
   ],
-  "related": ["tb-xpert-ultra", "tb-smear-culture", "tb-igra-tst", "tb-wgs-dst", "tb-rifampin", "tb-resistance", "tb-xpert-xdr", "tb-cxr-cad", "tb-lf-lam", "tb-truenat"],
+  "related": [
+    "tb-xpert-ultra",
+    "tb-smear-culture",
+    "tb-igra-tst",
+    "tb-wgs-dst",
+    "tb-rifampin",
+    "tb-resistance",
+    "tb-xpert-xdr",
+    "tb-cxr-cad",
+    "tb-lf-lam",
+    "tb-truenat"
+  ],
   "example": {
     "title": "Trace Ultra in a previously treated patient",
     "setup": "A man treated two years ago for DS-TB presents with chronic cough. Chest radiograph is scarred. Xpert Ultra on sputum is “MTB detected, trace; RIF indeterminate.” Smear is negative.",

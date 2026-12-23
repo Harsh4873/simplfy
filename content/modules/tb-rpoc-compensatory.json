@@ -26,7 +26,7 @@
     "“rpoC mutant, therefore RIF-R” is a category error.",
     "“S450L plus rpoC compensatory, therefore hypertransmissible” is a hypothesis, not a DST column. Fitness in a mouse is not a contact-investigation protocol.",
     "Numbering: rpoC compensatory residues have their own maps (V483, E1092, …). Do not apply RRDR coordinates to rpoC.",
-    "Mixed rpoC AF can indicate clonal adaptation after RR emerged — a timeline clue in serial isolates."
+    "Mixed rpoC AF can indicate clonal adaptation after RR emerged, a timeline clue in serial isolates."
   ],
   "visual": {
     "kind": "nested-models",
@@ -84,7 +84,7 @@
       },
       {
         "title": "Check if N698S is even compensatory-class",
-        "body": "Many rpoC SNPs are lineage or noise. Catalogue/literature, not vibes."
+        "body": "Many rpoC SNPs are lineage or noise. Check the catalogue and the literature."
       },
       {
         "title": "Treat as DS pending the phenotype you already have",
@@ -133,7 +133,7 @@
     {
       "id": "rpoC-figure",
       "kind": "figure",
-      "prompt": "On the nested-models plate, the inner box is:",
+      "prompt": "On the figure, the inner box is:",
       "choices": [
         "rpoC alone as the RIF target",
         "The primary rpoB RR restriction, with rpoC as extra fitness parameters in the full box",

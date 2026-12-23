@@ -32,7 +32,7 @@
   ],
   "visual": {
     "kind": "density-shift",
-    "caption": "Schematic replication-rate distributions. Broth log-phase is a tight, fast peak. Caseum/persisters shift mass toward slow replication. LTBI is a clinical label overlaying an unknown mix of those states — often near zero detectable replication.",
+    "caption": "Schematic replication-rate distributions. Broth log-phase is a tight, fast peak. Caseum/persisters shift mass toward slow replication. LTBI is a clinical label overlaying an unknown mix of those states, often near zero detectable replication.",
     "xLabel": "replication rate (schematic)",
     "curves": [
       {
@@ -64,7 +64,7 @@
     },
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -146,7 +146,7 @@
     {
       "id": "lat-figure",
       "kind": "figure",
-      "prompt": "On the density-shift plate, which curve sits furthest left (slowest replication)?",
+      "prompt": "On the figure, which curve sits furthest left (slowest replication)?",
       "choices": [
         "log-phase broth",
         "cavitary sputum mix",

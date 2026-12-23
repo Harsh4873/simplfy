@@ -22,7 +22,7 @@
   "story": [
     "The Mycobacterium tuberculosis complex (MTBC) is a set of ecotypes that share >99.9% nucleotide identity and a clonal, almost plasmid-free, population structure. Human-adapted members are M. tuberculosis sensu stricto (lineages L1–L4, L7, L8) and M. africanum (L5, L6, plus L9 in current schemes). Animal-adapted members include M. bovis, M. caprae, M. microti, M. pinnipedii, M. orygis, M. suricattae, M. mungi. M. canettii sits just outside the clonal MTBC as a smooth, putative ancestral-like taxon.",
     "Most NAATs, including Xpert, answer “MTBC nucleic acid present.” They do not name the ecotype. That is a speciation problem, not a cartridge failure: a BCG bladder-instillation isolate, a M. bovis from unpasteurised dairy, and an L2 Beijing pulmonary strain all light the same MTBC lamp.",
-    "Region-of-difference (RD) deletions and a small SNP barcode do the actual naming. RD1 is gone in BCG. RD9 is gone in M. africanum and animal-adapted lineages. M. bovis carries a characteristic pncA H57D (or lineage-defining equivalent) that makes PZA intrinsic-R. Lineage is a covariate for mutation rate, PE/PPE content, and sometimes resistance priors — it is not a drug."
+    "Region-of-difference (RD) deletions and a small SNP barcode do the actual naming. RD1 is gone in BCG. RD9 is gone in M. africanum and animal-adapted lineages. M. bovis carries a characteristic pncA H57D (or lineage-defining equivalent) that makes PZA intrinsic-R. Lineage is a covariate for mutation rate, PE/PPE content, and sometimes resistance priors, it is not a drug."
   ],
   "deepTitle": "What a genomics lab actually calls",
   "deep": [
@@ -79,7 +79,7 @@
     },
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -163,7 +163,7 @@
     {
       "id": "mtbc-figure",
       "kind": "figure",
-      "prompt": "On the hierarchy plate, why do M. bovis and BCG sit on a different row from L1–L4?",
+      "prompt": "On the figure, why do M. bovis and BCG sit on a different row from L1–L4?",
       "choices": [
         "Because they are NTM",
         "Because they are animal-adapted / vaccine ecotypes inside MTBC, not the usual human-adapted pulmonary lineages",
@@ -171,7 +171,7 @@
         "Because Xpert cannot detect them"
       ],
       "answer": "Because they are animal-adapted / vaccine ecotypes inside MTBC, not the usual human-adapted pulmonary lineages",
-      "why": "The plate is an ecotype tree, not a NAAT tree. BCG is still MTBC.",
+      "why": "The topic is an ecotype tree, not a NAAT tree. BCG is still MTBC.",
       "whyWrong": {
         "Because they are NTM": "NTM is a separate node.",
         "Because they lack rpoB": "They have rpoB.",

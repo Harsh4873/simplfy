@@ -19,14 +19,14 @@
   ],
   "story": [
     "A residual eᵢ = yᵢ − ŷᵢ is not yet a diagnostic. Scale it. A standardised residual uses σ̂ √(1−hᵢᵢ) in the denominator because a high-leverage point is expected to have a smaller raw residual. Studentised residuals leave observation i out of σ̂.",
-    "Leverage hᵢᵢ flags unusual x. Cook’s distance and DFBETAS flag influence on β̂ — a point can have a small residual and still move a slope if it sits far out in x. In MIC-by-dose plots, the highest dose often is both.",
+    "Leverage hᵢᵢ flags unusual x. Cook’s distance and DFBETAS flag influence on β̂, a point can have a small residual and still move a slope if it sits far out in x. In MIC-by-dose plots, the highest dose often is both.",
     "QQ plots of residuals check Gaussianity of e, which you need for exact t, not for BLUE. Residual-versus-fitted and scale-location plots check curvature and heteroskedasticity, which you need for the mean and the SEs. Do not run a 12-plot ritual without a sentence."
   ],
   "deepTitle": "Leave-one-out and what to do next",
   "deep": [
-    "Hat: hᵢᵢ = xᵢᵀ (XᵀX)⁻¹ xᵢ. Rule of thumb hᵢᵢ > 2p/n is a flag, not a theorem. In designed experiments with replication, leverages are often equal by construction — diagnostics then move to residual plots.",
+    "Hat: hᵢᵢ = xᵢᵀ (XᵀX)⁻¹ xᵢ. Rule of thumb hᵢᵢ > 2p/n is a flag, not a theorem. In designed experiments with replication, leverages are often equal by construction, diagnostics then move to residual plots.",
     "Cook’s Dᵢ ∝ hᵢᵢ eᵢ² / (1−hᵢᵢ)². Large D means β̂_{(−i)} moved. Report whether the scientific conclusion (sign, interval excluding 0) moved, not only whether D exceeded 4/n.",
-    "If residual plots show a curve, the linear mean is wrong — transform Y, add a term, or leave OLS. If they show a fan, the spherical-error SE is wrong — sandwich, WLS, or a GLM variance function. If one isolate owns the slope, that is a data-point problem, not a software option.",
+    "If residual plots show a curve, the linear mean is wrong, transform Y, add a term, or leave OLS. If they show a fan, the spherical-error SE is wrong, sandwich, WLS, or a GLM variance function. If one isolate owns the slope, that is a data-point problem, not a software option.",
     "GLM Pearson and deviance residuals are the analogues. High-leverage binary points (complete separation) break MLEs rather than just Cook’s D. Diagnostics do not stop at Gaussian OLS."
   ],
   "formulas": [
@@ -183,7 +183,7 @@
         "Because Cook’s D is a likelihood"
       ],
       "answer": "Because they are different failures of the OLS story (x-space, variance, mean) and need different next moves",
-      "why": "The plate is a triage board. Do not collapse it into “check residuals.”",
+      "why": "The topic is a triage board. Do not collapse it into “check residuals.”",
       "whyWrong": {
         "Because one robust SE fixes all three": "Sandwich does not fix a curved mean or a bogus point.",
         "Because QQ plots are illegal": "They are one Gaussianity check.",

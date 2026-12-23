@@ -17,9 +17,9 @@
     "injectable"
   ],
   "story": [
-    "eis encodes an acetyltransferase that inactivates kanamycin more readily than amikacin. Promoter-up mutations (and some whiB7 mutations that increase eis expression) yield low-level KAN-R with variable AMK effect — often still AMK-S. rrs a1401g is the high-level cross-R injectable allele.",
+    "eis encodes an acetyltransferase that inactivates kanamycin more readily than amikacin. Promoter-up mutations (and some whiB7 mutations that increase eis expression) yield low-level KAN-R with variable AMK effect, often still AMK-S. rrs a1401g is the high-level cross-R injectable allele.",
     "WhiB7 is a redox-sensitive transcription factor that feeds eis, tap, and other genes. Rare whiB7 mutants can look like an eis-promoter phenocopy. Catalogue rows here have moved between editions; version-stamp them.",
-    "Clinically, kanamycin is retired from preferred regimens. This plate exists so a BAM does not scare a programme off amikacin salvage — or, conversely, so rrs 1401 is not ignored because eis is WT."
+    "Clinically, kanamycin is retired from preferred regimens. This topic exists so a BAM does not scare a programme off amikacin salvage, or, conversely, so rrs 1401 is not ignored because eis is WT."
   ],
   "deepTitle": "Capreomycin is another island",
   "deep": [

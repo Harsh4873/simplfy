@@ -24,7 +24,7 @@
   "deepTitle": "What is randomised, and the analysis that matches",
   "deep": [
     "Unit of randomisation should match the intervention: households for a ventilation trial, districts for a policy, patients for a drug. Analysing the wrong level is the ecological/atomistic fork.",
-    "Randomisation inference: the null “no effect for anyone” plus the known assignment law gives an exact (or simulation-exact) p-value by permuting Z. That is the permutation plate specialised to a design.",
+    "Randomisation inference: the null “no effect for anyone” plus the known assignment law gives an exact (or simulation-exact) p-value by permuting Z. That is the permutation topic specialised to a design.",
     "Blinding is not randomisation. It is a measurement-protection against some arrows into the recorded Y. You can randomise without blinding (cluster policy trials) and you can blind poorly after randomising.",
     "Covariate adjustment after randomisation can increase precision. It is not required for unbiasedness of the ITT difference in means. Pre-specify it. Fishing for the covariate that stars the treatment is a different assignment mechanism called the file drawer."
   ],
@@ -32,7 +32,7 @@
     {
       "id": "rand",
       "label": "Random assignment (complete, n1 treated)",
-      "expression": "P(Z = z) = 1 / C(n, n₁)   for |z|_1 = n₁",
+      "expression": "P(Z = z) = 1 / C(n, n₁) for |z|_1 = n₁",
       "note": "A known finite-population assignment law. Stratified versions multiply within strata."
     },
     {
@@ -146,7 +146,7 @@
       },
       {
         "title": "SUTVA",
-        "body": "Interference between neighbouring households may remain. Within household, members share Z by design — that is clustering, not interference of assignment, if the kit was meant for the house."
+        "body": "Interference between neighbouring households may remain. Within household, members share Z by design, that is clustering, not interference of assignment, if the kit was meant for the house."
       },
       {
         "title": "Analysis",
@@ -195,7 +195,7 @@
     {
       "id": "rand-figure",
       "kind": "figure",
-      "prompt": "On the randomisation flow plate, why is “convenience Z” an exit?",
+      "prompt": "On the randomisation figure, why is “convenience Z” an exit?",
       "figureHint": "Decision node to randomise vs convenience.",
       "choices": [
         "Because convenience assignment is still a known p(Z) like complete randomisation",
@@ -204,11 +204,11 @@
         "Because blocking is convenience"
       ],
       "answer": "Because without a known chance mechanism, confounding arrows into Z remain a live scientific problem",
-      "why": "The plate is a design spine. Convenience assignment is observational study in a lab coat.",
+      "why": "The topic is a design spine. Convenience assignment is observational study in a lab coat.",
       "whyWrong": {
         "Because convenience assignment is still a known p(Z) like complete randomisation": "It is not known in the design sense.",
         "Because NIST forbids measuring Y": "No.",
-        "Because blocking is convenience": "Blocking is restricted randomisation, next plate."
+        "Because blocking is convenience": "Blocking is restricted randomisation, next topic."
       }
     }
   ]

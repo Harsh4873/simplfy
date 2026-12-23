@@ -19,7 +19,7 @@
   ],
   "story": [
     "Let R be the number of rejections and V the number of false ones. FDR = E[V/R | R>0] P(R>0) (Benjamini–Hochberg’s original form; people often write E[V/R] with 0/0 := 0). You tolerate a fraction of mistakes among the hits, not a probability of any mistake.",
-    "BH: sort p_{(1)} ≤ … ≤ p_{(m)}, reject k̂ = max {k : p_{(k)} ≤ (k/m) α}. Under independence (and some positive dependence), this controls FDR at α. It is not Bonferroni. The implied threshold is data-dependent — more rejections licence a looser p-cut.",
+    "BH: sort p_{(1)} ≤ … ≤ p_{(m)}, reject k̂ = max {k : p_{(k)} ≤ (k/m) α}. Under independence (and some positive dependence), this controls FDR at α. It is not Bonferroni. The implied threshold is data-dependent, more rejections licence a looser p-cut.",
     "Storey’s q-value estimates, for each test, the FDR of the rejection set that includes this test and all stronger ones, with a π₀ estimate of the null fraction. A q of 0.06 is not a p of 0.06. Caption it as an FDR estimate."
   ],
   "deepTitle": "π₀, dependence, and catalogue screens",
@@ -33,7 +33,7 @@
     {
       "id": "bh",
       "label": "BH threshold",
-      "expression": "k̂ = max{k : p_{(k)} ≤ (k/m) α},   reject p_{(1)}…p_{(k̂)}",
+      "expression": "k̂ = max{k : p_{(k)} ≤ (k/m) α}, reject p_{(1)}…p_{(k̂)}",
       "note": "Controls FDR at α under independence / PRDS."
     },
     {
@@ -45,7 +45,7 @@
   ],
   "visual": {
     "kind": "flow-map",
-    "caption": "From a pile of p-values to a rejection set with an FDR contract: sort, compare to the (k/m)α line, optionally estimate π₀, report q-values. The exit to FWER is Bonferroni/Holm — a different product.",
+    "caption": "From a pile of p-values to a rejection set with an FDR contract: sort, compare to the (k/m)α line, optionally estimate π₀, report q-values. The exit to FWER is Bonferroni/Holm, a different product.",
     "nodes": [
       {
         "id": "p",
@@ -196,7 +196,7 @@
     {
       "id": "fdr-figure",
       "kind": "figure",
-      "prompt": "On the FDR flow plate, Bonferroni is a separate exit. That split exists because:",
+      "prompt": "On the FDR figure, Bonferroni is a separate exit. That split exists because:",
       "figureHint": "FDR path vs FWER path after sorting.",
       "choices": [
         "BH and Bonferroni control the same error rate with different fonts",
@@ -205,7 +205,7 @@
         "π₀ is a likelihood ratio"
       ],
       "answer": "FDR and FWER are different operating characteristics, so they are different products not two names for BH",
-      "why": "The plate is a fork in the error-rate contract.",
+      "why": "The topic is a fork in the error-rate contract.",
       "whyWrong": {
         "BH and Bonferroni control the same error rate with different fonts": "They do not.",
         "q-values are permutation p-values": "No.",

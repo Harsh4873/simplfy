@@ -18,7 +18,7 @@
     "catalogue"
   ],
   "story": [
-    "Nontuberculous mycobacteria (NTM) are environmental and opportunistic. They are acid-fast. They are not MTBC. Xpert and most TB NAATs are designed not to call them — when they do, it is news. A MGIT bottle that is AFB-positive and Xpert-negative is an NTM until proven otherwise, not “smear-positive TB with a failed cartridge.”",
+    "Nontuberculous mycobacteria (NTM) are environmental and opportunistic. They are acid-fast. They are not MTBC. Xpert and most TB NAATs are designed not to call them, when they do, it is news. A MGIT bottle that is AFB-positive and Xpert-negative is an NTM until proven otherwise, not “smear-positive TB with a failed cartridge.”",
     "M. avium complex, M. abscessus complex, and M. kansasii dominate pulmonary NTM in many clinics. Their DST grammar (macrolides, amikacin, cefoxitin) is not the WHO TB mutation catalogue. Running TBProfiler on an abscessus assembly is a category error.",
     "M. bovis BCG is MTBC, not NTM. M. canettii is MTBC-adjacent. M. leprae is a different disease. Speciation belongs on the same line as rpoB when the specimen is mycobacterial at all."
   ],
@@ -111,7 +111,7 @@
     },
     {
       "title": "CDC NTM vs TB clinical overlay",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -160,11 +160,11 @@
       "prompt": "An AFB-positive MGIT with a negative Xpert is most often:",
       "choices": [
         "Proven DS-TB",
-        "NTM or dead MTBC DNA-negative culture — speciate, do not assume HRZE",
+        "NTM or dead MTBC DNA-negative culture, speciate, do not assume HRZE",
         "Automatic RR-TB",
         "An IGRA result"
       ],
-      "answer": "NTM or dead MTBC DNA-negative culture — speciate, do not assume HRZE",
+      "answer": "NTM or dead MTBC DNA-negative culture, speciate, do not assume HRZE",
       "why": "Stain ≠ species. WRD-negative growth is a speciation problem.",
       "whyWrong": {
         "Proven DS-TB": "No NAAT, no species.",

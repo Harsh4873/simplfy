@@ -151,7 +151,7 @@ export function useSimplfySync(
       return;
     }
     setStatus(navigator.onLine ? "synced" : "offline");
-    setMessage(navigator.onLine ? undefined : "Changes stay here and sync when this device reconnects.");
+    setMessage(navigator.onLine ? undefined : "You’re offline. Changes are saved on this device and sync later.");
     setLastSyncedAt(new Date().toISOString());
   }, []);
 
@@ -364,7 +364,7 @@ export function useSimplfySync(
           setStatus(navigator.onLine ? "signed-out" : "offline");
           setMessage(signOutNoteRef.current ?? (navigator.onLine
             ? "Sign in once to sync this study desk across devices."
-            : "Offline — this study desk is saved on this device."));
+            : "You’re offline. Changes are saved on this device and sync later."));
           return;
         }
         void startSession(authUser, revision);

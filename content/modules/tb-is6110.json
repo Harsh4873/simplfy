@@ -18,7 +18,7 @@
     "fingerprint"
   ],
   "story": [
-    "IS6110 is an MTBC-typical insertion sequence, usually 1–25 copies, absent or rare in most NTM. IS1081 is more copy-stable. Xpert MTB/RIF interrogated rpoB. Ultra added IS6110 and IS1081 amplification so paucibacillary DNA still rings the bell — that is why trace exists as a semi-quantitative band below “very low.”",
+    "IS6110 is an MTBC-typical insertion sequence, usually 1–25 copies, absent or rare in most NTM. IS1081 is more copy-stable. Xpert MTB/RIF interrogated rpoB. Ultra added IS6110 and IS1081 amplification so paucibacillary DNA still rings the bell, that is why trace exists as a semi-quantitative band below “very low.”",
     "Trace plus RIF-indeterminate means the IS targets fired and the RRDR beacons did not have enough template. Prior-treated lungs can shed DNA for months. Children and extrapulmonary sites live in this band on purpose.",
     "IS6110 RFLP was the 1990s outbreak tool. WGS SNP distances replaced it. Copy-number variation still confounds mapping near insertion sites and still explains why some L1 strains with few IS6110 copies have a slightly different Ultra LOD than L2."
   ],

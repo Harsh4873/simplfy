@@ -29,7 +29,7 @@
   "deep": [
     "Rifapentine/rifampin induce ART, anticoagulants, and calcineurin inhibitors. 6H exists partly as the interaction escape hatch.",
     "6Lfx for MDR contacts is not “a bit of FQ for luck.” Confirm the source’s FQ susceptibility if you can; do not use 6Lfx if the index is FQ-R.",
-    "Pregnancy: 6H or 3HR are the usual WHO-comfortable options; rifapentine TPT safety data are more limited — follow the current module, not a tweet.",
+    "Pregnancy: 6H or 3HR are the usual WHO-comfortable options; rifapentine TPT safety data are more limited, follow the current module, not a tweet.",
     "Completion, not prescription, is the endpoint. Digital adherence and self-administered 3HP are programme tools, not a different drug."
   ],
   "visual": {
@@ -77,7 +77,7 @@
     },
     {
       "title": "CDC LTBI treatment — US overlay",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },

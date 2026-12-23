@@ -1,18 +1,16 @@
-Add a new plate by dropping a JSON file in this folder. The app glob-imports every `content/modules/*.json` at build time — no catalog index and no app rewrite.
+# Topics
 
-Each module must follow `StudyModule` in `src/catalog/types.ts`. Required:
+Each file in `modules/` is one topic. The app loads every `content/modules/*.json` at build time, so adding a file is enough to add a topic. The format is `StudyModule` in `src/catalog/types.ts`.
 
-- `id` — stable kebab-case; used in search, recall, and related links
-- `title`, `dek`, `domain` (`tb` | `stats`)
-- `aliases` and `tags` — keyword search hits these first
-- `story` — the one-screen explanation
-- `deepTitle` + `deep` — the actual math or biology, behind disclosure
-- `visual` — a typed figure spec (`kind` is one of the plate renderers)
-- `sources` — public/CC material with attribution; do not paste copyrighted books
-- `related` — ids of other modules (concept map)
-- `example` — worked stepper
-- `check` — at least one conceptual, one calculation or numeric, and one figure item when possible
+- `id`: stable, lowercase, with dashes. Used in links and flashcards.
+- `title`, `dek`, `domain` (`tb` or `stats`)
+- `aliases`, `tags`: words people might search for
+- `story`: the main explanation
+- `deepTitle`, `deep`: the detail shown under Full notes
+- `visual`: the figure
+- `example`: the worked example
+- `check`: practice questions, with at least one about the concept and one with numbers
+- `related`: ids of other topics
+- `sources`: public or openly licensed material, with title, link and license
 
-Voice: research-grade clarity on the **shelf**. The Learn screens speak more simply: analogy first, then the real term. Flagship tutor scripts live in `src/lesson/overlays.ts` keyed by module id; every other plate still gets Teach / Example / Practice / Say it back / Shelf via `lessonFromModule`.
-
-Cite WHO, NCBI Bookshelf, OpenStax, Wikipedia (CC BY-SA), and original teaching notes.
+Write for someone meeting the topic for the first time. Cite WHO, NCBI Bookshelf, OpenStax or Wikipedia (CC BY-SA), and don't paste text from copyrighted books.

@@ -1,7 +1,7 @@
 {
   "id": "stats-se-sp",
   "title": "Sensitivity, specificity, and likelihood ratios",
-  "dek": "Se = P(T+|D+), Sp = P(T−|D−). They live on the test given disease. Prevalence is not in the formula — until you want PPV.",
+  "dek": "Se = P(T+|D+), Sp = P(T−|D−). They live on the test given disease. Prevalence is not in the formula, until you want PPV.",
   "domain": "stats",
   "aliases": [
     "sensitivity",
@@ -18,22 +18,22 @@
     "TB"
   ],
   "story": [
-    "Fix a reference (culture, a composite, a latent class — say which). Sensitivity is the probability the index test is positive among the diseased. Specificity is the probability it is negative among the non-diseased. They are properties of a test-in-a-population, not of a single patient, and they move with spectrum (smear-negative disease is harder).",
-    "LR+ = Se / (1−Sp) = P(T+|D+)/P(T+|D−). LR− = (1−Se)/Sp. In a likelihood reading, the binary test contributes a factor LR+ or LR− to the odds of disease. That is Bayes for a 2×2, the same object as the Bayesian plates with a Bernoulli likelihood for T given D.",
+    "Fix a reference (culture, a composite, a latent class, say which). Sensitivity is the probability the index test is positive among the diseased. Specificity is the probability it is negative among the non-diseased. They are properties of a test-in-a-population, not of a single patient, and they move with spectrum (smear-negative disease is harder).",
+    "LR+ = Se / (1−Sp) = P(T+|D+)/P(T+|D−). LR− = (1−Se)/Sp. In a likelihood reading, the binary test contributes a factor LR+ or LR− to the odds of disease. That is Bayes for a 2×2, the same object as the Bayesian topics with a Bernoulli likelihood for T given D.",
     "TB screening: a high-sensitivity NAAT still has a false-negative rate in paucibacillary disease. A high-specificity smear still misses most HIV-associated TB. Quoting Se/Sp from a smear-positive evaluation and using it in a community screen is a spectrum bias, not a rounding error."
   ],
   "deepTitle": "Estimation, and the reference standard problem",
   "deep": [
-    "Binomial MLE: Sê = TP/(TP+FN), Sp̂ = TN/(TN+FP), with Wald or (better) score intervals. If the reference is imperfect, these estimate agreement with the reference, not Se/Sp versus truth. Latent-class models add a likelihood with two tests and a latent D — identifiable only with assumptions.",
+    "Binomial MLE: Sê = TP/(TP+FN), Sp̂ = TN/(TN+FP), with Wald or (better) score intervals. If the reference is imperfect, these estimate agreement with the reference, not Se/Sp versus truth. Latent-class models add a likelihood with two tests and a latent D, identifiable only with assumptions.",
     "ROC: vary a threshold (MIC, cycle time, trace vs positive). Each threshold is a (1−Sp, Se) point. AUC is P(score_diseased > score_not) plus ties handling. It is not a likelihood ratio at the cut you actually use.",
-    "Design: case-control sampling of known D+ and D− estimates Se and Sp efficiently and does not estimate prevalence or PPV without an external π. A survey sample estimates all four with the survey’s error structure (next plates).",
+    "Design: case-control sampling of known D+ and D− estimates Se and Sp efficiently and does not estimate prevalence or PPV without an external π. A survey sample estimates all four with the survey’s error structure (next topics).",
     "Clustered readers or labs: Se is not iid Bernoulli across 8 labs. Hierarchical β-binomial or a mixed logit for T given D is the honest likelihood."
   ],
   "formulas": [
     {
       "id": "sesp",
       "label": "Se and Sp",
-      "expression": "Se = P(T+|D+),   Sp = P(T−|D−)",
+      "expression": "Se = P(T+|D+), Sp = P(T−|D−)",
       "note": "Conditional on disease status. Prevalence does not enter."
     },
     {
@@ -86,7 +86,7 @@
     {
       "title": "Introduction to Modern Statistics, 2nd edition",
       "url": "https://openintro-ims.netlify.app/",
-      "attribution": "CC BY-SA 3.0 open text (Diez, Çetinkaya-Rundel, Barr). Probability and sampling facts only. This plate is original Simplfy teaching notes and is not a publisher-branded derivative.",
+      "attribution": "CC BY-SA 3.0 open text (Diez, Çetinkaya-Rundel, Barr). Probability and sampling facts only. This topic is original Simplfy teaching notes and is not a publisher-branded derivative.",
       "license": "CC BY-SA 3.0"
     }
   ],
@@ -99,7 +99,7 @@
   ],
   "example": {
     "title": "Xpert-like numbers in a high-burden clinic",
-    "setup": "Se = 0.88, Sp = 0.98 versus culture (schematic adult pulmonary TB). Compute LR+ and LR−. Then wait for prevalence before PPV (next plate).",
+    "setup": "Se = 0.88, Sp = 0.98 versus culture (schematic adult pulmonary TB). Compute LR+ and LR−. Then wait for prevalence before PPV (next topic).",
     "steps": [
       {
         "title": "LR+",
@@ -108,7 +108,7 @@
       },
       {
         "title": "LR−",
-        "body": "(1−0.88)/0.98 = 0.12/0.98 ≈ 0.12. A negative result is a substantial down-weight, not a metaphysical absence of MTB — especially if the prior is high or disease is paucibacillary (Se lower)."
+        "body": "(1−0.88)/0.98 = 0.12/0.98 ≈ 0.12. A negative result is a substantial down-weight, not a metaphysical absence of MTB, especially if the prior is high or disease is paucibacillary (Se lower)."
       },
       {
         "title": "Spectrum",
@@ -157,7 +157,7 @@
     {
       "id": "se-figure",
       "kind": "figure",
-      "prompt": "On the nested 2×2 plate, PPV sits in the inner box labelled “need π too.” That is because:",
+      "prompt": "On the nested 2×2 topic, PPV sits in the inner box labelled “need π too.” That is because:",
       "figureHint": "Inner: PPV/NPV; outer: Se/Sp/LR.",
       "choices": [
         "PPV = Se by definition",
@@ -168,7 +168,7 @@
       "answer": "P(D+|T+) depends on prevalence as well as Se and Sp, unlike Se itself",
       "why": "Bayes: posterior odds = LR × prior odds. Prior odds come from π.",
       "whyWrong": {
-        "PPV = Se by definition": "The confusion the plate exists to prevent.",
+        "PPV = Se by definition": "The confusion the topic exists to prevent.",
         "Likelihood ratios require π in their definition": "LR± do not include π.",
         "Specificity is PPV": "No."
       }

@@ -17,22 +17,22 @@
     "mixed models"
   ],
   "story": [
-    "Two isolates that share a recent ancestor share thousands of SNPs and often share a phenotype (resistance, virulence, geography). That is confounding by ancestry, the fork plate with U = relatedness. A naive GLM of Y on G treats those SNPs as independent experiments.",
+    "Two isolates that share a recent ancestor share thousands of SNPs and often share a phenotype (resistance, virulence, geography). That is confounding by ancestry, the fork topic with U = relatedness. A naive GLM of Y on G treats those SNPs as independent experiments.",
     "Standard repairs: include PCs of the genotype matrix as C, or a random effect u ~ N(0, τ² K) with K a kinship/realised relatedness matrix (LMM). Neither is magic if the causal mechanism is itself collinear with ancestry (a lineage-defining resistance mutation).",
-    "Bacterial populations are often clonal with occasional recombination. Human PCs-as-covariates folklore does not transfer unchanged. A phylogeny, a linear mixed model on a SNP-distance K, or a within-lineage scan are the usual TB moves. Report which, and which isolates were too close to count as two experiments."
+    "Bacterial populations are often clonal with occasional recombination. The human-genetics habit of using PCs as covariates does not carry over unchanged. A phylogeny, a linear mixed model on a SNP-distance K, or a within-lineage scan are the usual TB moves. Report which, and which isolates were too close to count as two experiments."
   ],
   "deepTitle": "What PCs and K actually model",
   "deep": [
     "PCs: the leading eigenvectors of a genotype covariance. Putting them in the mean is an additive adjustment for axes of variation. If structure is a tree with long branches, a few PCs can be a crude summary; leftover relatedness still inflates λ_GC.",
-    "LMM: Y = Xβ + u + ε, Var(u) = τ² K. This is the mixed-model plate with a specific G. It partial-pools similar isolates. The score test for a SNP then uses that V. You still should not test a SNP that was used to build K without a leave-one-chromosome-out (or leave-one-locus-out) discipline — circularity.",
+    "LMM: Y = Xβ + u + ε, Var(u) = τ² K. This is the mixed-figure with a specific G. It partial-pools similar isolates. The score test for a SNP then uses that V. You still should not test a SNP that was used to build K without a leave-one-chromosome-out (or leave-one-locus-out) discipline, circularity.",
     "Over-correction: adjusting for lineage when the scientific question is “does this lineage have higher MIC?” deletes the signal. Structure control is relative to an estimand. Write the estimand.",
-    "Transmission studies want relatedness as the object, not the nuisance. That is the phylogenetics plates. Using a GWAS LMM there is answering a different question."
+    "Transmission studies want relatedness as the object, not the nuisance. That is the phylogenetics topics. Using a GWAS LMM there is answering a different question."
   ],
   "formulas": [
     {
       "id": "lmmk",
       "label": "Kinship LMM (Gaussian sketch)",
-      "expression": "Y = Xβ + u + ε,   u ~ N(0, τ² K),   ε ~ N(0, σ² I)",
+      "expression": "Y = Xβ + u + ε, u ~ N(0, τ² K),   ε ~ N(0, σ² I)",
       "note": "K = realised relatedness. Binary Y uses a GLMM / PQL / score-test cousin."
     },
     {
@@ -171,7 +171,7 @@
         "Because mixed models forbid clustering"
       ],
       "answer": "Because isolates in a cluster share ancestry, so their (G, Y) pairs are dependent experiments",
-      "why": "That is the plate’s warning. K or a tree is how you stop pretending iid.",
+      "why": "That is the topic’s warning. K or a tree is how you stop pretending iid.",
       "whyWrong": {
         "Because fasta files are independent by definition": "The opposite claim.",
         "Because PCs require iid SNPs only": "PCs are a tool, not the reason.",

@@ -1,7 +1,7 @@
 {
   "id": "tb-crispri-hypomorphs",
   "title": "CRISPRi hypomorphs when knockouts are lethal",
-  "dek": "dCas9 roadblocks make a titratable knockdown — a hypomorph — of genes TnSeq cannot hit. Essential targets (InhA, gyrase, ATP synthase) are studied this way. A knockdown is not a clinical LOF allele.",
+  "dek": "dCas9 roadblocks make a titratable knockdown, a hypomorph, of genes TnSeq cannot hit. Essential targets (InhA, gyrase, ATP synthase) are studied this way. A knockdown is not a clinical LOF allele.",
   "domain": "tb",
   "aliases": [
     "CRISPRi Mtb",
@@ -33,17 +33,65 @@
     "kind": "mechanism-map",
     "caption": "Inducer and sgRNA recruit dCas9 to a promoter or 5′ ORF, lowering transcript and making a hypomorph. Fitness is the readout. A patient LOF allele is a different arrow (DNA change, often zero protein), not a node on this map.",
     "nodes": [
-      { "id": "ind", "label": "Inducer", "group": "drug", "x": 10, "y": 28, "sub": "titration" },
-      { "id": "dcas", "label": "dCas9 + sgRNA", "group": "enzyme", "x": 36, "y": 28, "sub": "roadblock" },
-      { "id": "prom", "label": "Promoter / 5′ CDS", "group": "target", "x": 64, "y": 28, "sub": "DNA still intact" },
-      { "id": "mrna", "label": "mRNA ↓", "group": "enzyme", "x": 64, "y": 72 },
-      { "id": "fit", "label": "Fitness / CFU", "group": "target", "x": 90, "y": 72, "sub": "hypomorph" }
+      {
+        "id": "ind",
+        "label": "Inducer",
+        "group": "drug",
+        "x": 10,
+        "y": 28,
+        "sub": "titration"
+      },
+      {
+        "id": "dcas",
+        "label": "dCas9 + sgRNA",
+        "group": "enzyme",
+        "x": 36,
+        "y": 28,
+        "sub": "roadblock"
+      },
+      {
+        "id": "prom",
+        "label": "Promoter / 5′ CDS",
+        "group": "target",
+        "x": 64,
+        "y": 28,
+        "sub": "DNA still intact"
+      },
+      {
+        "id": "mrna",
+        "label": "mRNA ↓",
+        "group": "enzyme",
+        "x": 64,
+        "y": 72
+      },
+      {
+        "id": "fit",
+        "label": "Fitness / CFU",
+        "group": "target",
+        "x": 90,
+        "y": 72,
+        "sub": "hypomorph"
+      }
     ],
     "edges": [
-      { "from": "ind", "to": "dcas" },
-      { "from": "dcas", "to": "prom", "label": "binds" },
-      { "from": "prom", "to": "mrna", "label": "block" },
-      { "from": "mrna", "to": "fit" }
+      {
+        "from": "ind",
+        "to": "dcas"
+      },
+      {
+        "from": "dcas",
+        "to": "prom",
+        "label": "binds"
+      },
+      {
+        "from": "prom",
+        "to": "mrna",
+        "label": "block"
+      },
+      {
+        "from": "mrna",
+        "to": "fit"
+      }
     ]
   },
   "sources": [
@@ -82,7 +130,7 @@
       },
       {
         "title": "Essentiality link",
-        "body": "You can CRISPRi inhA because a complete knockout is not viable on plates. That matches the essentiality plate. It still does not belong in the EMB column of a report."
+        "body": "You can CRISPRi inhA because a complete knockout is not viable on plates. That matches the essentiality topic. It still does not belong in the EMB column of a report."
       }
     ],
     "takeaway": "Hypomorphs titrate essentials. Clinical alleles are a different mutagenesis."
@@ -136,7 +184,7 @@
         "Because Himar1 sits on the same node"
       ],
       "answer": "Because CRISPRi is a transcriptional knockdown, not a sequence change like a clinical frameshift",
-      "why": "The contrast with patient LOF is the clinical hygiene of the plate.",
+      "why": "The contrast with patient LOF is the clinical hygiene of the topic.",
       "whyWrong": {
         "Because dCas9 always mutates the PAM": "dCas9 is catalytically dead.",
         "Because DNA is irrelevant to CFU": "The block is on DNA.",

@@ -19,8 +19,8 @@
   ],
   "story": [
     "Childhood TB is a diagnostic insult: low bacillary load, often no cavity, often no productive cough. Expectation of a 3+ smear is how programmes miss kids. Clinical scores plus mWRDs plus (when you can) culture are the spine; IGRA/TST can support infection but do not prove disease.",
-    "Specimen menu: induced sputum, nasopharyngeal aspirate, gastric aspirate (swallowed overnight sputum), stool for Xpert Ultra (WHO-endorsed), lymph-node FNA, CSF in meningitis. Stool is not a joke specimen — it is a logistics solution that detects swallowed MTBC DNA/bacilli.",
-    "A negative WRD never rules out pediatric TB. Treat on clinical grounds when the alternative is watching miliary disease bloom. That is WHO, not cowboy medicine — document the algorithm."
+    "Specimen menu: induced sputum, nasopharyngeal aspirate, gastric aspirate (swallowed overnight sputum), stool for Xpert Ultra (WHO-endorsed), lymph-node FNA, CSF in meningitis. Stool is not a joke specimen, it is a logistics solution that detects swallowed MTBC DNA/bacilli.",
+    "A negative WRD never rules out pediatric TB. Treat on clinical grounds when the alternative is watching miliary disease bloom. That is WHO, not cowboy medicine, document the algorithm."
   ],
   "deepTitle": "What Ultra trace means in a toddler",
   "deep": [
@@ -77,7 +77,7 @@
     },
     {
       "title": "CDC Core Curriculum — TB in children",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -138,11 +138,11 @@
       "prompt": "A toddler with miliary CXR, known smear-positive mother, and two negative NPAs should:",
       "choices": [
         "Be declared not TB because WRDs are 100% sensitive in children",
-        "Continue the pediatric disease algorithm, including possible empiric treatment — negative WRD does not rule out",
+        "Continue the pediatric disease algorithm, including possible empiric treatment, negative WRD does not rule out",
         "Start BPaLM automatically",
         "Be followed with IGRA only"
       ],
-      "answer": "Continue the pediatric disease algorithm, including possible empiric treatment — negative WRD does not rule out",
+      "answer": "Continue the pediatric disease algorithm, including possible empiric treatment, negative WRD does not rule out",
       "why": "Sensitivity is the known hole.",
       "whyWrong": {
         "Be declared not TB because WRDs are 100% sensitive in children": "They are not.",
@@ -161,7 +161,7 @@
         "That stool is culture"
       ],
       "answer": "That a negative microbiologic battery does not veto a high-probability clinical pediatric TB diagnosis",
-      "why": "Backstop layer of the plate.",
+      "why": "Backstop layer of the topic.",
       "whyWrong": {
         "That labs are optional forever": "You still try.",
         "That smear 3+ is required": "Opposite of pediatric reality.",

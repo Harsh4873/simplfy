@@ -39,19 +39,16 @@ export function DeskPage({
   return (
     <div className="page">
       <header className="page-head">
-        <p className="kicker">Sources</p>
-        <h1>Decks</h1>
+        <h1>Notes</h1>
         <p className="lede">
-          Paste a lecture dump or drop markdown / txt. Headings and bold names become flip cards.
-          One file, one deck — not a course folder. PDFs belong on Papers; a folder pack belongs
-          on Classes. The bundled tutor stays under Learn.
+          Paste your notes or add a text file. Headings and bold words become flashcards.
         </p>
       </header>
       <form className="paste" onSubmit={(event) => void onPaste(event)}>
-        <label htmlFor="note">Paste markdown to make a deck</label>
-        <textarea id="note" name="note" rows={5} placeholder="Headings and **bold names** become flip cards…" />
+        <label htmlFor="note">Your notes</label>
+        <textarea id="note" name="note" rows={5} placeholder="Paste your notes here" />
         <button type="submit" className="solid" disabled={!api.ready}>
-          File in the studio
+          Save
         </button>
       </form>
       <div
@@ -62,8 +59,8 @@ export function DeskPage({
           void filesFromDataTransfer(event.dataTransfer).then((files) => ingest(files));
         }}
       >
-        <p>Drop markdown or text files.</p>
-        <p className="hint">Each file is its own deck. Folder packs go under Classes.</p>
+        <p>Or add text files</p>
+        <p className="hint">Each file gets its own set of flashcards.</p>
         <button type="button" className="ghost" onClick={() => fileRef.current?.click()} disabled={!api.ready || api.busy}>
           Choose files
         </button>
@@ -82,7 +79,7 @@ export function DeskPage({
         />
       </div>
       {dumps.length === 0 ? (
-        <p className="lede">No decks yet. Paste above, then Study or pin to Home.</p>
+        <p className="hint">No notes yet.</p>
       ) : (
         <ul className="desk-grid">
           {dumps.map((canvas) => (

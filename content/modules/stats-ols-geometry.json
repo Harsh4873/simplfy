@@ -24,15 +24,15 @@
   "deepTitle": "Hat diagonals, collinearity, and the likelihood",
   "deep": [
     "Leverage hᵢᵢ = (P_X)ᵢᵢ, between 0 and 1, with ∑ hᵢᵢ = p. A high-leverage isolate is far in covariate space; it can own its fitted value. Geometry first, “outlier” talk second.",
-    "Collinearity: if two columns are nearly linearly dependent, col(X) is well defined but the coordinates β̂ are unstable — XᵀX has a large condition number. Predictions Ŷ can still be fine where the design actually sits.",
-    "Likelihood: under Y ~ N(Xβ, σ² I), the log-likelihood is −(n/2) log σ² − ‖Y − Xβ‖² / (2σ²). Maximising in β is exactly minimising the residual sum of squares. OLS is MLE in that Gaussian identity GLM, which is why this plate sits under the GLM family tree.",
+    "Collinearity: if two columns are nearly linearly dependent, col(X) is well defined but the coordinates β̂ are unstable, XᵀX has a large condition number. Predictions Ŷ can still be fine where the design actually sits.",
+    "Likelihood: under Y ~ N(Xβ, σ² I), the log-likelihood is −(n/2) log σ² − ‖Y − Xβ‖² / (2σ²). Maximising in β is exactly minimising the residual sum of squares. OLS is MLE in that Gaussian identity GLM, which is why this topic sits under the GLM family tree.",
     "Weighted least squares is the same picture in a different inner product: ⟨u,v⟩_W = uᵀ W v. GLS with known covariance V uses W = V⁻¹. Estimated V (GLS, mixed models) makes the projector random; that is a different sampling story."
   ],
   "formulas": [
     {
       "id": "proj",
       "label": "OLS projector",
-      "expression": "Ŷ = P_X Y,   P_X = X(XᵀX)⁻¹ Xᵀ",
+      "expression": "Ŷ = P_X Y, P_X = X(XᵀX)⁻¹ Xᵀ",
       "note": "P_X² = P_X = P_Xᵀ. Rank p if X has full column rank."
     },
     {
@@ -138,7 +138,7 @@
       },
       {
         "title": "Leverage",
-        "body": "The dose = 4 row is far from the cloud at 0–1. Its hᵢᵢ will sit well above the mean leverage p/n = 0.4. A small residual there can still be influential once you look at Cook’s distance (diagnostics plate)."
+        "body": "The dose = 4 row is far from the cloud at 0–1. Its hᵢᵢ will sit well above the mean leverage p/n = 0.4. A small residual there can still be influential once you look at Cook’s distance (diagnostics topic)."
       },
       {
         "title": "Likelihood link",

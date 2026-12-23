@@ -11,10 +11,16 @@
     "nested models",
     "deviance test"
   ],
-  "tags": ["likelihood", "model comparison", "chi-square", "GLM", "inference"],
+  "tags": [
+    "likelihood",
+    "model comparison",
+    "chi-square",
+    "GLM",
+    "inference"
+  ],
   "story": [
     "A likelihood ratio test is not a generic model bake-off. It asks a sharper question: if a simpler model is a restricted version of a fuller one, does the extra freedom move the maximized log-likelihood enough to be implausible under the restriction?",
-    "Write the reduced model as a subset of the full parameter space — usually by setting some coordinates to 0, or by tying parameters together. Fit both by maximum likelihood. The evidence against the restriction is twice the gap between those two peaks.",
+    "Write the reduced model as a subset of the full parameter space, usually by setting some coordinates to 0, or by tying parameters together. Fit both by maximum likelihood. The evidence against the restriction is twice the gap between those two peaks.",
     "Under regularity, that gap is referred to a χ² distribution whose degrees of freedom equal the number of restrictions. If the gap is large relative to that reference, the reduced model is not an adequate special case of the full one."
   ],
   "deepTitle": "The actual test",
@@ -22,8 +28,8 @@
     "Let ℓ(θ) be the log-likelihood. Suppose Θ₀ ⊂ Θ₁, with dim(Θ₁) − dim(Θ₀) = k. The Wilks statistic is Λ = 2(ℓ(θ̂₁) − ℓ(θ̂₀)). Under H₀: θ ∈ Θ₀, and standard regularity (identifiable interior point, interchange of derivative and integral, non-singular information), Λ →d χ²_k.",
     "The same comparison is the difference in residual deviance for GLMs: D₀ − D₁, which is exactly Λ when both models are estimated by ML in an exponential family. Wald and score tests are first-order equivalent to the LRT, but they are not the same finite-sample object: Wald uses only the full-model curvature, score uses only the reduced-model slope.",
     "Regularity fails on the boundary. Testing a variance component at 0, a mixture weight at 0, or a parameter on the edge of the simplex does not give a plain χ². The null distribution becomes a mixture of chi-squares, and p-values computed as χ²_k are anti-conservative. Phylogenetic and random-effect models in TB genomics hit this issue constantly.",
-    "Non-nested models (different mean structures that are not restrictions of each other) are outside Wilks. Use Vuong, AIC/BIC as estimates of predictive risk, or an encompassing model — but do not report an LRT p-value.",
-    "Wald and score tests are the other two members of the trinity (own plate). AIC and BIC reuse 2Δℓ with a penalty instead of a χ² tail (own plate). They are not LRTs with a different font. If the scientific job is a nested restriction, write Λ and k. If the job is predictive ranking of non-nested mean structures, write AIC and admit you left Wilks."
+    "Non-nested models (different mean structures that are not restrictions of each other) are outside Wilks. Use Vuong, AIC/BIC as estimates of predictive risk, or an encompassing model, but do not report an LRT p-value.",
+    "Wald and score tests are the other two members of the trinity (own topic). AIC and BIC reuse 2Δℓ with a penalty instead of a χ² tail (own topic). They are not LRTs with a different font. If the scientific job is a nested restriction, write Λ and k. If the job is predictive ranking of non-nested mean structures, write AIC and admit you left Wilks."
   ],
   "formulas": [
     {
@@ -35,15 +41,29 @@
     {
       "id": "null",
       "label": "Reference under H₀",
-      "expression": "Λ →d χ²_k ,   k = dim(Θ₁) − dim(Θ₀)",
+      "expression": "Λ →d χ²_k, k = dim(Θ₁) − dim(Θ₀)",
       "note": "Holds when the true parameter is interior and the information matrix is invertible."
     }
   ],
   "visual": {
     "kind": "nested-models",
     "caption": "The reduced model is a subset of the full parameter space. Wilks’ statistic is twice the vertical gap between the two maximized log-likelihoods, referred to χ² with degrees of freedom equal to the number of restrictions.",
-    "reduced": { "label": "Reduced M₀", "params": ["β₀", "β_tx"] },
-    "full": { "label": "Full M₁", "params": ["β₀", "β_tx", "β_lin", "β_int"] },
+    "reduced": {
+      "label": "Reduced M₀",
+      "params": [
+        "β₀",
+        "β_tx"
+      ]
+    },
+    "full": {
+      "label": "Full M₁",
+      "params": [
+        "β₀",
+        "β_tx",
+        "β_lin",
+        "β_int"
+      ]
+    },
     "statistic": "Λ = 2(ℓ₁ − ℓ₀)",
     "reference": "χ²_{Δp} under H₀"
   },
@@ -66,7 +86,14 @@
       "license": "U.S. public domain"
     }
   ],
-  "related": ["stats-foundations", "stats-wald-score", "stats-aic-bic", "stats-ols-glm", "stats-likelihood", "stats-hierarchical"],
+  "related": [
+    "stats-foundations",
+    "stats-wald-score",
+    "stats-aic-bic",
+    "stats-ols-glm",
+    "stats-likelihood",
+    "stats-hierarchical"
+  ],
   "example": {
     "title": "Lineage as an extra term in a Bernoulli GLM",
     "setup": "n = 240 RR-TB isolates. Outcome: 1 if phenotypic moxifloxacin MIC > critical concentration. Reduced model: logit π = β₀ + β_fq (presence of a gyrA QRDR mutation). Full model adds lineage (L2 vs other) and the mutation×lineage interaction. Maximized log-likelihoods: ℓ₀ = −98.4 (2 parameters), ℓ₁ = −93.1 (4 parameters).",
@@ -87,10 +114,10 @@
       },
       {
         "title": "Say what was tested",
-        "body": "Rejecting H₀ means lineage (and/or its interaction with gyrA) improves the Bernoulli likelihood enough that a two-parameter restriction is implausible. It does not by itself prove a biological interaction — look at the coefficient, the counts per lineage, and possible confounding by treatment history."
+        "body": "Rejecting H₀ means lineage (and/or its interaction with gyrA) improves the Bernoulli likelihood enough that a two-parameter restriction is implausible. It does not by itself prove a biological interaction, look at the coefficient, the counts per lineage, and possible confounding by treatment history."
       }
     ],
-    "takeaway": "Nesting, twice the log-likelihood gap, χ² with Δp degrees of freedom — and a sentence about the scientific restriction, not just a star."
+    "takeaway": "Nesting, twice the log-likelihood gap, χ² with Δp degrees of freedom, and a sentence about the scientific restriction, not just a star."
   },
   "check": [
     {
@@ -132,7 +159,7 @@
     {
       "id": "lrt-figure",
       "kind": "figure",
-      "prompt": "On the nested-model plate, what does the inner region represent?",
+      "prompt": "On the figure, what does the inner region represent?",
       "figureHint": "Look at the nested boxes labeled reduced and full.",
       "choices": [
         "The sampling distribution of the MLE under the alternative",
@@ -145,7 +172,7 @@
       "whyWrong": {
         "The sampling distribution of the MLE under the alternative": "That would be a density on the estimate, not a subset of parameter space.",
         "The rejection region of the χ² test": "Rejection lives on the Λ axis, to the right of a χ² quantile.",
-        "The posterior support of a Bayesian model": "The plate is frequentist geometry. A posterior would need a prior measure."
+        "The posterior support of a Bayesian model": "The topic is frequentist geometry. A posterior would need a prior measure."
       }
     }
   ]

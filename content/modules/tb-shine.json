@@ -24,13 +24,13 @@
   "deepTitle": "Operational traps",
   "deep": [
     "HIV-positive children were included with caveats; they still need ART clocks and sometimes longer treatment if disease is not non-severe.",
-    "Ethambutol in the intensive phase depends on HIV prevalence and extent of disease — the (E) in 2HRZ(E).",
+    "Ethambutol in the intensive phase depends on HIV prevalence and extent of disease, the (E) in 2HRZ(E).",
     "A 15-year-old with adult-type cavitation is not a SHINE case; they may be HPMZ-eligible if ≥12 and DS, or six-month HRZE.",
     "Source-case DST is pediatric DST when the child’s own NAAT is negative."
   ],
   "visual": {
     "kind": "flow-map",
-    "caption": "Pediatric DS-TB forks on severity. SHINE is the non-severe 4-month path. Severe disease, TBM, and RR-TB leave this plate.",
+    "caption": "Pediatric DS-TB forks on severity. SHINE is the non-severe 4-month path. Severe disease, TBM, and RR-TB leave this topic.",
     "nodes": [
       {
         "id": "kid",
@@ -111,7 +111,7 @@
     },
     {
       "title": "CDC Core Curriculum — TB in children",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -172,11 +172,11 @@
       "prompt": "A 13-year-old, 48 kg, adult-type cavitary DS-TB is closest to:",
       "choices": [
         "SHINE non-severe 4-month",
-        "An adult-type regimen decision (6-month HRZE or HPMZ if eligible) — not SHINE",
+        "An adult-type regimen decision (6-month HRZE or HPMZ if eligible), not SHINE",
         "Mandatory streptomycin",
         "TPT 3HP as disease therapy"
       ],
-      "answer": "An adult-type regimen decision (6-month HRZE or HPMZ if eligible) — not SHINE",
+      "answer": "An adult-type regimen decision (6-month HRZE or HPMZ if eligible), not SHINE",
       "why": "Cavitation is not non-severe. Age ≥12 may open HPMZ.",
       "whyWrong": {
         "SHINE non-severe 4-month": "Fails the severity gate.",

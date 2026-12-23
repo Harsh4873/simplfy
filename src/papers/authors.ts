@@ -2,30 +2,6 @@ export type AuthorRing = "ioerger" | "coauthor" | "field" | "literature" | "expl
 
 export const RING_ORDER: AuthorRing[] = ["ioerger", "coauthor", "field", "literature", "explainer"];
 
-/** Labels shown in the UI. Ranking is Ioerger → coauthors → field → papers → explainers; the numbers stay off-screen. */
-export const RING_COPY: Record<AuthorRing, { kicker: string; dek: string }> = {
-  ioerger: {
-    kicker: "Ioerger lab",
-    dek: "Thomas R. Ioerger is on the author list.",
-  },
-  coauthor: {
-    kicker: "People he writes with",
-    dek: "Sassetti, Rubin, DeJesus, Sacchettini, Schnappinger, Ehrt, Fortune, and that circle.",
-  },
-  field: {
-    kicker: "TB field",
-    dek: "Cole, Gagneux, Walker, CRyPTIC, Farhat, and other names the field already quotes.",
-  },
-  literature: {
-    kicker: "Papers & reviews",
-    dek: "Peer-reviewed work outside the circles above.",
-  },
-  explainer: {
-    kicker: "Explainers",
-    dek: "Wikipedia, NCBI Bookshelf, WHO, OpenStax, GeeksforGeeks, TRANSIT docs.",
-  },
-};
-
 const IOERGER = /\bioerger\b/i;
 
 const COAUTHORS = [

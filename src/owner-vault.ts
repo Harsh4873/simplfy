@@ -66,7 +66,7 @@ export async function resolveOwnerVault(
     token = await user.getIdTokenResult();
   } catch {
     throw new OwnerVaultAccessError(
-      "The shared vault could not verify this Google session. Sign in again with Google.",
+      "Couldn’t verify that sign-in. Try again.",
     );
   }
 
@@ -76,7 +76,7 @@ export async function resolveOwnerVault(
     || token.claims.email_verified !== true
   ) {
     throw new OwnerVaultAccessError(
-      "The shared vault requires a verified session signed in with Google.",
+      "Sign in with Google again to sync.",
     );
   }
 
@@ -84,7 +84,7 @@ export async function resolveOwnerVault(
   const membership = snapshot.exists() ? parseOwnerVaultMembership(snapshot.data()) : null;
   if (!membership) {
     throw new OwnerVaultAccessError(
-      "This Google account is not a member of the private harsh.bet owner vault.",
+      "Sync is only set up for the site owner. What you save here stays in this browser.",
     );
   }
   return membership;

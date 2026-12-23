@@ -20,13 +20,13 @@
   "story": [
     "Prevalence P = proportion with disease at a time (or in a defined window). Incidence is new events: either a risk (proportion of a closed cohort that develops disease over time t) or a rate (events per person-time). A survey of who has TB today estimates prevalence. A cohort of household contacts estimates incidence (with incomplete follow-up, as a rate).",
     "In a steady state, prevalence ≈ incidence rate × mean duration. Long-duration treated TB and long latency make prevalence a poor proxy for current transmission. A district can have high prevalence from old cases and falling incidence, or the reverse during an outbreak of rapid disease.",
-    "Poisson log-linear models with an offset log(person-time) target rates. Logistic models of “ever diseased in the window” target risks (or prevalences in a cross-section). Using a logit on counts without exposure time rediscovers population size (Poisson plate)."
+    "Poisson log-linear models with an offset log(person-time) target rates. Logistic models of “ever diseased in the window” target risks (or prevalences in a cross-section). Using a logit on counts without exposure time rediscovers population size (Poisson topic)."
   ],
   "deepTitle": "Risk, rate, odds, and sampling",
   "deep": [
     "Risk in a closed cohort: Yᵢ ~ Bernoulli(π), π = 1 − S(t) for a survival function. Censoring makes the Bernoulli likelihood wrong; use a hazard model or a Poisson approximation with person-time if hazards are small.",
     "Rate: events / person-time. Two events in one person still count two in a rate (if you allow repeated events); a first-event risk would not. Define the event.",
-    "Odds = π/(1−π). Case-control studies estimate odds ratios; with rare incidence, OR ≈ rate ratio or risk ratio. TB disease in a high-burden clinic is not always rare — do not paste the rare-disease slogan onto smear-positivity.",
+    "Odds = π/(1−π). Case-control studies estimate odds ratios; with rare incidence, OR ≈ rate ratio or risk ratio. TB disease in a high-burden clinic is not always rare, so do not assume the rare-disease approximation holds for smear-positivity.",
     "Sampling: a prevalent case series oversamples long-duration disease (length-biased sampling). Associations with slow chronic forms will look stronger than in an incident series. For TB, that matters if you study delayed diagnosis using a cross-section of current patients."
   ],
   "formulas": [
@@ -114,7 +114,7 @@
     {
       "title": "Introduction to Modern Statistics, 2nd edition",
       "url": "https://openintro-ims.netlify.app/",
-      "attribution": "CC BY-SA 3.0 open text (Diez, Çetinkaya-Rundel, Barr). Probability and sampling facts only. This plate is original Simplfy teaching notes and is not a publisher-branded derivative.",
+      "attribution": "CC BY-SA 3.0 open text (Diez, Çetinkaya-Rundel, Barr). Probability and sampling facts only. This topic is original Simplfy teaching notes and is not a publisher-branded derivative.",
       "license": "CC BY-SA 3.0"
     }
   ],
@@ -131,7 +131,7 @@
     "steps": [
       {
         "title": "Rates",
-        "body": "If 40 are incident counts, incidence looks similar (40/100,000 per year) — until you ask completeness of diagnosis."
+        "body": "If 40 are incident counts, incidence looks similar (40/100,000 per year), until you ask completeness of diagnosis."
       },
       {
         "title": "Prevalence cartoon",
@@ -193,7 +193,7 @@
         "Poisson offsets estimate prevalence by default"
       ],
       "answer": "A cross-sectional survey sees the stock, which mixes past incidence with duration",
-      "why": "That is the plate’s geometry. Cohorts count the inflow.",
+      "why": "That is the topic’s geometry. Cohorts count the inflow.",
       "whyWrong": {
         "A prevalence survey measures the flow of new cases directly": "Opposite.",
         "Incidence cannot be estimated in any design": "Cohorts and complete notification systems try.",

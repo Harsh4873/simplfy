@@ -18,9 +18,9 @@
     "NAAT"
   ],
   "story": [
-    "Extrapulmonary TB is not one disease. Tuberculous lymphadenitis is common and relatively reachable (FNA + WRD + cytology). Pleural TB is often an immunological effusion with few bacilli — ADA and a pleural biopsy beat a smear. Osteoarticular TB is a surgical specimen problem. Genitourinary TB may give urine culture/NAAT. Miliary is a blood-and-lung problem that masquerades as “fever of unknown.”",
-    "CSF in meningitis is an emergency specimen: WRD on CSF, culture a large volume, do not wait for a third lumbar puncture to start therapy if the prior is high. See the meningitis treatment plate for steroids and ART timing.",
-    "Always look for a pulmonary companion — not because EPTB “doesn’t transmit,” but because a missed cavity is a missed source, a missed DST, and a missed infection-control decision."
+    "Extrapulmonary TB is not one disease. Tuberculous lymphadenitis is common and relatively reachable (FNA + WRD + cytology). Pleural TB is often an immunological effusion with few bacilli, ADA and a pleural biopsy beat a smear. Osteoarticular TB is a surgical specimen problem. Genitourinary TB may give urine culture/NAAT. Miliary is a blood-and-lung problem that masquerades as “fever of unknown.”",
+    "CSF in meningitis is an emergency specimen: WRD on CSF, culture a large volume, do not wait for a third lumbar puncture to start therapy if the prior is high. See the meningitis treatment topic for steroids and ART timing.",
+    "Always look for a pulmonary companion, not because EPTB “doesn’t transmit,” but because a missed cavity is a missed source, a missed DST, and a missed infection-control decision."
   ],
   "deepTitle": "Assay-by-site priors",
   "deep": [
@@ -84,7 +84,7 @@
     },
     {
       "title": "CDC Core Curriculum — extrapulmonary TB",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -162,7 +162,7 @@
     {
       "id": "ep-figure",
       "kind": "figure",
-      "prompt": "On the constellation plate, why does “still image lung” have substantial weight?",
+      "prompt": "On the figure, why does “still image lung” have substantial weight?",
       "choices": [
         "Because all EPTB is smear 3+ pulmonary by definition",
         "Because a missed pulmonary companion changes transmission, DST sampling, and infection control",

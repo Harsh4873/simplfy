@@ -20,7 +20,7 @@
   "story": [
     "One valid level-α test has P(false rejection) ≤ α under its null. m independent valid tests have P(at least one false rejection) = 1 − (1−α)^m ≈ mα when α is small. That is why a genome of unadjusted 0.05 stars is a random number generator.",
     "Family-wise error rate (FWER) is P(V ≥ 1), V = number of false rejections. Bonferroni uses the union bound: each test at α/m, FWER ≤ α even under dependence. Šidák uses the independence formula. Holm is a stepwise FWER method that dominates Bonferroni.",
-    "False-discovery rate (next plate) is E[V/R | R>0] P(R>0), the expected fraction of rejections that are false. It is not a FWER. GWAS historically used a FWER-ish genome-wide threshold; RNA-seq and catalogue screens often use FDR. Mixing the names in a caption is a methods error."
+    "False-discovery rate (next topic) is E[V/R | R>0] P(R>0), the expected fraction of rejections that are false. It is not a FWER. GWAS historically used a FWER-ish genome-wide threshold; RNA-seq and catalogue screens often use FDR. Mixing the names in a caption is a methods error."
   ],
   "deepTitle": "Dependence, and what a p-value still is",
   "deep": [
@@ -45,7 +45,7 @@
   ],
   "visual": {
     "kind": "small-multiples",
-    "caption": "Schematic expected false rejections if you do not adjust: at α=0.05, m=1,20,200. The bars are mα under independent true nulls — the union-bound scale of the problem, not a GWAS analysis.",
+    "caption": "Schematic expected false rejections if you do not adjust: at α=0.05, m=1,20,200. The bars are mα under independent true nulls, the union-bound scale of the problem, not a GWAS analysis.",
     "panels": [
       {
         "title": "m=1 test",
@@ -135,7 +135,7 @@
       },
       {
         "title": "If you wanted discoveries not FWER",
-        "body": "BH FDR at 10% (next plate) is a different contract: among the genes you flag, you expect 10% to be false, not “64% chance of any error.”"
+        "body": "BH FDR at 10% (next topic) is a different contract: among the genes you flag, you expect 10% to be false, not “64% chance of any error.”"
       }
     ],
     "takeaway": "Define the family and the error rate. Unadjusted 0.05 across a screen is not a 5% study."
@@ -180,7 +180,7 @@
     {
       "id": "mt-figure",
       "kind": "figure",
-      "prompt": "On the multiple-testing small-multiples, E[V] grows with m while α% stays 5. The plate is saying:",
+      "prompt": "On the multiple-testing small-multiples, E[V] grows with m while α% stays 5. The topic is saying:",
       "figureHint": "Three panels, E[V] bars exploding.",
       "choices": [
         "Unadjusted α=0.05 keeps the expected number of false rejections at 5% of m, which is not a FWER of 5%",

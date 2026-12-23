@@ -18,9 +18,9 @@
     "Rv0678"
   ],
   "story": [
-    "Bedaquiline resurrected DR-TB therapy by targeting ATP synthase. It is the B in BPaLM/BPaL, BDLLfxC, BLMZ, and the 2022 9-month. Standard adult loading: 400 mg daily for 14 days, then 200 mg Monday/Wednesday/Friday through week 24 (or operational daily 200 mg — follow the handbook you are actually using).",
+    "Bedaquiline resurrected DR-TB therapy by targeting ATP synthase. It is the B in BPaLM/BPaL, BDLLfxC, BLMZ, and the 2022 9-month. Standard adult loading: 400 mg daily for 14 days, then 200 mg Monday/Wednesday/Friday through week 24 (or operational daily 200 mg, follow the handbook you are actually using).",
     "Resistance: rare high-level atpE, common-ish Rv0678 LOF, pepQ. Cross-R with clofazimine via the pump. MIC plus catalogue; CC alone is blunt.",
-    "Host: QTc (additive with FQ/CFZ/DLM), hepatitis, a black-box mortality debate from the original trial that programmes still mention while using the drug because the alternative was 20-month injectables. CYP3A4 substrate — no rifampin coadministration."
+    "Host: QTc (additive with FQ/CFZ/DLM), hepatitis, a black-box mortality debate from the original trial that programmes still mention while using the drug because the alternative was 20-month injectables. CYP3A4 substrate, no rifampin coadministration."
   ],
   "deepTitle": "PK and special populations",
   "deep": [
@@ -31,7 +31,7 @@
   ],
   "visual": {
     "kind": "model-plate",
-    "caption": "BDQ exposure as a loaded then sparse maintenance schedule (schematic). Resistance loci sit outside the PK plate on purpose: atpE vs Rv0678 are not dosing errors.",
+    "caption": "BDQ exposure as a loaded then sparse maintenance schedule (schematic). Resistance loci sit outside the PK topic on purpose: atpE vs Rv0678 are not dosing errors.",
     "plates": [
       {
         "id": "load",
@@ -183,7 +183,7 @@
         "50 mg once"
       ],
       "answer": "400 mg daily for 14 days then 200 mg thrice weekly",
-      "why": "Some SOPs use 200 mg daily maintenance — still a load-then-maintain idea.",
+      "why": "Some SOPs use 200 mg daily maintenance, still a load-then-maintain idea.",
       "whyWrong": {
         "300 mg INH daily": "INH.",
         "900 mg weekly forever": "3HP RPT-ish.",
@@ -193,7 +193,7 @@
     {
       "id": "bdq-figure",
       "kind": "figure",
-      "prompt": "On the BDQ model plate, CYP3A4 is a parameter because:",
+      "prompt": "On the BDQ figure, CYP3A4 is a parameter because:",
       "choices": [
         "It is an Mtb enzyme that activates BDQ",
         "Host CYP3A4 (induced by rifamycins, inhibited by some antiretrovirals) changes BDQ exposure",
@@ -207,7 +207,7 @@
         "CYP3A4 is atpE": "No.",
         "CYP3A4 is a smear grade": "No."
       },
-      "figureHint": "Left plate, lower param node."
+      "figureHint": "Left topic, lower param node."
     }
   ]
 }

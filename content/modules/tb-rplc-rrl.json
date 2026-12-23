@@ -18,8 +18,8 @@
     "BPaLM"
   ],
   "story": [
-    "Linezolid is an oxazolidinone that binds the 50S A-site pocket and blocks initiation/elongation. In Mtb, the practical resistance genes are rplC (ribosomal protein L3; C154R is the celebrity missense) and rrl (23S rRNA, notably G2814T/A, G2270T/C and kin in Mtb numbering — always state the scheme).",
-    "Because Mtb has a single rRNA operon, rrl alleles can fix without the multi-copy dilution you see in E. coli. They remain uncommon in many surveys — LZD pressure is newer than RIF pressure. That prior will move as BPaLM scales.",
+    "Linezolid is an oxazolidinone that binds the 50S A-site pocket and blocks initiation/elongation. In Mtb, the practical resistance genes are rplC (ribosomal protein L3; C154R is the celebrity missense) and rrl (23S rRNA, notably G2814T/A, G2270T/C and kin in Mtb numbering, always state the scheme).",
+    "Because Mtb has a single rRNA operon, rrl alleles can fix without the multi-copy dilution you see in E. coli. They remain uncommon in many surveys, LZD pressure is newer than RIF pressure. That prior will move as BPaLM scales.",
     "cfr-like methyltransferases are the Gram-positive plasmid story; they are not the Mtb clinic. Do not import a Staph board question into a BAM."
   ],
   "deepTitle": "Toxicology is part of resistance ecology",
@@ -134,7 +134,7 @@
         "Delete rpoB"
       ],
       "answer": "cfr is not the Mtb programmatic mechanism; look at rplC/rrl and the catalogue",
-      "why": "Wrong organism’s folklore.",
+      "why": "That belongs to a different organism.",
       "whyWrong": {
         "Automatically LZD-R because Staph textbooks said so": "Import error.",
         "Start kanamycin": "No.",

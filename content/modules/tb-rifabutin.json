@@ -18,7 +18,7 @@
   ],
   "story": [
     "Rifampin induces CYP3A4/UGT hard. Protease inhibitors, some immunosuppressants, and a long tail of other drugs collapse. Rifabutin induces less and is a CDC-familiar substitute in DS-TB when the companion regimen cannot be rebuilt around twice-daily dolutegravir or a rifampin-safe backbone.",
-    "WHO programmes rarely stock rifabutin as first-line TB therapy. Do not write RFB into a 2HRZE/4HR NTP recipe because a US fellow mentioned it. The molecule is still a rifamycin: rpoB RRDR resistance usually takes it down with rifampin, but some disputed alleles and MIC splits exist — treat RFB DST as its own row when it matters.",
+    "WHO programmes rarely stock rifabutin as first-line TB therapy. Do not write RFB into a 2HRZE/4HR NTP recipe because a US fellow mentioned it. The molecule is still a rifamycin: rpoB RRDR resistance usually takes it down with rifampin, but some disputed alleles and MIC splits exist, treat RFB DST as its own row when it matters.",
     "Rifapentine is the other rifamycin on WHO paper (TPT, HPMZ). It is not a gentler-inducer substitute in the rifabutin sense. Three names, three jobs."
   ],
   "deepTitle": "Uveitis and the dose",
@@ -89,7 +89,7 @@
   "sources": [
     {
       "title": "CDC Core Curriculum / ART–rifamycin overlay",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },

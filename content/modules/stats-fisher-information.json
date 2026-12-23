@@ -26,7 +26,7 @@
     "For iid data, I_n(θ) = n I₁(θ), so se(θ̂) ≈ 1/√(n I₁). That is the √n in every delta-method talk. If you change parameterisation, information transforms by a Jacobian: I_φ = I_θ / (dφ/dθ)² in 1-D. Quote SEs on the scale you interpret.",
     "Singular I(θ) means local non-identification: two directions in parameter space the data cannot separate. Classic in over-parameterised mixture models and in some clock-plus-tree phylogenetic likelihoods. A giant SE or a failed inversion is a scientific message.",
     "Cramér–Rao uses I(θ) as a bound for unbiased estimators. Asymptotic efficiency of the MLE is the statement that √n (θ̂ − θ) →d N(0, I₁⁻¹). Both fail on boundaries and for non-iid likelihoods you have not written.",
-    "In a Bernoulli experiment I₁(π) = 1/(π(1−π)). Information is smallest near 0 and 1 — rare resistance alleles are poorly estimated not because the lab is careless but because the curvature vanishes."
+    "In a Bernoulli experiment I₁(π) = 1/(π(1−π)). Information is smallest near 0 and 1, rare resistance alleles are poorly estimated not because the lab is careless but because the curvature vanishes."
   ],
   "formulas": [
     {
@@ -44,7 +44,7 @@
   ],
   "visual": {
     "kind": "nested-models",
-    "caption": "Information as curvature: a peaked log-likelihood (large I) versus a flat one (small I). The nested-model plate is reused here as a reminder that extra parameters spend curvature; a singular I is a flat ridge, not a peak.",
+    "caption": "Information as curvature: a peaked log-likelihood (large I) versus a flat one (small I). The figure is reused here as a reminder that extra parameters spend curvature; a singular I is a flat ridge, not a peak.",
     "reduced": {
       "label": "Identified slice",
       "params": [
@@ -148,7 +148,7 @@
     {
       "id": "fish-figure",
       "kind": "figure",
-      "prompt": "On the information plate, the “ridge” in the full box is warning you about:",
+      "prompt": "On the information topic, the “ridge” in the full box is warning you about:",
       "figureHint": "Full model lists θ₂ ≈ a + b θ₁ and singular I.",
       "choices": [
         "A well-identified MLE with tiny SEs",
@@ -157,11 +157,11 @@
         "A prior density"
       ],
       "answer": "A direction in parameter space the likelihood does not curve, so I is nearly singular",
-      "why": "Non-identification is flatness. Inverting I then explodes or fails — which is the correct alarm.",
+      "why": "Non-identification is flatness. Inverting I then explodes or fails, which is the correct alarm.",
       "whyWrong": {
         "A well-identified MLE with tiny SEs": "The opposite geometry.",
         "The χ² reference of an LRT": "Different object, though nested LRTs also fail when I is singular under H₀.",
-        "A prior density": "The plate is frequentist curvature."
+        "A prior density": "The topic is frequentist curvature."
       }
     }
   ]

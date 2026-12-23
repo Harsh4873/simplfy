@@ -18,8 +18,8 @@
   ],
   "story": [
     "Maximum likelihood picks the parameter that makes the observed sample most probable under the model you wrote. Formally θ̂(y) ∈ arg max_θ f(y | θ). For a regular exponential family this is often a moment match: mean of T(y) equals its expectation.",
-    "Invariance is not a slogan. If θ̂ maximises L(θ), then g(θ̂) maximises the induced likelihood for φ = g(θ), even when g is nonlinear. That is why you may maximise on the logit and report π̂ = logit⁻¹(ψ̂) without running a second optimiser.",
-    "When the maximum sits on a boundary — π̂ = 0, τ̂ = 0, a mixture weight at 0 — the score equation need not hold and the usual Normal/χ² theatre is false. Rare mutations and variance components in TB data live here more often than the Gaussian textbook admits."
+    "Invariance is useful. If θ̂ maximises L(θ), then g(θ̂) maximises the induced likelihood for φ = g(θ), even when g is nonlinear. That is why you may maximise on the logit and report π̂ = logit⁻¹(ψ̂) without running a second optimiser.",
+    "When the maximum sits on a boundary, π̂ = 0, τ̂ = 0, a mixture weight at 0, the score equation need not hold and the usual Normal and χ² approximations fail. Rare mutations and variance components in TB data live here more often than the Gaussian textbook admits."
   ],
   "deepTitle": "Score, observed information, and computation",
   "deep": [
@@ -38,7 +38,7 @@
     {
       "id": "invariance",
       "label": "Invariance",
-      "expression": "φ̂ = g(θ̂)  is an MLE of φ = g(θ)",
+      "expression": "φ̂ = g(θ̂) is an MLE of φ = g(θ)",
       "note": "No Jacobian extra term in the maximiser; the Jacobian appears in densities of transformed data, not in this mapping of estimates."
     }
   ],
@@ -146,7 +146,7 @@
       },
       {
         "title": "Invariance",
-        "body": "If you parameterise by rate λ = 1/μ, the MLE is λ̂ = 1/μ̂ = 1/3. You do not re-average the data on the rate scale and call that the MLE of λ — unless you maximised ℓ(λ) and got the same number, which you will."
+        "body": "If you parameterise by rate λ = 1/μ, the MLE is λ̂ = 1/μ̂ = 1/3. You do not re-average the data on the rate scale and call that the MLE of λ, unless you maximised ℓ(λ) and got the same number, which you will."
       }
     ],
     "takeaway": "Write ℓ, solve the score, confirm a maximum, then map with invariance if the scientific unit changed."
@@ -191,7 +191,7 @@
     {
       "id": "mle-figure",
       "kind": "figure",
-      "prompt": "On the MLE flow plate, why is there an exit labelled boundary / mixture?",
+      "prompt": "On the MLE figure, why is there an exit labelled boundary / mixture?",
       "figureHint": "Decision node splits to regular SE/LRT versus boundary.",
       "choices": [
         "Because MLEs cannot be computed on a computer",

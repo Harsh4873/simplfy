@@ -18,15 +18,15 @@
   ],
   "story": [
     "A hypothesis test starts with two scientific stories written as sets of parameters: H₀ (the restriction you might reject) and H₁ (the alternative you take seriously). A test is a measurable partition of the sample space into a rejection region R and its complement. You do not “accept H₀” in the Neyman–Pearson grammar; you fail to reject it. That wording is pedantic on purpose: absence of evidence is not a proof of the restriction.",
-    "Size (Type I error rate) is P(reject H₀ | H₀ true), usually capped at α = 0.05 by convention, not by nature. Power is P(reject H₀ | a named point in H₁). You cannot quote power without an alternative, an n, and a test. Type I and Type II already have a glossary plate; this plate is the procedure those errors belong to.",
-    "A p-value is P(discrepancy as large or larger | H₀). Comparing it to α is one way to build R. It is not P(H₀ | data), not an effect size, and not a posterior odds. The p-versus-posterior plate exists because this swap is the most expensive sentence in applied work."
+    "Size (Type I error rate) is P(reject H₀ | H₀ true), usually capped at α = 0.05 by convention, not by nature. Power is P(reject H₀ | a named point in H₁). You cannot quote power without an alternative, an n, and a test. Type I and Type II already have a glossary topic; this topic is the procedure those errors belong to.",
+    "A p-value is P(discrepancy as large or larger | H₀). Comparing it to α is one way to build R. It is not P(H₀ | data), not an effect size, and not a posterior odds. The p-versus-posterior topic exists because this swap is the most expensive sentence in applied work."
   ],
-  "deepTitle": "How to write one without theatre",
+  "deepTitle": "How to write up a test",
   "deep": [
-    "Simple versus simple: Neyman–Pearson lemma says a likelihood-ratio rejection region is most powerful at a given size (own glossary plate). Composite H₀ (θ in a set) needs a maximised null, which is why LRTs, Wald, and score exist.",
-    "Pre-specify the discrepancy. Two-sided versus one-sided, LRT versus Wald, permutation versus parametric — each is a different test. Optional stopping without a plan changes the null sampling law of the p-value.",
+    "Simple versus simple: Neyman–Pearson lemma says a likelihood-ratio rejection region is most powerful at a given size (own glossary topic). Composite H₀ (θ in a set) needs a maximised null, which is why LRTs, Wald, and score exist.",
+    "Pre-specify the discrepancy. Two-sided versus one-sided, LRT versus Wald, permutation versus parametric, each is a different test. Optional stopping without a plan changes the null sampling law of the p-value.",
     "Equivalence and non-inferiority reverse which error is which: you reject a difference larger than a margin. “p > 0.05 therefore equivalent” is not that test.",
-    "Multiple testing: each extra test is another chance at Type I. FWER and FDR (own plates) change the error-rate contract. They do not change the definition of a single test.",
+    "Multiple testing: each extra test is another chance at Type I. FWER and FDR (own topics) change the error-rate contract. They do not change the definition of a single test.",
     "In TB genomics, H₀ is often “this mutation is not associated with MIC after lineage.” Write the likelihood and the restriction. A starred SNP without a named H₀ is a ranking, not a test."
   ],
   "formulas": [
@@ -40,27 +40,83 @@
       "id": "power",
       "label": "Power at a point",
       "expression": "1 − β(θ₁) = P(Y ∈ R | θ = θ₁ ∈ H₁)",
-      "note": "Needs a named alternative. “The study was powered” without θ₁ is a slogan."
+      "note": "Needs a named alternative. “The study was powered” means nothing without θ₁."
     }
   ],
   "visual": {
     "kind": "flow-map",
     "caption": "From a named H₀ and a discrepancy to a reject / do-not-reject rule. α is a long-run property of that rule under H₀. A p-value is a tail computed on the way; it is not P(H₀ | y).",
     "nodes": [
-      { "id": "h0", "label": "H₀ as a restriction", "x": 8, "y": 48, "tone": "start" },
-      { "id": "disc", "label": "Discrepancy T(Y)", "x": 32, "y": 48, "tone": "process" },
-      { "id": "tail", "label": "p-value tail under H₀", "x": 56, "y": 28, "tone": "process" },
-      { "id": "rule", "label": "Compare to α", "x": 56, "y": 70, "tone": "decision" },
-      { "id": "rej", "label": "Reject H₀", "x": 82, "y": 28, "tone": "end" },
-      { "id": "keep", "label": "Do not reject", "x": 82, "y": 70, "tone": "end" }
+      {
+        "id": "h0",
+        "label": "H₀ as a restriction",
+        "x": 8,
+        "y": 48,
+        "tone": "start"
+      },
+      {
+        "id": "disc",
+        "label": "Discrepancy T(Y)",
+        "x": 32,
+        "y": 48,
+        "tone": "process"
+      },
+      {
+        "id": "tail",
+        "label": "p-value tail under H₀",
+        "x": 56,
+        "y": 28,
+        "tone": "process"
+      },
+      {
+        "id": "rule",
+        "label": "Compare to α",
+        "x": 56,
+        "y": 70,
+        "tone": "decision"
+      },
+      {
+        "id": "rej",
+        "label": "Reject H₀",
+        "x": 82,
+        "y": 28,
+        "tone": "end"
+      },
+      {
+        "id": "keep",
+        "label": "Do not reject",
+        "x": 82,
+        "y": 70,
+        "tone": "end"
+      }
     ],
     "edges": [
-      { "from": "h0", "to": "disc" },
-      { "from": "disc", "to": "tail" },
-      { "from": "disc", "to": "rule" },
-      { "from": "tail", "to": "rej", "label": "p ≤ α" },
-      { "from": "rule", "to": "keep", "label": "p > α" },
-      { "from": "tail", "to": "rule" }
+      {
+        "from": "h0",
+        "to": "disc"
+      },
+      {
+        "from": "disc",
+        "to": "tail"
+      },
+      {
+        "from": "disc",
+        "to": "rule"
+      },
+      {
+        "from": "tail",
+        "to": "rej",
+        "label": "p ≤ α"
+      },
+      {
+        "from": "rule",
+        "to": "keep",
+        "label": "p > α"
+      },
+      {
+        "from": "tail",
+        "to": "rule"
+      }
     ]
   },
   "sources": [
@@ -78,15 +134,12 @@
     }
   ],
   "related": [
-    "wiki-pvalue",
-    "wiki-type-errors",
-    "wiki-neyman-pearson",
     "stats-lrt",
     "stats-power",
     "stats-pvalue-versus-posterior"
   ],
   "example": {
-    "title": "A proportion test is a rule, not a vibe",
+    "title": "A proportion test is a decision rule",
     "setup": "H₀: π = 0.05 FQ-R among RR-TB. n = 40, x = 0. Someone says “zero events, so H₀ is true.” Another says “p is small because 0 is far from 0.05.”",
     "steps": [
       {
@@ -99,7 +152,7 @@
       },
       {
         "title": "Power needs an alternative",
-        "body": "Power at π = 0.01 with this n and this tail is modest. If the scientific job was to rule out 5%, you needed a larger n or a different design — that is the power plate, not a smaller α."
+        "body": "Power at π = 0.01 with this n and this tail is modest. If the scientific job was to rule out 5%, you needed a larger n or a different design, that is the power topic, not a smaller α."
       }
     ],
     "takeaway": "A test is a reject/not rule with a size. Zero events are data, not an automatic proof of H₀."
@@ -127,7 +180,12 @@
       "id": "ht-size",
       "kind": "calculation",
       "prompt": "A test rejects when p ≤ 0.05 and, under a simple H₀, p is Uniform(0,1). The Type I error rate is:",
-      "choices": ["0", "0.05", "0.95", "1"],
+      "choices": [
+        "0",
+        "0.05",
+        "0.95",
+        "1"
+      ],
       "answer": "0.05",
       "why": "P(p ≤ 0.05 | H₀) = 0.05 if p is Uniform(0,1) under H₀. That is the size of the rule.",
       "whyWrong": {
@@ -150,7 +208,7 @@
       "answer": "The tail is an input you may compare to α to define the rejection region; the decision is the rule, not the tail itself",
       "why": "A p-value can be reported without α. A test is the comparison (or an equivalent critical-value rule).",
       "whyWrong": {
-        "The p-value is already P(H₀ | y)": "That is the swap the posterior plate exists to stop.",
+        "The p-value is already P(H₀ | y)": "That is the swap the posterior topic exists to stop.",
         "You must reject whenever a p-value exists": "You can report p without a binary decision.",
         "α is computed from the alternative only": "α is a null property of the rule."
       }

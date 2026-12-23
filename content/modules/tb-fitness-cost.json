@@ -32,9 +32,24 @@
     "caption": "Schematic growth-rate distributions: wild-type broth, uncompensated S450L shifted left (cost), compensated RR restored toward WT. Transmission success can still follow the compensated mound even if a lab CI looked grim last decade.",
     "xLabel": "relative growth (schematic)",
     "curves": [
-      { "id": "wt", "label": "wild-type broth", "mean": 8, "sd": 0.8 },
-      { "id": "cost", "label": "uncompensated RR", "mean": 5.2, "sd": 1.0 },
-      { "id": "comp", "label": "compensated RR", "mean": 7.4, "sd": 0.9 }
+      {
+        "id": "wt",
+        "label": "wild-type broth",
+        "mean": 8,
+        "sd": 0.8
+      },
+      {
+        "id": "cost",
+        "label": "uncompensated RR",
+        "mean": 5.2,
+        "sd": 1.0
+      },
+      {
+        "id": "comp",
+        "label": "compensated RR",
+        "mean": 7.4,
+        "sd": 0.9
+      }
     ]
   },
   "sources": [
@@ -108,7 +123,7 @@
         "It confers BDQ-R"
       ],
       "answer": "It is tolerated relative to some other RRDR alleles and is often paired with compensatory RNAP mutations that restore fitness",
-      "why": "The rpoC plate is this sentence. Cost is not infinite.",
+      "why": "The rpoC topic is this sentence. Cost is not infinite.",
       "whyWrong": {
         "It is silent and therefore cost-free always": "S450L is missense and can be costly until compensated.",
         "Xpert cannot see it, so it spreads undetected only": "Xpert is built around RRDR; S450L is the celebrity hit.",
@@ -118,7 +133,7 @@
     {
       "id": "fit-figure",
       "kind": "figure",
-      "prompt": "On the density plate, the compensated-RR curve sits near wild-type to show:",
+      "prompt": "On the figure, the compensated-RR curve sits near wild-type to show:",
       "figureHint": "Three growth-rate mounds.",
       "choices": [
         "Compensation can restore growth toward WT without undoing the rpoB resistance mechanism",

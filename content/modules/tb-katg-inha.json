@@ -24,7 +24,7 @@
   ],
   "deepTitle": "Coordinates and LPAs",
   "deep": [
-    "MTBDRplus probes katG 315 and inhA promoter. It will miss uncommon katG loss-of-function elsewhere — those tend to be unfit and rarer in transmission, but they exist.",
+    "MTBDRplus probes katG 315 and inhA promoter. It will miss uncommon katG loss-of-function elsewhere, those tend to be unfit and rarer in transmission, but they exist.",
     "ahpC promoter-up is often compensatory for katG loss, not a primary INH mechanism to treat as the cause.",
     "High-dose INH in some MDR recipes is a bet on inhA-only low-level R. S315T does not pay that bet.",
     "Numbering: inhA promoter positions are relative to the start; do not confuse c-15t with codon 15 of InhA."
@@ -175,8 +175,8 @@
       "why": "The left shaded promoter box.",
       "whyWrong": {
         "katG codon 315": "S315T mark is far right.",
-        "rpoB RRDR": "Different plate.",
-        "gyrA QRDR": "Different plate."
+        "rpoB RRDR": "Different topic.",
+        "gyrA QRDR": "Different topic."
       },
       "figureHint": "Left region labelled inhA promoter."
     }

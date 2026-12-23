@@ -103,7 +103,7 @@ export function useStudio() {
         setDb(database);
       } catch (error) {
         console.error(error);
-        if (!cancelled) setNotice("This browser blocked the local desk. Lessons still run; canvases will not persist.");
+        if (!cancelled) setNotice("This browser is blocking storage. You can read the lessons, but nothing you add will be saved.");
       }
     })();
     return () => {
@@ -141,7 +141,7 @@ export function useStudio() {
         await refresh(db);
       } catch (error) {
         console.error(error);
-        setNotice("Could not save this canvas to the local desk.");
+        setNotice("That couldn’t be saved in this browser.");
       }
     },
     [db, refresh],
@@ -184,7 +184,7 @@ export function useStudio() {
       await upsertCanvas({
         id,
         kind: "papers",
-        title: title ?? (q ? `Lookup · ${q}` : "Papers lookup"),
+        title: title ?? (q ? `Papers about ${q}` : "Papers lookup"),
         papersQuery: q,
         collectionId,
       });
@@ -271,7 +271,7 @@ export function useStudio() {
       try {
         const batch = pickDropFiles(files);
         if (!batch.length) {
-          setNotice("Nothing ingestible in that drop (skipped binaries, .git, node_modules).");
+          setNotice("No text or PDF files were found.");
           return null;
         }
         const truncated = files.length > batch.length;
@@ -326,11 +326,11 @@ export function useStudio() {
           if (!filed.length) {
             const bits: string[] = [];
             if (skippedOversize) bits.push(skippedOversizeNote(skippedOversize));
-            if (truncated) bits.push(`kept ${batch.length} of ${files.length} (skipped binaries/repo junk, cap ${MAX_DROP_FILES})`);
+            if (truncated) bits.push(`${batch.length} of ${files.length} files were used. The limit is ${MAX_DROP_FILES}, and only text and PDF files count`);
             setNotice(
               bits.length
                 ? `${bits.join(". ")}.`
-                : "Nothing ingestible in that drop (skipped binaries, .git, node_modules).",
+                : "No text or PDF files were found.",
             );
             return null;
           }
@@ -339,15 +339,14 @@ export function useStudio() {
           const dumps = filed.length - papers;
           const bits = [
             papers && !dumps
-              ? `Filed ${papers} paper deck${papers === 1 ? "" : "s"}`
+              ? `Saved ${papers} paper${papers === 1 ? "" : "s"}`
               : papers
-                ? `Filed ${dumps} dump${dumps === 1 ? "" : "s"} and ${papers} paper${papers === 1 ? "" : "s"}`
-                : `Filed ${filed.length} deck${filed.length === 1 ? "" : "s"}`,
+                ? `Saved ${dumps} file${dumps === 1 ? "" : "s"} of notes and ${papers} paper${papers === 1 ? "" : "s"}`
+                : `Saved ${filed.length} file${filed.length === 1 ? "" : "s"} of notes`,
           ];
-          if (noteCards) bits.push(`${noteCards} recall card${noteCards === 1 ? "" : "s"}`);
-          bits.push("Study them from Sources, or pin to Home");
+          if (noteCards) bits.push(`${noteCards} flashcard${noteCards === 1 ? "" : "s"} made`);
           if (skippedOversize) bits.push(skippedOversizeNote(skippedOversize));
-          if (truncated) bits.push(`kept ${batch.length} of ${files.length} (skipped binaries/repo junk, cap ${MAX_DROP_FILES})`);
+          if (truncated) bits.push(`${batch.length} of ${files.length} files were used. The limit is ${MAX_DROP_FILES}, and only text and PDF files count`);
           setNotice(`${bits.join(". ")}.`);
           return last;
         }
@@ -436,11 +435,11 @@ export function useStudio() {
         const bits = [
           replace
             ? `Updated ${folder.name} with ${filed.length} file${filed.length === 1 ? "" : "s"}`
-            : `Filed ${filed.length} note${filed.length === 1 ? "" : "s"} in ${folder.name}`,
+            : `Added ${filed.length} file${filed.length === 1 ? "" : "s"} to ${folder.name}`,
         ];
-        if (plan.noteCards) bits.push(`${plan.noteCards} recall card${plan.noteCards === 1 ? "" : "s"} from the notes`);
+        if (plan.noteCards) bits.push(`${plan.noteCards} flashcard${plan.noteCards === 1 ? "" : "s"} made`);
         if (plan.cardsCapped) {
-          bits.push(`the class deck stopped at ${MAX_CLASS_CARDS} cards and later notes were left out`);
+          bits.push(`A class holds up to ${MAX_CLASS_CARDS} flashcards, so some of the later files have none`);
         }
         if (skippedOversize) bits.push(skippedOversizeNote(skippedOversize));
         if (skippedUnreadable) {
@@ -448,8 +447,8 @@ export function useStudio() {
             `${skippedUnreadable} file${skippedUnreadable === 1 ? "" : "s"} could not be read and ${skippedUnreadable === 1 ? "was" : "were"} skipped`,
           );
         }
-        if (truncated) bits.push(`kept ${batch.length} of ${files.length} (skipped binaries/repo junk, cap ${MAX_DROP_FILES})`);
-        if (replace && !complete) bits.push("partial import — existing files omitted from this update were kept");
+        if (truncated) bits.push(`${batch.length} of ${files.length} files were used. The limit is ${MAX_DROP_FILES}, and only text and PDF files count`);
+        if (replace && !complete) bits.push("Some files couldn’t be added, so the old ones were kept");
         setNotice(`${bits.join(". ")}.`);
         return last;
       } finally {
@@ -483,8 +482,8 @@ export function useStudio() {
         size: body.length,
         text: body,
         parseNote: kind === "paper"
-          ? "Pasted paper, stored only in this browser and cut into a study deck."
-          : "Pasted note, stored only in this browser.",
+          ? "Pasted paper"
+          : "Pasted notes",
         createdAt: Date.now(),
         brief,
         collectionId: folder?.id,
@@ -502,11 +501,11 @@ export function useStudio() {
       await refresh(db);
       const bits = [
         kind === "paper"
-          ? `Paper kept as its own deck${folder ? ` in ${folder.name}` : ""}`
-          : `Note kept in the local library${folder ? ` (${folder.name})` : ""}`,
+          ? `Paper saved${folder ? ` in ${folder.name}` : ""}`
+          : `Notes saved${folder ? ` in ${folder.name}` : ""}`,
       ];
-      if (noteCards) bits.push(`${noteCards} recall card${noteCards === 1 ? "" : "s"} — Study from Sources or pin to Home`);
-      if (cardsCapped) bits.push(`the class deck stopped at ${MAX_CLASS_CARDS} cards and later notes were left out`);
+      if (noteCards) bits.push(`${noteCards} flashcard${noteCards === 1 ? "" : "s"} made`);
+      if (cardsCapped) bits.push(`A class holds up to ${MAX_CLASS_CARDS} flashcards, so some of the later files have none`);
       setNotice(`${bits.join(". ")}.`);
       return item;
     },
@@ -602,8 +601,8 @@ export function useStudio() {
       const folderName = nextId ? (await getCollection(db, nextId))?.name : undefined;
       setNotice(
         folderName
-          ? `Filed in ${folderName}. Study it there or as its own deck.`
-          : "Detached as its own deck under Decks.",
+          ? `Moved to ${folderName}.`
+          : "Taken out of its class.",
       );
     },
     [byId, db, loaded.modules, refresh],
@@ -659,6 +658,16 @@ export function useStudio() {
     [db, refresh],
   );
 
+  const restoreDeck = useCallback(
+    async (noteId: string) => {
+      if (!db) return;
+      const item = (await listLibrary(db)).find((row) => row.id === noteId);
+      if (item) await seedNoteDeck(db, item);
+      await refresh(db);
+    },
+    [db, refresh],
+  );
+
   const continueModule: StudyModule | null = continueRef?.startsWith("module:")
     ? (byId.get(continueRef.slice(7)) ?? null)
     : null;
@@ -689,6 +698,7 @@ export function useStudio() {
     parkCheck,
     bumpRecall,
     clearRecall,
+    restoreDeck,
     remember,
     touchLesson,
     touchFileLesson,

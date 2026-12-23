@@ -19,7 +19,7 @@
   ],
   "story": [
     "Pyrazinamide is a prodrug. PncA (pyrazinamidase/nicotinamidase) converts it to pyrazinoic acid (POA). POA’s target story is still messier than INH’s (CoA metabolism, panD, acidified POA accumulation), but the resistance genetics in clinic are dominated by pncA coding and promoter mutations scattered across the gene.",
-    "There is no 81-bp PZA cassette. A five-probe cartridge cannot do this gene. tNGS panels that drop pncA amplicons must not report PZA-S. Silent phylogenetic pncA SNPs exist and are graded not-associated in the catalogue — do not regex the gene name.",
+    "There is no 81-bp PZA cassette. A five-probe cartridge cannot do this gene. tNGS panels that drop pncA amplicons must not report PZA-S. Silent phylogenetic pncA SNPs exist and are graded not-associated in the catalogue, do not regex the gene name.",
     "M. bovis and BCG carry an ancestral pncA lesion (commonly His57Asp). That is intrinsic PZA-R, not acquired MDR. H37Rv is PZA-S; it is the coordinate origin, not M. bovis."
   ],
   "deepTitle": "Phenotype is pH, genotype is scattered",

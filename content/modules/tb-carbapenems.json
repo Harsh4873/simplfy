@@ -25,7 +25,7 @@
   "deep": [
     "Without clavulanate, carbapenem MICs look terrible; with it, some isolates look interesting. Always read the companion.",
     "Ertapenem is not the TB carbapenem of record.",
-    "Pregnancy salvage sometimes lands here when injectables are forbidden and Pa is off — still a specialist construct.",
+    "Pregnancy salvage sometimes lands here when injectables are forbidden and Pa is off, still a specialist construct.",
     "Do not combine with other unexplained experimental β-lactams from Twitter."
   ],
   "visual": {
@@ -209,7 +209,7 @@
       "whyWrong": {
         "Clavulanate blocks BlaC": "That’s the useful path to PBP.",
         "INH is activated": "KatG.",
-        "QTc rises": "Other plate."
+        "QTc rises": "Other topic."
       },
       "figureHint": "Upper right."
     }

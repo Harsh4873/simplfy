@@ -17,13 +17,13 @@
     "experiment"
   ],
   "story": [
-    "NIST: blocking is the isolation of a known nuisance source of variability — batch, day, lab, sex, site — so that treatment comparisons are made inside homogeneous slices. You randomise treatments within each block. The block is in the design, so it belongs in the analysis.",
+    "NIST: blocking is the isolation of a known nuisance source of variability, batch, day, lab, sex, site, so that treatment comparisons are made inside homogeneous slices. You randomise treatments within each block. The block is in the design, so it belongs in the analysis.",
     "The payoff is precision. If labs differ a lot and you randomise treatments within lab, the lab main effect is removed from the treatment contrast’s error term (in the usual additive block model). Ignoring blocks in the analysis puts that variation back into the residual and you paid for a design you then threw away.",
     "Blocking is not matching after the fact, and it is not confounding control in an observational study (though stratified sampling is a cousin). If you cannot assign treatment, you cannot block in this sense."
   ],
   "deepTitle": "Additive blocks, interactions, and paired tests",
   "deep": [
-    "Model sketch: Y_{ij} = μ + τ_i + β_j + ε_{ij}, ε iid (or the GLM analogue). Treatment i, block j. The block sum of squares is removed from SSE. If treatment×block interaction exists and you have no replication inside cells, you cannot separate interaction from error — a reason to replicate or to use a mixed block effect.",
+    "Model sketch: Y_{ij} = μ + τ_i + β_j + ε_{ij}, ε iid (or the GLM analogue). Treatment i, block j. The block sum of squares is removed from SSE. If treatment×block interaction exists and you have no replication inside cells, you cannot separate interaction from error, a reason to replicate or to use a mixed block effect.",
     "Paired t-test is a randomised block with two treatments and blocks of size 2 (before/after only if the order was randomised or the contrast is not a causal assignment). Sign tests and permutation within pairs are the nonparametric siblings.",
     "Over-blocking: slicing until each block has almost no treatment comparison left. Under-blocking: ignoring a huge batch effect you could have balanced. Pre-specify the blocking factors you can actually assign within.",
     "In a multi-lab MIC experiment, block (or stratify) by lab. In a trial, stratify randomisation by site and sputum smear. Then use those strata in the primary analysis."
@@ -38,7 +38,7 @@
     {
       "id": "pair",
       "label": "Paired contrast",
-      "expression": "D_j = Y_{1j} − Y_{0j},   test E[D]=0",
+      "expression": "D_j = Y_{1j} − Y_{0j}, test E[D]=0",
       "note": "Blocks of size 2. Permute signs of D_j under a sharp null."
     }
   ],
@@ -173,7 +173,7 @@
         "Delete SUTVA"
       ],
       "answer": "Ignore the block structure you paid for and typically inflate (or mis-state) the residual variation for the treatment contrast",
-      "why": "The plate is nested assignment. The analysis should be nested too.",
+      "why": "The topic is nested assignment. The analysis should be nested too.",
       "whyWrong": {
         "Match the design": "It would not.",
         "Be required by Gauss–Markov": "GM is about spherical errors in a given X, not an excuse to drop blocks.",

@@ -76,7 +76,7 @@
     },
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     }
@@ -147,7 +147,7 @@
     {
       "id": "het-figure",
       "kind": "figure",
-      "prompt": "On the AF density plate, a 10% pipeline filter would most risk hiding which curve?",
+      "prompt": "On the AF figure, a 10% pipeline filter would most risk hiding which curve?",
       "choices": [
         "fixed allele near 0.96",
         "emerging minority near 0.12 if the left tail crosses 0.10, and anything smaller",

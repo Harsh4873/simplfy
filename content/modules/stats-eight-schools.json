@@ -1,7 +1,7 @@
 {
   "id": "stats-eight-schools",
   "title": "Several experiments, one hierarchical mean",
-  "dek": "When each site is noisy, a shared distribution over site effects is the scientific model. The famous eight-schools picture is this geometry — here with original district-survey numbers, not a textbook table.",
+  "dek": "When each site is noisy, a shared distribution over site effects is the scientific model. The famous eight-schools picture is this geometry, here with original district-survey numbers, not a textbook table.",
   "domain": "stats",
   "aliases": [
     "eight schools idea",
@@ -18,14 +18,14 @@
   "story": [
     "Eight labs, eight districts, eight trials: each reports an estimated effect yⱼ with a standard error σⱼ that you are, for a moment, willing to treat as known. The no-pooling picture treats the eight numbers as eight unrelated truths. The complete-pooling picture pretends they were one experiment. Both are usually wrong.",
     "Hierarchical model: yⱼ | θⱼ ~ N(θⱼ, σⱼ²), θⱼ ~ N(μ, τ²). The posterior (or BLUP) of θⱼ shrinks yⱼ toward μ by an amount that depends on σⱼ versus τ. A tiny noisy site moves a lot; a precise site keeps its identity. That is the whole visual.",
-    "τ is not a nuisance to profile into oblivion without comment. If τ is near 0, you almost complete-pool and should say the sites look exchangeable. If τ is large, you almost no-pool and the shared mean is a weak story. Estimating τ from eight noisy sites is itself noisy — show p(τ | y), not a starred test that τ = 0."
+    "τ is not a nuisance to profile into oblivion without comment. If τ is near 0, you almost complete-pool and should say the sites look exchangeable. If τ is large, you almost no-pool and the shared mean is a weak story. Estimating τ from eight noisy sites is itself noisy, show p(τ | y), not a starred test that τ = 0."
   ],
   "deepTitle": "The model, and what this is not",
   "deep": [
     "Known-σⱼ Normal is a teaching likelihood. In a real survey, σⱼ comes from a first-stage model (binomial, sandwich, design-based). Plugging in σ̂ⱼ ignores that uncertainty; a fully Bayesian stack would put a model on the raw rows. Use the two-stage version when that is all you were given in a table.",
     "The geometry is not a licence to average incompatible estimands. Eight “effects” that are actually different scientific functionals (different endpoints, different controls) should not share θⱼ ~ N(μ, τ²). Exchangeability is a scientific claim.",
     "A forest plot of no-pooling intervals plus a hierarchical diamond is the usual figure. The diamond is not an LRT. The shrunk site intervals are the ones that should appear on a map of districts.",
-    "This plate deliberately does not reproduce any copyrighted school-coaching table. The algebra is older than any one book. If you want a historical pointer, look up hierarchical Normal models in a library; do not paste them here."
+    "This topic deliberately does not reproduce any copyrighted school-coaching table. The algebra is older than any one book. If you want a historical pointer, look up hierarchical Normal models in a library; do not paste them here."
   ],
   "formulas": [
     {
@@ -37,13 +37,13 @@
     {
       "id": "shrinkj",
       "label": "Shrinkage toward μ",
-      "expression": "E[θⱼ | y, μ, τ] = Bⱼ μ + (1−Bⱼ) yⱼ,   Bⱼ = σⱼ² / (σⱼ² + τ²)",
-      "note": "Bⱼ is the weight on the shared mean — large when site j is noisy."
+      "expression": "E[θⱼ | y, μ, τ] = Bⱼ μ + (1−Bⱼ) yⱼ, Bⱼ = σⱼ² / (σⱼ² + τ²)",
+      "note": "Bⱼ is the weight on the shared mean, large when site j is noisy."
     }
   ],
   "visual": {
     "kind": "small-multiples",
-    "caption": "Eight schematic site estimates (bars at no-pool yⱼ) versus shrunk θ̃ⱼ sitting closer to a shared μ (the flatter set). Noisy sites move more. This is the multi-experiment idea, drawn with invented district SEs — not a reproduced coaching-study table.",
+    "caption": "Eight schematic site estimates (bars at no-pool yⱼ) versus shrunk θ̃ⱼ sitting closer to a shared μ (the flatter set). Noisy sites move more. This is the multi-experiment idea, drawn with invented district SEs, not a reproduced coaching-study table.",
     "panels": [
       {
         "title": "noisy sites",
@@ -118,7 +118,7 @@
     "steps": [
       {
         "title": "No pooling",
-        "body": "District 7 looks high (1.1, se 0.2). District 8 looks low (−0.5, se 0.55). A map of yⱼ will advertise 8 as “protective” and 7 as an outbreak — one of those SEs is a fog."
+        "body": "District 7 looks high (1.1, se 0.2). District 8 looks low (−0.5, se 0.55). A map of yⱼ will advertise 8 as “protective” and 7 as an outbreak, one of those SEs is a fog."
       },
       {
         "title": "Fit τ, μ",
@@ -165,7 +165,7 @@
       "whyWrong": {
         "2": "Complete pooling, B=1.",
         "10": "No pooling, B=0.",
-        "8.4": "If you swapped B and 1−B: 0.2×2 + 0.8×10 = 8.4 — the wrong weight on μ."
+        "8.4": "If you swapped B and 1−B: 0.2×2 + 0.8×10 = 8.4, the wrong weight on μ."
       }
     },
     {
@@ -182,9 +182,9 @@
       "answer": "Shrinkage is stronger when σⱼ is large relative to τ",
       "why": "That is Bⱼ geometry. The caption states the numbers are schematic, not a reproduced table.",
       "whyWrong": {
-        "Precise sites should be deleted": "Opposite — they keep their yⱼ.",
+        "Precise sites should be deleted": "Opposite, they keep their yⱼ.",
         "μ is a p-value": "μ is the shared mean.",
-        "The figure reproduces a copyrighted school table": "The plate says it does not."
+        "The figure reproduces a copyrighted school table": "The topic says it does not."
       }
     }
   ]

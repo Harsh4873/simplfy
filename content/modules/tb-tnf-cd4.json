@@ -18,7 +18,7 @@
     "reactivation"
   ],
   "story": [
-    "TNF (mostly macrophage- and T-cell-derived) maintains granuloma integrity and macrophage activation. Neutralising it — infliximab more than etanercept in the classic hierarchy — collapses containment. Incident TB on anti-TNF is often disseminated or extrapulmonary, and it can appear within months of the first infusion.",
+    "TNF (mostly macrophage- and T-cell-derived) maintains granuloma integrity and macrophage activation. Neutralising it, infliximab more than etanercept in the classic hierarchy, collapses containment. Incident TB on anti-TNF is often disseminated or extrapulmonary, and it can appear within months of the first infusion.",
     "CD4 T cells are the antigen-specific IFN-γ (and IL-2/TNF) source that IGRAs try to measure. As CD4 counts fall, both control and the assay fail. That is why advanced HIV is miliary, lymphatic, and smear-negative-with-high-burden at once.",
     "Screening for TB infection before anti-TNF (and other biologics: anti-IL-6, JAK inhibitors, anti-IL-17 with a weaker signal) plus TPT when indicated is host-directed prevention. It is the same axis as MSMD, acquired."
   ],
@@ -120,7 +120,7 @@
   "sources": [
     {
       "title": "CDC Core Curriculum — TB in immunocompromised hosts",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -186,11 +186,11 @@
       "prompt": "Observational TB risk on biologics is generally highest with infliximab among the classical agents. A patient starting etanercept still needs:",
       "choices": [
         "No screening, because etanercept risk is exactly zero",
-        "Disease screen ± IGRA/TST and TPT if indicated — rank is not a skip",
+        "Disease screen ± IGRA/TST and TPT if indicated, rank is not a skip",
         "Empirical BPaLM",
         "Stopping all methotrexate forever as TB therapy"
       ],
-      "answer": "Disease screen ± IGRA/TST and TPT if indicated — rank is not a skip",
+      "answer": "Disease screen ± IGRA/TST and TPT if indicated, rank is not a skip",
       "why": "Lower relative risk ≠ no risk.",
       "whyWrong": {
         "No screening, because etanercept risk is exactly zero": "False.",

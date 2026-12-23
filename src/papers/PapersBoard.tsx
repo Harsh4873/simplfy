@@ -1,7 +1,29 @@
 import { ExternalLink } from "../ui/ExternalLink";
-import { RING_COPY } from "./authors";
-import { furtherLinks, groupHits, lookupPapers } from "./lookup";
+import { furtherLinks, readingList } from "./lookup";
+import type { Paper } from "./corpus";
 import type { StudyModule } from "../catalog/types";
+
+function PaperList({ title, papers }: { title: string; papers: Paper[] }) {
+  if (!papers.length) return null;
+  return (
+    <section className="ring-block">
+      <h3>{title}</h3>
+      <ul className="paper-list">
+        {papers.map((paper) => (
+          <li key={paper.id} className="paper-card">
+            <ExternalLink href={paper.url}>{paper.title}</ExternalLink>
+            <p className="paper-meta">
+              {paper.authors[0] === paper.venue
+                ? paper.venue
+                : `${paper.authors.slice(0, 6).join(", ")}${paper.authors.length > 6 ? " et al." : ""} (${paper.year}). ${paper.venue}`}
+            </p>
+            <p className="hit-dek">{paper.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export function PapersBoard({
   query,
@@ -10,46 +32,24 @@ export function PapersBoard({
   query: string;
   module?: StudyModule;
 }) {
-  const hits = lookupPapers(query, module);
-  const groups = groupHits(hits);
+  const { papers, background } = readingList(query, module);
   const links = furtherLinks(query, module);
 
   return (
     <div className="papers-board">
-      {groups.length === 0 ? (
-        <p className="lede">Nothing in the local shelf matched. Use the look-further links — Ioerger first, then his circle, then the field.</p>
-      ) : null}
-      {groups.map((group) => (
-        <section key={group.ring} className="ring-block">
-          <p className="kicker">{RING_COPY[group.ring].kicker}</p>
-          <p className="section-dek">{RING_COPY[group.ring].dek}</p>
-          <ul className="paper-list">
-            {group.hits.map((hit) => (
-              <li key={hit.paper.id} className="paper-card">
-                <ExternalLink href={hit.paper.url}>{hit.paper.title}</ExternalLink>
-                <p className="paper-meta">
-                  {hit.paper.authors.slice(0, 6).join(", ")}
-                  {hit.paper.authors.length > 6 ? " et al." : ""} · {hit.paper.year} · {hit.paper.venue}
-                </p>
-                <p className="hit-dek">{hit.paper.summary}</p>
-                {hit.paper.genes?.length ? (
-                  <p className="also">Genes: {hit.paper.genes.join(" · ")}</p>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-      <section>
-        <p className="kicker">Look further</p>
-        <p className="section-dek">
-          The shelf is curated. These searches keep the same preference order: Ioerger, then the people he writes with, then TB, then the open web.
+      {!papers.length && !background.length ? (
+        <p className="lede">
+          {query.trim() ? `None of the papers here are about ${query.trim()}.` : "No papers are listed for this topic yet."} Try one of these searches.
         </p>
+      ) : null}
+      <PaperList title="Papers" papers={papers} />
+      <PaperList title="Background reading" papers={background} />
+      <section>
+        <h3>Search for more</h3>
         <ul className="look-links">
           {links.map((link) => (
             <li key={link.href}>
               <ExternalLink href={link.href}>{link.label}</ExternalLink>
-              <span className="muted"> — {link.hint}</span>
             </li>
           ))}
         </ul>

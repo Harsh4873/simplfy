@@ -19,7 +19,7 @@
     "IGRA"
   ],
   "story": [
-    "Macrophages infected with Mtb make IL-12 (and IL-23). Lymphocytes — especially CD4 T cells and NK cells — answer with IFN-γ. IFN-γ through IFNGR1/2 and STAT1 activates macrophage killing programmes (reactive nitrogen/oxygen, autophagy, antigen presentation). TNF, from macrophages and T cells, maintains granuloma structure.",
+    "Macrophages infected with Mtb make IL-12 (and IL-23). Lymphocytes, especially CD4 T cells and NK cells, answer with IFN-γ. IFN-γ through IFNGR1/2 and STAT1 activates macrophage killing programmes (reactive nitrogen/oxygen, autophagy, antigen presentation). TNF, from macrophages and T cells, maintains granuloma structure.",
     "Mendelian susceptibility to mycobacterial disease (MSMD) is the human knockout series: IFNGR1, IFNGR2, IL12B, IL12RB1, STAT1, NEMO, and others. Children with these lesions get BCG-osis and NTM, and they teach that the axis is not optional. They are rare; HIV is the common acquired phenocopy.",
     "IGRAs measure IFN-γ (or IFN-γ-secreting cells) after ESAT-6/CFP-10 stimulation. They are an assay of the axis, not a burden assay. Anergy from HIV, steroids, or anti-IFN biologics produces false negatives; that is immunology, not a lab error by default."
   ],
@@ -122,7 +122,7 @@
   "sources": [
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -189,11 +189,11 @@
       "prompt": "QFT reports IFN-γ IU/mL in antigen minus nil tubes. A patient on high-dose steroids has nil 0.02, mitogen 0.3 (low), TB antigen 0.15. The correct first read is:",
       "choices": [
         "Positive IGRA, start MDR therapy",
-        "Indeterminate / invalid because the positive-control (mitogen) axis failed — do not call negative",
+        "Indeterminate / invalid because the positive-control (mitogen) axis failed, do not call negative",
         "Proof of sterility",
         "Rifampin resistance detected"
       ],
-      "answer": "Indeterminate / invalid because the positive-control (mitogen) axis failed — do not call negative",
+      "answer": "Indeterminate / invalid because the positive-control (mitogen) axis failed, do not call negative",
       "why": "Mitogen failure means you did not demonstrate an intact IFN-γ machinery.",
       "whyWrong": {
         "Positive IGRA, start MDR therapy": "Wrong test and wrong action.",

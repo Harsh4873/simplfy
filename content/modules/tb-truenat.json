@@ -20,11 +20,11 @@
   "story": [
     "WHO groups several technologies as molecular WHO-recommended rapid diagnostics (mWRDs) for pulmonary TB: Xpert Ultra, Truenat MTB and MTB-Plus with MTB-RIF Dx, and selected other NAATs. The public-health job is the same: same-day MTBC detection and a rifampin window, closer to the patient than a reference WGS bench.",
     "Truenat is a chip-based, battery-tolerant platform used widely in India and expanding. Workflow is two-step: MTB detection, then RIF on positives. Error codes, inhibition, and “indeterminate RIF” exist here too. Do not treat a platform brand as a different biological target.",
-    "TB-LAMP detects MTBC without a RIF channel — it is a detection WRD, not a DST. Lateral-flow LAM is not an mWRD for MTBC DNA. Keep the vocabulary honest when you write an algorithm."
+    "TB-LAMP detects MTBC without a RIF channel, it is a detection WRD, not a DST. Lateral-flow LAM is not an mWRD for MTBC DNA. Keep the vocabulary honest when you write an algorithm."
   ],
   "deepTitle": "Implementation is the sensitivity",
   "deep": [
-    "A perfect cartridge in a clinic without sputum quality is still a bad test. Instruction plates belong next to the device.",
+    "A perfect cartridge in a clinic without sputum quality is still a bad test. Written instructions belong next to the device.",
     "WHO LOD and Se/Sp estimates are study-specific. Local PPV still follows prevalence.",
     "Follow-on FQ/INH testing is independent of whether the first bell was Ultra or Truenat.",
     "Connectivity (GxAlert-like) is operations, not a gene."
@@ -142,7 +142,7 @@
       },
       {
         "title": "Same follow-on logic",
-        "body": "If RR later confirms, Xpert XDR/tNGS — not a different biology."
+        "body": "If RR later confirms, Xpert XDR/tNGS, not a different biology."
       }
     ],
     "takeaway": "mWRD is a class. Brand is logistics."

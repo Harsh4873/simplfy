@@ -19,8 +19,8 @@
   ],
   "story": [
     "Ethambutol is bacteriostatic against replicating Mtb by blocking arabinogalactan assembly. It is the “guardrail” in 2HRZE: if undetected INH or RIF resistance is present, EMB reduces the chance of losing the remaining first-line drugs. Once DS is confirmed, WHO is comfortable dropping it in continuation.",
-    "Adult dose ~15 mg/kg; children ~20 mg/kg. The feared toxicity is retrobulbar optic neuropathy — colour vision, visual acuity. Counselling beats a late complaint of “can’t see red.” Renal impairment needs dose adjustment because EMB is cleared by the kidney.",
-    "embB M306 variants are the resistance hotspot; phenotypic EMB DST is historically fussy. Do not let either alone overrule a thoughtful report. See tb-embcab."
+    "Adult dose ~15 mg/kg; children ~20 mg/kg. The feared toxicity is retrobulbar optic neuropathy, colour vision, visual acuity. Counselling beats a late complaint of “can’t see red.” Renal impairment needs dose adjustment because EMB is cleared by the kidney.",
+    "embB M306 variants are the resistance hotspot; phenotypic EMB DST is historically fussy. Do not let either alone overrule a thoughtful report. See embCAB and ethambutol."
   ],
   "deepTitle": "When EMB still counts",
   "deep": [
@@ -31,7 +31,7 @@
   ],
   "visual": {
     "kind": "layered-section",
-    "caption": "EMB points at arabinogalactan in the envelope. Host toxicity points at the optic nerve — a different organ, same month of therapy.",
+    "caption": "EMB points at arabinogalactan in the envelope. Host toxicity points at the optic nerve, a different organ, same month of therapy.",
     "layers": [
       {
         "id": "ag",
@@ -102,7 +102,7 @@
       },
       {
         "title": "Adjust per handbook",
-        "body": "Extend interval or reduce dose — NTP table, not a guess. Check colour vision."
+        "body": "Extend interval or reduce dose, NTP table, not a guess. Check colour vision."
       },
       {
         "title": "If DS is already proven, dropping EMB may be the cleaner move",
@@ -151,7 +151,7 @@
     {
       "id": "emb-figure",
       "kind": "figure",
-      "prompt": "On the EMB layered plate, why is there a host optic-nerve layer?",
+      "prompt": "On the EMB figure, why is there a host optic-nerve layer?",
       "choices": [
         "Because EmbB is a human gene",
         "Because the clinically important toxicity is ocular, not an envelope lipid",

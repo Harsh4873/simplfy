@@ -19,7 +19,7 @@
   ],
   "story": [
     "Write two random variables per person: Yᵢ(1) if treated (new regimen, vaccine, community A), Yᵢ(0) if not. The individual effect is Yᵢ(1) − Yᵢ(0). You never see both. The fundamental problem of causal inference is missing data with a structure, not a GLM complaint.",
-    "SUTVA (stable unit treatment value): one version of treatment, and no interference — your neighbour’s treatment does not write your Y(1). TB transmission studies violate interference constantly. Then the potential outcome needs a richer index (who else was treated).",
+    "SUTVA (stable unit treatment value): one version of treatment, and no interference, your neighbour’s treatment does not write your Y(1). TB transmission studies violate interference constantly. Then the potential outcome needs a richer index (who else was treated).",
     "Assignment mechanism: the law of Zᵢ given covariates and potential outcomes. Randomisation makes Z independent of (Y(0),Y(1)). Observational studies replace that with a modelled ignorability claim: (Y(0),Y(1)) ⊥ Z | X. That claim is not granted by putting X in a logit."
   ],
   "deepTitle": "ATE, ATT, and what a coefficient is",
@@ -27,7 +27,7 @@
     "ATE = E[Y(1) − Y(0)]. ATT = E[Y(1) − Y(0) | Z=1]. These differ when treatment effects are heterogeneous and treatment is selective. A randomised trial with full compliance estimates an ATE for the trial population, not for the country.",
     "Under randomisation, the difference in means is unbiased for the ATE (plus SUTVA). Under ignorability and overlap, a correctly specified outcome regression, weighting by propensity scores, or a doubly robust mix can target the ATE. Overlap: if some X has P(Z=1|X) = 0 or 1, you have no empirical counterfactual there.",
     "A logit of “outcome on treatment plus covariates” estimates a conditional association. It equals a causal log odds ratio only extra assumptions (no unmeasured confounding, correct mean, no interference, consistency of the treatment variable). Write those, or write “association.”",
-    "Instrumental variables, difference-in-differences, and regression discontinuity are other assignment stories. They are not in this plate. Do not paste a DAG from a book; draw the assignment you actually had."
+    "Instrumental variables, difference-in-differences, and regression discontinuity are other assignment stories. They are not in this topic. Do not paste a DAG from a book; draw the assignment you actually had."
   ],
   "formulas": [
     {
@@ -159,11 +159,11 @@
       "prompt": "Three units with observed Y: treated 8, control 5, treated 2. You cannot compute the ATE from these three numbers alone because:",
       "choices": [
         "n<30",
-        "the missing Y(0)s and Y(1)s are not in the list — 8,5,2 are not a complete pair of potential outcomes",
+        "the missing Y(0)s and Y(1)s are not in the list, 8,5,2 are not a complete pair of potential outcomes",
         "ATE is a Bayesian object",
         "SUTVA forbids means"
       ],
-      "answer": "the missing Y(0)s and Y(1)s are not in the list — 8,5,2 are not a complete pair of potential outcomes",
+      "answer": "the missing Y(0)s and Y(1)s are not in the list, 8,5,2 are not a complete pair of potential outcomes",
       "why": "Difference of observed means needs an assignment assumption to equal an ATE. The raw three numbers are not even that difference yet without grouping, and grouping still leaves missing counterfactuals.",
       "whyWrong": {
         "n<30": "Not the reason.",
@@ -183,7 +183,7 @@
         "Fisher information"
       ],
       "answer": "The counterfactual you did not observe, which is why causal effects are not read off a single realised Y",
-      "why": "The plate is the missing-data picture of causal inference.",
+      "why": "The topic is the missing-data picture of causal inference.",
       "whyWrong": {
         "A residual from OLS": "Residuals are not potential outcomes.",
         "A prior": "No.",

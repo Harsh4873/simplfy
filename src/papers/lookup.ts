@@ -12,7 +12,6 @@ export type PaperHit = {
 export type LookLink = {
   label: string;
   href: string;
-  hint: string;
 };
 
 function tokens(raw: string): string[] {
@@ -66,10 +65,23 @@ export function lookupPapers(query: string, module?: StudyModule): PaperHit[] {
     });
 }
 
-export function groupHits(hits: PaperHit[]): { ring: AuthorRing; hits: PaperHit[] }[] {
-  return RING_ORDER.map((ring) => ({ ring, hits: hits.filter((hit) => hit.ring === ring).slice(0, 8) })).filter(
-    (group) => group.hits.length > 0,
-  );
+/** What a page shows: clear matches only, the closest first. */
+export function readingList(query: string, module?: StudyModule): { papers: Paper[]; background: Paper[] } {
+  const near = new Set(module ? [module.id, ...module.related] : []);
+  const wanted = lookupPapers(query, query.trim() ? undefined : module)
+    .filter((hit) => (query.trim() || !module ? hit.score >= 11 : hit.paper.topics.some((topic) => near.has(topic))))
+    .sort((a, b) => {
+      if (module) {
+        const direct = Number(b.paper.topics.includes(module.id)) - Number(a.paper.topics.includes(module.id));
+        if (direct) return direct;
+      }
+      return b.score - a.score || b.paper.year - a.paper.year;
+    })
+    .map((hit) => hit.paper);
+  return {
+    papers: wanted.filter((paper) => paper.kind === "paper").slice(0, 8),
+    background: wanted.filter((paper) => paper.kind === "explainer").slice(0, 4),
+  };
 }
 
 function encodeTerm(term: string): string {
@@ -77,39 +89,15 @@ function encodeTerm(term: string): string {
 }
 
 export function furtherLinks(query: string, module?: StudyModule): LookLink[] {
-  const q = (query.trim() || module?.title || module?.id || "Mycobacterium tuberculosis").replace(/\s+/g, " ");
-  const pubmed = (term: string) => `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeTerm(term)}`;
-  const scholar = (term: string) => `https://scholar.google.com/scholar?q=${encodeTerm(term)}`;
-  return [
-    {
-      label: "PubMed · Ioerger",
-      href: pubmed(`Ioerger[Author] AND (${q})`),
-      hint: "Only if he wrote on this keyword.",
-    },
-    {
-      label: "PubMed · that circle",
-      href: pubmed(`(${q}) AND (Sassetti[Author] OR Rubin[Author] OR DeJesus[Author] OR Fortune[Author] OR Sacchettini[Author])`),
-      hint: "Co-authors when the lab paper is missing.",
-    },
-    {
-      label: "PubMed · TB field",
-      href: pubmed(`(${q}) AND (tuberculosis OR Mycobacterium)`),
-      hint: "The wider literature.",
-    },
-    {
-      label: "Google Scholar",
-      href: scholar(q),
-      hint: "Preprints and PDFs the catalogue does not carry.",
-    },
-    {
-      label: "Wikipedia",
-      href: `https://en.wikipedia.org/w/index.php?search=${encodeTerm(q)}`,
-      hint: "The encyclopedia card when you need a definition first.",
-    },
-    {
-      label: "NCBI Gene",
-      href: `https://www.ncbi.nlm.nih.gov/gene/?term=${encodeTerm(`${q} Mycobacterium tuberculosis`)}`,
-      hint: "Gene lookup for locus tags and synonyms.",
-    },
+  const q = (query.trim() || module?.title || "Mycobacterium tuberculosis").replace(/\s+/g, " ");
+  const tb = !module || module.domain === "tb";
+  const links = [
+    { label: "PubMed", href: `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeTerm(tb ? `(${q}) AND tuberculosis` : q)}` },
+    { label: "Google Scholar", href: `https://scholar.google.com/scholar?q=${encodeTerm(q)}` },
+    { label: "Wikipedia", href: `https://en.wikipedia.org/w/index.php?search=${encodeTerm(q)}` },
   ];
+  if (tb) {
+    links.push({ label: "NCBI Gene", href: `https://www.ncbi.nlm.nih.gov/gene/?term=${encodeTerm(`${q} Mycobacterium tuberculosis`)}` });
+  }
+  return links;
 }

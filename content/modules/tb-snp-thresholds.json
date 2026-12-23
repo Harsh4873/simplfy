@@ -16,9 +16,9 @@
     "clock"
   ],
   "story": [
-    "Pairwise SNP distance on a core alignment is a useful integer. It is not a likelihood of a directed transmission event. A threshold — 5 SNPs for “recent,” 12 for a looser cluster — is a decision rule with a false-near and false-far rate that depends on the clock, the mask, mixed infection, and how much of the outbreak you sequenced.",
+    "Pairwise SNP distance on a core alignment is a useful integer. It is not a likelihood of a directed transmission event. A threshold, 5 SNPs for “recent,” 12 for a looser cluster, is a decision rule with a false-near and false-far rate that depends on the clock, the mask, mixed infection, and how much of the outbreak you sequenced.",
     "Published MTBC clocks are typically a fraction of a SNP per genome per year on a masked core, with wide intervals and lineage heterogeneity. Several SNPs can accumulate within a host before diagnosis. A 0-SNP pair can still be two people infected by an unsampled third. A 6-SNP pair can be household transmission plus a mask difference.",
-    "The stats transmission-genomics plate is the full caveat list. This plate is the beginner object: what the integer is, why people pick 5, and why a methods section that omits the mask is not a distance."
+    "The stats transmission-genomics topic is the full caveat list. This topic is the beginner object: what the integer is, why people pick 5, and why a methods section that omits the mask is not a distance."
   ],
   "deepTitle": "How to quote a distance without lying",
   "deep": [
@@ -31,18 +31,33 @@
     {
       "id": "clock",
       "label": "Schematic expected SNPs",
-      "expression": "E[d] ≈ 2 λ t_div   (masked core, crude)",
+      "expression": "E[d] ≈ 2 λ t_div (masked core, crude)",
       "note": "λ a clock in SNPs/genome/year; t_div a divergence time. Not a licence to invert one pair into a date."
     }
   ],
   "visual": {
     "kind": "density-shift",
-    "caption": "Schematic pairwise distances: within-host / household near zero, recent-transmission cloud overlapping a 5-SNP line, and a far within-lineage mound. The threshold is a vertical cut on overlapping densities — a screen, not a posterior edge.",
+    "caption": "Schematic pairwise distances: within-host / household near zero, recent-transmission cloud overlapping a 5-SNP line, and a far within-lineage mound. The threshold is a vertical cut on overlapping densities, a screen, not a posterior edge.",
     "xLabel": "pairwise core SNPs (schematic)",
     "curves": [
-      { "id": "hh", "label": "household / within-host", "mean": 1.2, "sd": 0.9 },
-      { "id": "recent", "label": "recent outbreak cloud", "mean": 4.5, "sd": 2.0 },
-      { "id": "far", "label": "same lineage, not recent", "mean": 18, "sd": 4.5 }
+      {
+        "id": "hh",
+        "label": "household / within-host",
+        "mean": 1.2,
+        "sd": 0.9
+      },
+      {
+        "id": "recent",
+        "label": "recent outbreak cloud",
+        "mean": 4.5,
+        "sd": 2.0
+      },
+      {
+        "id": "far",
+        "label": "same lineage, not recent",
+        "mean": 18,
+        "sd": 4.5
+      }
     ]
   },
   "sources": [
@@ -111,11 +126,11 @@
       "prompt": "Unmasked d = 12, of which 10 SNPs are in PE/PPE. Masked core d = 2. For a 5-SNP recent-transmission screen you should quote:",
       "choices": [
         "12, because more SNPs are more conservative",
-        "The masked distance (2), with the mask named — 12 was inflated by poorly mapped genes",
+        "The masked distance (2), with the mask named, 12 was inflated by poorly mapped genes",
         "0, because household is always 0",
         "400, the between-lineage prior"
       ],
-      "answer": "The masked distance (2), with the mask named — 12 was inflated by poorly mapped genes",
+      "answer": "The masked distance (2), with the mask named, 12 was inflated by poorly mapped genes",
       "why": "PE/PPE SNPs are the classic inflation. The screen uses the core integer you defined.",
       "whyWrong": {
         "12, because more SNPs are more conservative": "Inflated noise is not conservatism.",
@@ -126,7 +141,7 @@
     {
       "id": "snp-figure",
       "kind": "figure",
-      "prompt": "On the density plate, the 5-SNP idea is a cut through overlapping curves. That picture warns that:",
+      "prompt": "On the figure, the 5-SNP idea is a cut through overlapping curves. That picture warns that:",
       "figureHint": "Household, outbreak, and far-lineage mounds overlap.",
       "choices": [
         "Thresholds perfectly separate household from non-recent pairs with no errors",

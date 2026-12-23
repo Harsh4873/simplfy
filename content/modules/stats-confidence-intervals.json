@@ -90,7 +90,7 @@
     {
       "title": "Introduction to Modern Statistics, 2nd edition",
       "url": "https://openintro-ims.netlify.app/",
-      "attribution": "CC BY-SA 3.0 open text (Diez, Çetinkaya-Rundel, Barr). Probability and sampling facts only. This plate is original Simplfy teaching notes and is not a publisher-branded derivative.",
+      "attribution": "CC BY-SA 3.0 open text (Diez, Çetinkaya-Rundel, Barr). Probability and sampling facts only. This topic is original Simplfy teaching notes and is not a publisher-branded derivative.",
       "license": "CC BY-SA 3.0"
     },
     {
@@ -118,7 +118,7 @@
       },
       {
         "title": "Score / Wilson",
-        "body": "Inverting the score test keeps the interval inside (0,1) and uses p(1−p) under the candidate p, not only at p̂. The numeric interval is still wide — n = 8 is the story."
+        "body": "Inverting the score test keeps the interval inside (0,1) and uses p(1−p) under the candidate p, not only at p̂. The numeric interval is still wide, n = 8 is the story."
       },
       {
         "title": "What to write",
@@ -180,7 +180,7 @@
       "whyWrong": {
         "Wald intervals are shorter therefore better": "The bar is coverage, not width.",
         "Score intervals do not contain π̂": "Not the claim.",
-        "Coverage is a Bayesian probability in both bars": "The plate is frequentist coverage."
+        "Coverage is a Bayesian probability in both bars": "The topic is frequentist coverage."
       }
     }
   ]

@@ -1,7 +1,7 @@
 {
   "id": "tb-cxr-cad",
   "title": "CXR, CAD, and triage",
-  "dek": "Chest radiography is a sensitive triage tool, not a microbiologic proof. Computer-aided detection is a WHO-endorsed reader for screening adults — still a score, still a pretest-probability problem.",
+  "dek": "Chest radiography is a sensitive triage tool, not a microbiologic proof. Computer-aided detection is a WHO-endorsed reader for screening adults, still a score, still a pretest-probability problem.",
   "domain": "tb",
   "aliases": [
     "computer-aided detection",
@@ -20,7 +20,7 @@
   "story": [
     "CXR is among the most sensitive simple screens for pulmonary TB, and among the least specific. Scars, bronchiectasis, silicosis, cancer, and old granulomas all light up. WHO uses CXR in screening and in ruling out disease before TPT; it never licensed CXR as culture.",
     "Computer-aided detection (CAD) software reads digital CXRs and emits a score. WHO (2021 screening module, carried forward) conditionally recommends CAD for screening/triage in people ≥15 years, HIV-positive or not, as a replacement for human reader in those use cases. Thresholds are product- and prevalence-specific.",
-    "A high CAD score in a 1% prevalence community survey is mostly false positives. The same score in a symptomatic clinic is a different posterior. That sentence is the entire point of the predictive-values plate — radiology is not exempt."
+    "A high CAD score in a 1% prevalence community survey is mostly false positives. The same score in a symptomatic clinic is a different posterior. That sentence is the entire point of the predictive-values topic, radiology is not exempt."
   ],
   "deepTitle": "What CAD does not see",
   "deep": [
@@ -57,7 +57,7 @@
     },
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -134,7 +134,7 @@
     {
       "id": "cad-figure",
       "kind": "figure",
-      "prompt": "On the CAD density plate, moving the threshold rightward (toward the TB peak) does what to PPV and sensitivity?",
+      "prompt": "On the CAD figure, moving the threshold rightward (toward the TB peak) does what to PPV and sensitivity?",
       "choices": [
         "Raises PPV, lowers sensitivity",
         "Lowers PPV, raises sensitivity",

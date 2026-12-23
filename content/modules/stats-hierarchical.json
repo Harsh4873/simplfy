@@ -1,7 +1,7 @@
 {
   "id": "stats-hierarchical",
   "title": "Hierarchical models",
-  "dek": "Partial pooling: units share a prior, the prior is estimated from the units. The geometry is plates; the payoff is shrinkage.",
+  "dek": "Partial pooling: units share a prior, the prior is estimated from the units. The geometry is topics; the payoff is shrinkage.",
   "domain": "stats",
   "aliases": [
     "hierarchical",
@@ -12,7 +12,13 @@
     "shrinkage",
     "random intercept"
   ],
-  "tags": ["Bayes", "GLM", "clustering", "mixed models", "TB surveys"],
+  "tags": [
+    "Bayes",
+    "GLM",
+    "clustering",
+    "mixed models",
+    "TB surveys"
+  ],
   "story": [
     "TB data are nested whether you like it or not: reads in isolates, isolates in patients, patients in households, households in districts, districts in surveys. A pooled GLM pretends the rows are iid. A no-pooling GLM fits a separate parameter in every district and overfits the small ones.",
     "A hierarchical (multilevel, mixed-effects) model puts a distribution over unit-level parameters: θ_j ~ N(μ, τ²), then y_{ij} | θ_j ~ f(θ_j). The data update each θ_j and also estimate μ and τ. Small districts shrink toward μ; large ones keep their identity. That is partial pooling.",
@@ -24,13 +30,13 @@
     "The LRT for H₀: τ = 0 is a boundary test. The null distribution is not χ²_1; it is a 50:50 mixture of χ²_0 and χ²_1. Software that prints a naïve p-value is wrong in a known direction (anti-conservative).",
     "Bayesian hierarchies need a prior on τ. A prior that piles up at 0 (some improper and some “noninformative” choices) can overshrink. Half-t or exponential priors on scale, and checking by prior predictive, are the adult moves.",
     "Phylogenetic correlation is a hierarchical model with a different covariance: random effects along a tree, or a Gaussian process on SNP distance. Ignoring relatedness and then claiming a lineage effect is the same error as ignoring clusters in a survey.",
-    "Partial pooling is the λⱼ geometry; mixed models are the integral over u; several noisy experiments sharing a mean is the eight-sites idea (original district numbers, not a copyrighted table). Those plates are this one, unpacked. The boundary LRT for τ=0 remains the inference trap that software still prints as χ²_1."
+    "Partial pooling is the λⱼ geometry; mixed models are the integral over u; several noisy experiments sharing a mean is the eight-sites idea (original district numbers, not a copyrighted table). Those topics are this one, unpacked. The boundary LRT for τ=0 remains the inference trap that software still prints as χ²_1."
   ],
   "formulas": [
     {
       "id": "ri",
       "label": "Random-intercept GLM",
-      "expression": "g(E[y_{ij} | b_j]) = x_{ij}ᵀ β + b_j,   b_j ~ N(0, τ²)",
+      "expression": "g(E[y_{ij} | b_j]) = x_{ij}ᵀ β + b_j, b_j ~ N(0, τ²)",
       "note": "Replace the iid error story with a clustered latent intercept."
     },
     {
@@ -42,12 +48,43 @@
   ],
   "visual": {
     "kind": "hierarchy",
-    "caption": "Partial pooling as nested plates: isolates share a patient, patients share a district, districts share a survey mean. Each level has a variance; ignoring a level dumps that variance into the likelihood as fake independence.",
+    "caption": "Partial pooling as nested topics: isolates share a patient, patients share a district, districts share a survey mean. Each level has a variance; ignoring a level dumps that variance into the likelihood as fake independence.",
     "layers": [
-      { "title": "Survey / lab", "nodes": ["μ, τ_district"] },
-      { "title": "District", "nodes": ["A", "B", "C", "D"] },
-      { "title": "Patient / isolate", "nodes": ["A1", "A2", "B1", "C1", "C2", "C3", "D1"] },
-      { "title": "Reads / phenotype", "nodes": ["gDST", "MIC", "AF"] }
+      {
+        "title": "Survey / lab",
+        "nodes": [
+          "μ, τ_district"
+        ]
+      },
+      {
+        "title": "District",
+        "nodes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "title": "Patient / isolate",
+        "nodes": [
+          "A1",
+          "A2",
+          "B1",
+          "C1",
+          "C2",
+          "C3",
+          "D1"
+        ]
+      },
+      {
+        "title": "Reads / phenotype",
+        "nodes": [
+          "gDST",
+          "MIC",
+          "AF"
+        ]
+      }
     ]
   },
   "sources": [
@@ -69,7 +106,14 @@
       "license": "Citation only"
     }
   ],
-  "related": ["stats-partial-pooling", "stats-mixed-models", "stats-eight-schools", "stats-bayesian", "stats-lrt", "tb-wgs-dst"],
+  "related": [
+    "stats-partial-pooling",
+    "stats-mixed-models",
+    "stats-eight-schools",
+    "stats-bayesian",
+    "stats-lrt",
+    "tb-wgs-dst"
+  ],
   "example": {
     "title": "District FQ-R rates with n_j = 4",
     "setup": "Four districts report FQ-R among RR-TB: 0/4, 1/5, 3/40, 12/50. A no-pooling analyst quotes 0%, 20%, 7.5%, 24%. A hierarchical Beta-Binomial (or logit-normal) shares strength.",
@@ -130,7 +174,7 @@
     {
       "id": "hier-figure",
       "kind": "figure",
-      "prompt": "On the nested-plates figure, what scientific mistake is “ignoring a level” making?",
+      "prompt": "On the nested-topics figure, what scientific mistake is “ignoring a level” making?",
       "figureHint": "Survey → district → patient/isolate → reads/phenotype.",
       "choices": [
         "It removes the need for a likelihood",
@@ -139,9 +183,9 @@
         "It converts the model into an LRT automatically"
       ],
       "answer": "It treats correlated units as independent, dumping between-unit variance into fake precision",
-      "why": "That is why SEs collapse when you ignore clustering. The plate is a warning about the likelihood’s independence assumption.",
+      "why": "That is why SEs collapse when you ignore clustering. The topic is a warning about the likelihood’s independence assumption.",
       "whyWrong": {
-        "It removes the need for a likelihood": "You still have one — a wrong one.",
+        "It removes the need for a likelihood": "You still have one, a wrong one.",
         "It forces a Poisson variance": "Unrelated.",
         "It converts the model into an LRT automatically": "Unrelated."
       }

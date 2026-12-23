@@ -29,13 +29,7 @@ function PlateFrame({ children }: { children: ReactNode }) {
           <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke={vis.ink} strokeWidth="1.35" />
         </marker>
       </defs>
-      <rect x="0.5" y="0.5" width="639" height="299" fill={vis.paper} stroke={vis.rule} strokeWidth="1" />
-      <g stroke={vis.ink} strokeWidth={vis.sw} fill="none">
-        <path d="M14 26h14M14 26v14" />
-        <path d="M626 26h-14M626 26v14" />
-        <path d="M14 274h14M14 274v-14" />
-        <path d="M626 274h-14M626 274v-14" />
-      </g>
+      <rect width="640" height="300" fill={vis.paper} />
       <MarkerId.Provider value={marker}>{children}</MarkerId.Provider>
     </svg>
   );
@@ -588,7 +582,7 @@ function Constellation({ spec }: { spec: ConstellationVisual }) {
   );
 }
 
-export function VisualPlate({ spec, kicker }: { spec: VisualSpec; kicker: string }) {
+export function VisualPlate({ spec, kicker }: { spec: VisualSpec; kicker?: string }) {
   let figure: ReactNode;
   switch (spec.kind) {
     case "layered-section":
@@ -629,7 +623,7 @@ export function VisualPlate({ spec, kicker }: { spec: VisualSpec; kicker: string
   }
   return (
     <figure className="plate">
-      <figcaption className="plate-kicker">{kicker}</figcaption>
+      {kicker ? <figcaption className="plate-kicker">{kicker}</figcaption> : null}
       <div className="plate-scroll">
         <PlateCaption.Provider value={spec.caption}>{figure}</PlateCaption.Provider>
       </div>

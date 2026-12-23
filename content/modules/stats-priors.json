@@ -26,7 +26,7 @@
     "Improper priors (p(θ) ∝ 1 on ℝ) can yield proper posteriors in nice GLMs and fail in mixed models (variance components). A sampler that “sort of ran” is not a proof of propriety. Prefer a proper weakly informative prior on scales.",
     "Hierarchical priors are how you stop pretending 40 mutation-specific error rates are unrelated: θⱼ ~ N(μ, τ²), with priors on μ, τ. That is a scientific claim of exchangeability, not a computational trick. If one gene is a known outlier mechanism, it should not share that θⱼ distribution blindly.",
     "Jacobian warning: a prior that is flat on σ is not flat on log σ. Always name the parameterisation. The same goes for π versus logit π versus the two Beta parameters.",
-    "Sensitivity: for rare events, show two or three priors you could defend in lab meeting. If conclusions flip, the data were not decisive — that is the result."
+    "Sensitivity: for rare events, show two or three priors you could defend in lab meeting. If conclusions flip, the data were not decisive, that is the result."
   ],
   "formulas": [
     {
@@ -99,7 +99,7 @@
     "steps": [
       {
         "title": "Push forward",
-        "body": "β₀ ~ N(0,100) implies π = logit⁻¹(β₀) is almost a point mass at 0 and 1 with a thin bridge. Most prior draws are π ≈ 0 or 1 — a strong claim about a resistance probability."
+        "body": "β₀ ~ N(0,100) implies π = logit⁻¹(β₀) is almost a point mass at 0 and 1 with a thin bridge. Most prior draws are π ≈ 0 or 1, a strong claim about a resistance probability."
       },
       {
         "title": "A lab-scale alternative",
@@ -142,7 +142,7 @@
         "2"
       ],
       "answer": "0.2",
-      "why": "2/(2+8) = 0.2. Variance is ab/[(a+b)²(a+b+1)] = 16/(100×11) ≈ 0.0145, SD ≈ 0.12 as on the plate.",
+      "why": "2/(2+8) = 0.2. Variance is ab/[(a+b)²(a+b+1)] = 16/(100×11) ≈ 0.0145, SD ≈ 0.12 as on the figure.",
       "whyWrong": {
         "0.25": "2/8, missing the sum in the denominator.",
         "0.5": "Beta(1,1) mean.",
@@ -152,7 +152,7 @@
     {
       "id": "prior-figure",
       "kind": "figure",
-      "prompt": "On the prior plate, why is the U-shaped curve labelled as a claim about extremes?",
+      "prompt": "On the prior topic, why is the U-shaped curve labelled as a claim about extremes?",
       "figureHint": "Three Betas including a wide U-shape.",
       "choices": [
         "Because Beta(0.5,0.5)-like shapes put extra prior mass near 0 and 1",
@@ -161,11 +161,11 @@
         "Because Fisher information is U-shaped"
       ],
       "answer": "Because Beta(0.5,0.5)-like shapes put extra prior mass near 0 and 1",
-      "why": "Jeffreys for Bernoulli is Beta(½,½). It is a statement that extremes are more plausible a priori than 0.5 — often the opposite of a lab intuition for a rare allele.",
+      "why": "Jeffreys for Bernoulli is Beta(½,½). It is a statement that extremes are more plausible a priori than 0.5, often the opposite of a lab intuition for a rare allele.",
       "whyWrong": {
         "Because U-shaped priors are uniform": "Uniform is Beta(1,1), the first curve.",
         "Because that curve is a likelihood": "These are priors.",
-        "Because Fisher information is U-shaped": "I(π)=1/(π(1−π)) is U-shaped, which is why Jeffreys is; the plate is still a prior drawing."
+        "Because Fisher information is U-shaped": "I(π)=1/(π(1−π)) is U-shaped, which is why Jeffreys is; the topic is still a prior drawing."
       }
     }
   ]

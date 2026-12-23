@@ -18,7 +18,7 @@
     "mmpL5"
   ],
   "story": [
-    "Rv0678 encodes a MarR-family repressor (MmpR5) of the mmpS5-mmpL5 operon. Frameshifts, premature stops, and some missense alleles derepress MmpL5, pumping out bedaquiline and, overlapping, clofazimine. MIC shifts are often modest — enough to matter under drug pressure, easy to miss with a blunt CC.",
+    "Rv0678 encodes a MarR-family repressor (MmpR5) of the mmpS5-mmpL5 operon. Frameshifts, premature stops, and some missense alleles derepress MmpL5, pumping out bedaquiline and, overlapping, clofazimine. MIC shifts are often modest, enough to matter under drug pressure, easy to miss with a blunt CC.",
     "pepQ (a putative peptidase) is a third BDQ-associated locus with smaller, context-dependent shifts. atpE remains the rare high-level target path. A BDQ report that only lists atpE is a 2013 report.",
     "WHO catalogue 2nd ed listed dozens of BDQ-associated variants, most in this regulator/pump axis, and a long uncertain tail. Do not over-call every Rv0678 missense as high-level R. Do not under-call a clear LOF frameshift."
   ],
@@ -133,7 +133,7 @@
       },
       {
         "title": "Use the MIC",
-        "body": "Borderline MIC plus uncertain allele is a humility zone, not an automatic BPaLM abort — and not a free pass. Document, consider TDM/expert, watch cultures."
+        "body": "Borderline MIC plus uncertain allele is a humility zone, not an automatic BPaLM abort, and not a free pass. Document, consider TDM/expert, watch cultures."
       },
       {
         "title": "Do not also drop CFZ “for solidarity” without data",

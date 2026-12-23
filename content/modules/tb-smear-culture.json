@@ -20,7 +20,7 @@
   ],
   "story": [
     "Acid-fast smear (Ziehl–Neelsen or auramine fluorochrome) answers: are there acid-fast bodies in this specimen, and roughly how many (IUATLD/WHO 0 to 3+)? It is fast, cheap, and a transmission-risk proxy. It does not name MTBC versus NTM, does not prove viability, and does not grade rifampin.",
-    "Culture remains the microbiologic reference for viability. Liquid MGIT grows faster than Löwenstein–Jensen; time-to-positivity is a crude burden biomarker. Contamination is data. A negative culture after a blazing Xpert can be dead bacilli, prior treatment, or a lab problem — write the differential, do not ignore it.",
+    "Culture remains the microbiologic reference for viability. Liquid MGIT grows faster than Löwenstein–Jensen; time-to-positivity is a crude burden biomarker. Contamination is data. A negative culture after a blazing Xpert can be dead bacilli, prior treatment, or a lab problem, write the differential, do not ignore it.",
     "Phenotypic DST is performed on cultured growth (or, in some protocols, direct). It is still required as a residual against catalogues, and it is the only path when the genome is silent. It is slow, critical-concentration-dependent, and not the first test WHO wants you to wait for before treating."
   ],
   "deepTitle": "How to not over-read the bottle",
@@ -124,7 +124,7 @@
     },
     {
       "title": "CDC Core Curriculum — laboratory diagnosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },

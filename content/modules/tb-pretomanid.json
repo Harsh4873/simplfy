@@ -18,7 +18,7 @@
     "pregnancy"
   ],
   "story": [
-    "Pretomanid is a nitroimidazooxazine developed for TB, given 200 mg once daily in BPaLM/BPaL. Like delamanid, it needs Ddn and F420. Unlike DLM, it is the WHO-preferred 6-month nitroimidazole when the person is eligible — and unlike DLM, WHO explicitly does not apply the BPaLM recommendation to pregnant or breastfeeding people.",
+    "Pretomanid is a nitroimidazooxazine developed for TB, given 200 mg once daily in BPaLM/BPaL. Like delamanid, it needs Ddn and F420. Unlike DLM, it is the WHO-preferred 6-month nitroimidazole when the person is eligible, and unlike DLM, WHO explicitly does not apply the BPaLM recommendation to pregnant or breastfeeding people.",
     "It is not a first-line DS-TB drug. It is not HPMZ’s P (that P is rifapentine). Letter collision has already harmed charting; write “pretomanid” on the medication list.",
     "Hepatotoxicity, lactic acidosis (rare), and animal testicular toxicity drive some of the caution. Resistance network: ddn, fbiA–D, fgd1. Catalogue still thinner than for RIF. Prior nitroimidazole exposure is a reason to sequence the network before counting Pa."
   ],
@@ -31,7 +31,7 @@
   ],
   "visual": {
     "kind": "hierarchy",
-    "caption": "Pretomanid’s allowed neighbourhood is small on purpose. Outside it, use DLM-based 6-month or other constructs — do not stretch Pa into pregnancy or DS-TB.",
+    "caption": "Pretomanid’s allowed neighbourhood is small on purpose. Outside it, use DLM-based 6-month or other constructs, do not stretch Pa into pregnancy or DS-TB.",
     "layers": [
       {
         "title": "Home regimens",
@@ -113,7 +113,7 @@
         "body": "Pharmacy, not the alias table, is the ground truth."
       }
     ],
-    "takeaway": "Pretomanid is BPaLM’s Pa, 200 mg, gated — never HPMZ’s P."
+    "takeaway": "Pretomanid is BPaLM’s Pa, 200 mg, gated, never HPMZ’s P."
   },
   "check": [
     {

@@ -20,7 +20,7 @@
   "story": [
     "Ethambutol inhibits arabinosyltransferases of the embCAB operon, clinically dominated by EmbB. The codon 306 cluster (M306V/I/L) is the canonical resistance-associated set; other EmbB and EmbC/A changes exist and are graded with more humility.",
     "Phenotypic EMB DST has always been a noisy CC on overlapping MIC densities. Genotype–phenotype discordance is therefore expected more often than for RIF S450L. A genomics lab that reports “EMB-R” from any embB missense versus H37Rv is doing phylogeny, not DST.",
-    "EMB is a companion that protects against resistance while INH/RIF/PZA work. Losing EMB is not losing the sterilizing core — but it is losing a guardrail, and in some 9-month DR recipes EMB is still counted. Grade it; do not over-count it."
+    "EMB is a companion that protects against resistance while INH/RIF/PZA work. Losing EMB is not losing the sterilizing core, but it is losing a guardrail, and in some 9-month DR recipes EMB is still counted. Grade it; do not over-count it."
   ],
   "deepTitle": "Operon and decoys",
   "deep": [
@@ -104,7 +104,7 @@
         "body": "Gene-name regex is how EMB columns fill with phylogeny."
       }
     ],
-    "takeaway": "EmbB DST is graded alleles, especially 306 — not H37Rv identity."
+    "takeaway": "EmbB DST is graded alleles, especially 306, not H37Rv identity."
   },
   "check": [
     {

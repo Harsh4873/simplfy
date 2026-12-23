@@ -19,7 +19,7 @@
   ],
   "story": [
     "Phenotypic DST asks whether an isolate grows at a WHO-specified critical concentration (CC) of drug in a specified medium (MGIT, 7H10, 7H11, LJ). It is not the same as a clinical breakpoint derived from PK/PD plus outcome, though TB is slowly moving that way for some drugs (moxifloxacin, bedaquiline).",
-    "When the MIC distribution of wild-type and resistant populations overlap — ethambutol historically, some rpoB borderline alleles, some Rv0678 modest shifts — a single CC is a coin flip dressed as a column. MIC plus a catalogue grade is more honest.",
+    "When the MIC distribution of wild-type and resistant populations overlap, ethambutol historically, some rpoB borderline alleles, some Rv0678 modest shifts, a single CC is a coin flip dressed as a column. MIC plus a catalogue grade is more honest.",
     "PZA DST is pH-fragile. Pyrazinamide CCs assume acidified media; a failed pH control is a false-R factory. Never “confirm” a messy PZA MGIT by shouting at pncA; use both."
   ],
   "deepTitle": "ECOFFs, CCs, and catalogues",
@@ -68,7 +68,7 @@
     },
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     }
@@ -86,7 +86,7 @@
     "steps": [
       {
         "title": "Do not call the MGIT the referee of nature",
-        "body": "This is the overlap zone the density plate is about."
+        "body": "This is the overlap zone the figure is about."
       },
       {
         "title": "Catalogue plus MIC",
@@ -139,7 +139,7 @@
     {
       "id": "pdst-figure",
       "kind": "figure",
-      "prompt": "On the MIC density plate, which curve is the reason a single CC can look arbitrary?",
+      "prompt": "On the MIC figure, which curve is the reason a single CC can look arbitrary?",
       "choices": [
         "wild-type only",
         "high-level R only",

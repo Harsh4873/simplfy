@@ -17,12 +17,12 @@ export type Route =
   | { name: "notes"; id?: string; classId?: string };
 
 export const STEP_META: Record<LessonStep, { n: number; label: string; hint: string }> = {
-  teach: { n: 1, label: "Teach", hint: "Simple words, an analogy, the figure" },
-  example: { n: 2, label: "Example", hint: "We work one problem" },
-  practice: { n: 3, label: "Practice", hint: "You try two or three" },
-  "say-back": { n: 4, label: "Say it back", hint: "Explain it in your own words" },
-  shelf: { n: 5, label: "Shelf", hint: "The dense notes when you are ready" },
-  papers: { n: 6, label: "Papers", hint: "Ioerger first, then the field, then explainers" },
+  teach: { n: 1, label: "The idea", hint: "What it means, with a figure" },
+  example: { n: 2, label: "Example", hint: "One problem, step by step" },
+  practice: { n: 3, label: "Practice", hint: "A few questions" },
+  "say-back": { n: 4, label: "Explain it", hint: "In your own words" },
+  shelf: { n: 5, label: "Full notes", hint: "Formulas and details" },
+  papers: { n: 6, label: "Papers", hint: "What to read next" },
 };
 
 export function isSourcesRoute(route: Route): boolean {
@@ -154,25 +154,25 @@ export function routeDocumentTitle(route: Route, detail?: string): string {
       page = "Home";
       break;
     case "desk":
-      page = "Decks";
+      page = "Notes";
       break;
     case "learn":
-      page = name || "Learn";
+      page = name || "Lesson";
       break;
     case "shelf":
-      page = name || "Shelf";
+      page = name || "All topics";
       break;
     case "papers":
       page = name ? `Papers: ${name}` : "Papers";
       break;
     case "recall":
-      page = name || "Recall";
+      page = name || "Flashcards";
       break;
     case "notes":
       page = name || "Classes";
       break;
   }
-  return `${page} · Simplfy`;
+  return page === "Home" ? "Simplfy: statistics and TB biology lessons" : `${page} - Simplfy`;
 }
 
 export function resumeLearnRoute(continueNoteId?: string, continueModuleId?: string, step?: string): Route {

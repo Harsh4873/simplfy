@@ -44,15 +44,27 @@
       {
         "title": "sd(Y), n-invariant",
         "bars": [
-          { "label": "n=4", "value": 10 },
-          { "label": "n=16", "value": 10 }
+          {
+            "label": "n=4",
+            "value": 10
+          },
+          {
+            "label": "n=16",
+            "value": 10
+          }
         ]
       },
       {
         "title": "se(Ȳ) = s/√n",
         "bars": [
-          { "label": "n=4", "value": 5 },
-          { "label": "n=16", "value": 2.5 }
+          {
+            "label": "n=4",
+            "value": 5
+          },
+          {
+            "label": "n=16",
+            "value": 2.5
+          }
         ]
       }
     ]
@@ -89,7 +101,7 @@
       },
       {
         "title": "What ±s actually covers",
-        "body": "ȳ ± s is a descriptive band for lab scatter, roughly a 68% reference range if Gaussian — not a 95% CI for μ. The slide overstated precision of the mean by a factor of two and mislabelled the object."
+        "body": "ȳ ± s is a descriptive band for lab scatter, roughly a 68% reference range if Gaussian, not a 95% CI for μ. The slide overstated precision of the mean by a factor of two and mislabelled the object."
       },
       {
         "title": "If labs are the population",
@@ -121,7 +133,12 @@
       "id": "sdse-calc",
       "kind": "calculation",
       "prompt": "s = 8, n = 16 iid. se(Ȳ) equals:",
-      "choices": ["8", "2", "0.5", "16"],
+      "choices": [
+        "8",
+        "2",
+        "0.5",
+        "16"
+      ],
       "answer": "2",
       "why": "8/√16 = 8/4 = 2.",
       "whyWrong": {
@@ -133,7 +150,7 @@
     {
       "id": "sdse-figure",
       "kind": "figure",
-      "prompt": "On the small-multiples plate, which width is supposed to shrink when n grows?",
+      "prompt": "On the figure, which width is supposed to shrink when n grows?",
       "figureHint": "Left panel flat; right panel shorter at n=16.",
       "choices": [
         "sd(Y)",

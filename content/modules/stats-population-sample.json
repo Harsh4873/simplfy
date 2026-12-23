@@ -1,7 +1,7 @@
 {
   "id": "stats-population-sample",
   "title": "Population, sample, and the sampling unit",
-  "dek": "A population is the finite or superpopulation set you claim to describe. A sample is the subset you actually saw. The sampling unit — isolate, patient, household, SNP — is the decision that makes every later n honest or fake.",
+  "dek": "A population is the finite or superpopulation set you claim to describe. A sample is the subset you actually saw. The sampling unit, isolate, patient, household, SNP, is the decision that makes every later n honest or fake.",
   "domain": "stats",
   "aliases": [
     "population versus sample",
@@ -23,11 +23,11 @@
   ],
   "deepTitle": "Units, frames, and two kinds of population",
   "deep": [
-    "Sampling frame: the list you could have drawn from. Missing private-sector patients, missing smear-negative disease, missing unsequenced isolates — those are frame errors, not a smaller standard error.",
+    "Sampling frame: the list you could have drawn from. Missing private-sector patients, missing smear-negative disease, missing unsequenced isolates, those are frame errors, not a smaller standard error.",
     "Simple random sample: every subset of size n equally likely. Then ȳ is unbiased for the finite-population mean and Var(ȳ) involves (1 − n/N) σ²/n. The finite-population correction vanishes when n ≪ N; it does not license ignoring clusters.",
     "Convenience and leftover samples (whoever had WGS this month) need a scientific story about exchangeability. A hierarchical model can still be useful; a 95% CI captioned as “national prevalence” is a category error.",
-    "In WGS–DST, the usual scientific unit is the isolate (or the patient), not the nucleotide. Catalogue association grades are about variants as predictors, which is a different sampling claim again — isolates with a mutation, not sites in a genome.",
-    "The sampling-distribution plate is what happens after you have named the unit. This plate is the political act of saying who counts as one."
+    "In WGS–DST, the usual scientific unit is the isolate (or the patient), not the nucleotide. Catalogue association grades are about variants as predictors, which is a different sampling claim again, isolates with a mutation, not sites in a genome.",
+    "The sampling-distribution topic is what happens after you have named the unit. This topic is about deciding who counts as one."
   ],
   "formulas": [
     {
@@ -41,10 +41,35 @@
     "kind": "hierarchy",
     "caption": "Who is one? Country, district, patient, isolate, read. Each level can be a population you describe or a sample you drew. n at the wrong level is how SNP-wise p-values impersonate a survey.",
     "layers": [
-      { "title": "Target population", "nodes": ["province-year", "or superpopulation"] },
-      { "title": "Sampling frame", "nodes": ["notified", "sequenced", "cultured"] },
-      { "title": "Drawn units", "nodes": ["patients / isolates"] },
-      { "title": "Measurements (not extra n)", "nodes": ["SNPs", "reads", "MIC wells"] }
+      {
+        "title": "Target population",
+        "nodes": [
+          "province-year",
+          "or superpopulation"
+        ]
+      },
+      {
+        "title": "Sampling frame",
+        "nodes": [
+          "notified",
+          "sequenced",
+          "cultured"
+        ]
+      },
+      {
+        "title": "Drawn units",
+        "nodes": [
+          "patients / isolates"
+        ]
+      },
+      {
+        "title": "Measurements (not extra n)",
+        "nodes": [
+          "SNPs",
+          "reads",
+          "MIC wells"
+        ]
+      }
     ]
   },
   "sources": [
@@ -63,7 +88,7 @@
     {
       "title": "OpenStax Introductory Statistics — sampling and data",
       "url": "https://openstax.org/books/introductory-statistics/pages/1-2-data-sampling-and-variation-in-data-and-sampling",
-      "attribution": "CC BY 4.0. Sampling language only; this plate is original teaching notes.",
+      "attribution": "CC BY 4.0. Sampling language only; the notes here are original.",
       "license": "CC BY 4.0"
     }
   ],
@@ -84,14 +109,14 @@
       },
       {
         "title": "What n = 80,000 would mean",
-        "body": "That would be a claim that SNPs are iid sampling units for one scientific mean — the same error as treating reads as patients. Multiple-testing corrections address the 80,000 tests; they do not create 80,000 independent people."
+        "body": "That would be a claim that SNPs are iid sampling units for one scientific mean, the same error as treating reads as patients. Multiple-testing corrections address the 80,000 tests; they do not create 80,000 independent people."
       },
       {
         "title": "Write the unit in the caption",
         "body": "n = 40 isolates, 12 events, relatedness unmodelled unless a mixed model or a kinship term says so. The population is this sequenced convenience set until a frame is argued."
       }
     ],
-    "takeaway": "n is the number of redrawable units for the parameter you named — not the number of columns."
+    "takeaway": "n is the number of redrawable units for the parameter you named, not the number of columns."
   },
   "check": [
     {
@@ -116,7 +141,12 @@
       "id": "ps-fpc",
       "kind": "calculation",
       "prompt": "SRS of n = 50 from N = 50 (a census). The finite-population factor (1 − n/N) in Var(ȳ) equals:",
-      "choices": ["1", "0", "0.5", "50"],
+      "choices": [
+        "1",
+        "0",
+        "0.5",
+        "50"
+      ],
       "answer": "0",
       "why": "1 − 50/50 = 0. A census has no sampling variance for the finite-population mean. Superpopulation variance is a different model.",
       "whyWrong": {
@@ -128,7 +158,7 @@
     {
       "id": "ps-figure",
       "kind": "figure",
-      "prompt": "On the hierarchy plate, why do SNPs and reads sit below isolates rather than beside the target population?",
+      "prompt": "On the figure, why do SNPs and reads sit below isolates rather than beside the target population?",
       "figureHint": "Bottom layer labelled measurements.",
       "choices": [
         "Because SNPs are the population of interest in every TB survey",
@@ -137,7 +167,7 @@
         "Because the frame is made of nucleotides"
       ],
       "answer": "Because they are measurements on the drawn units; treating them as extra sampled people inflates n",
-      "why": "The plate’s point is the unit of redraw. Measurements multiply columns, not independent draws of the scientific target.",
+      "why": "The topic’s point is the unit of redraw. Measurements multiply columns, not independent draws of the scientific target.",
       "whyWrong": {
         "Because SNPs are the population of interest in every TB survey": "Only if you redefined the target to be sites, which this prevalence story did not.",
         "Because reads cannot be modelled": "They can; they are still not the survey unit here.",

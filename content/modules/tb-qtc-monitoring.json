@@ -1,7 +1,7 @@
 {
   "id": "tb-qtc-monitoring",
   "title": "QTc stacking: BDQ, CFZ, FQ, DLM",
-  "dek": "Several Group A/B/C drugs prolong QT. Adding them is arithmetic on an ECG, not a surprise. Electrolytes, companion CYP3A4 inhibitors, and a stop rule belong on the same plate.",
+  "dek": "Several Group A/B/C drugs prolong QT. Adding them is arithmetic on an ECG, not a surprise. Electrolytes, companion CYP3A4 inhibitors, and a stop rule belong together.",
   "domain": "tb",
   "aliases": [
     "QTc BDQ",
@@ -18,13 +18,13 @@
   ],
   "story": [
     "Bedaquiline, clofazimine, moxifloxacin (more than levofloxacin), and delamanid all prolong the QT interval. BPaLM stacks BDQ+Mfx. BDLLfxC can stack BDQ+DLM+CFZ+Lfx. This is expected pharmacology. Baseline ECG, repeat ECGs (programmes often week 2, 4, 8, 12, then monthly), and potassium/magnesium repletion are the monitoring, not an afterthought.",
-    "QTcF (Fridericia) is the usual correction. Absolute QTcF ≥500 ms or a large Δ from baseline is a hold/review threshold in most handbooks — look up the current operational cut, do not invent one from a blog. Drop the most dispensable QT drug first (often the FQ if BDQ is load-bearing, or CFZ in a five-drug Pa-sparing start).",
+    "QTcF (Fridericia) is the usual correction. Absolute QTcF ≥500 ms or a large Δ from baseline is a hold/review threshold in most handbooks, look up the current operational cut, do not invent one from a blog. Drop the most dispensable QT drug first (often the FQ if BDQ is load-bearing, or CFZ in a five-drug Pa-sparing start).",
     "CYP3A4 inhibitors (some azoles, macrolides, cobicistat) raise BDQ and sometimes DLM. Ondansetron and methadone add QT. The TB regimen is not the only line on the med rec."
   ],
   "deepTitle": "Congenital long QT and the unmeasured ECG",
   "deep": [
     "A family history of sudden death is a BDQ counselling item.",
-    "Moxifloxacin’s QT effect is why some HPMZ programmes still want a baseline ECG in older adults — DS-TB is not QT-free if an FQ is in the acronym.",
+    "Moxifloxacin’s QT effect is why some HPMZ programmes still want a baseline ECG in older adults, DS-TB is not QT-free if an FQ is in the acronym.",
     "Linezolid is not a QT drug; it is a marrow/nerve drug. Do not skip CBC because you did an ECG.",
     "Portable ECG quality is data. A sloppy QTc is how people get denied BDQ incorrectly."
   ],
@@ -62,7 +62,7 @@
     },
     {
       "title": "CDC DR-TB monitoring overlay",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -94,7 +94,7 @@
       },
       {
         "title": "If FQ-S later, CFZ was already the prune",
-        "body": "If FQ-R, Lfx goes; CFZ stays — plan that fork before the panic."
+        "body": "If FQ-R, Lfx goes; CFZ stays, plan that fork before the panic."
       }
     ],
     "takeaway": "QT management is electrolytes plus which letter you can actually drop."
@@ -124,11 +124,11 @@
       "prompt": "A commonly used hold-and-review QTcF neighbourhood is:",
       "choices": [
         "350 ms",
-        "≥500 ms (or a large Δ from baseline) — confirm in the current handbook",
+        "≥500 ms (or a large Δ from baseline), confirm in the current handbook",
         "200 ms",
         "600 as the mean of healthy adults"
       ],
-      "answer": "≥500 ms (or a large Δ from baseline) — confirm in the current handbook",
+      "answer": "≥500 ms (or a large Δ from baseline), confirm in the current handbook",
       "why": "Means sit near 400. The right tail is the rule.",
       "whyWrong": {
         "350 ms": "Low.",
@@ -139,7 +139,7 @@
     {
       "id": "qt-figure",
       "kind": "figure",
-      "prompt": "On the density-shift plate, stacking QT drugs is drawn as:",
+      "prompt": "On the figure, stacking QT drugs is drawn as:",
       "choices": [
         "A left shift of the mean",
         "A right shift of the QTcF distribution (longer interval)",

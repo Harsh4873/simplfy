@@ -26,7 +26,7 @@
   "deep": [
     "RD1 deletion is shared; RD2 is deleted in some strains (Danish) and not others (Tokyo). Do not use a single RD PCR as a full strain ID.",
     "BCG is IGRA-silent for ESAT-6/CFP-10 (RD1) but TST-positive. That is the point of IGRAs in BCG-vaccinated people.",
-    "New TB vaccines (M72/AS01E and others) are a different object — subunit, not live RD1-deleted bovis. Do not file them under BCG.",
+    "New TB vaccines (M72/AS01E and others) are a different object, subunit, not live RD1-deleted bovis. Do not file them under BCG.",
     "A “TB” genome from a bladder-cancer ward is BCG until the tree says otherwise."
   ],
   "visual": {
@@ -70,7 +70,7 @@
   "sources": [
     {
       "title": "CDC Core Curriculum — BCG",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -143,11 +143,11 @@
       "prompt": "BCG is M. bovis-derived. Expected PZA interpretation is:",
       "choices": [
         "Always PZA-S because BCG is a vaccine",
-        "Intrinsic PZA-R via the bovis pncA allele — not acquired MDR",
+        "Intrinsic PZA-R via the bovis pncA allele, not acquired MDR",
         "PZA-R only if rpoB is mutant",
         "PZA cannot be sequenced because BCG lacks pncA"
       ],
-      "answer": "Intrinsic PZA-R via the bovis pncA allele — not acquired MDR",
+      "answer": "Intrinsic PZA-R via the bovis pncA allele, not acquired MDR",
       "why": "Do not file BCG pncA under treatment-emergent resistance.",
       "whyWrong": {
         "Always PZA-S because BCG is a vaccine": "Vaccine ≠ PZA-S.",
@@ -166,7 +166,7 @@
         "Because Xpert cannot detect pulmonary TB after BCG"
       ],
       "answer": "Because BCG’s reliable benefit is against childhood disseminated/meningeal TB, not reliably against adult cavitary pulmonary disease",
-      "why": "The plate is an efficacy statement, not a smear statement.",
+      "why": "The topic is an efficacy statement, not a smear statement.",
       "whyWrong": {
         "Because BCG sterilizes adult cavities with 100% efficacy": "Opposite.",
         "Because cavities are RD1": "No.",

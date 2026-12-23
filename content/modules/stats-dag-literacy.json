@@ -39,7 +39,7 @@
     {
       "id": "collider",
       "label": "Collider warning",
-      "expression": "A → C ← Y   then   A  ⊥̸  Y | C   in general",
+      "expression": "A → C ← Y   then A  ⊥̸  Y | C   in general",
       "note": "Conditioning on C (sequenced, hospitalised) can create a false association."
     }
   ],
@@ -145,7 +145,7 @@
   ],
   "example": {
     "title": "Conditioning on who was sequenced",
-    "setup": "Mutation A and severe disease Y both increase the chance of WGS. You analyse only sequenced isolates. A spurious A—Y association appears even if A does not cause Y.",
+    "setup": "Mutation A and severe disease Y both increase the chance of WGS. You analyse only sequenced isolates. A spurious A, Y association appears even if A does not cause Y.",
     "steps": [
       {
         "title": "Name the collider",
@@ -157,7 +157,7 @@
       },
       {
         "title": "Lineage fork",
-        "body": "Separately, lineage → A and lineage → Y is a backdoor. Adjusting for lineage (or PCs) is the usual close — different motif from the collider."
+        "body": "Separately, lineage → A and lineage → Y is a backdoor. Adjusting for lineage (or PCs) is the usual close, different motif from the collider."
       }
     ],
     "takeaway": "Forks you close; colliders you do not open. “Adjust for all” does not know the difference."
@@ -211,7 +211,7 @@
         "DAGs forbid binary nodes"
       ],
       "answer": "Conditioning on a common effect of two causes can open a non-causal path between those causes",
-      "why": "That is the WGS ascertainment problem the plate is drawn to show.",
+      "why": "That is the WGS ascertainment problem the topic is drawn to show.",
       "whyWrong": {
         "Colliders are confounders, so you must adjust": "Opposite advice.",
         "WGS is a mediator of lineage": "Not the label on that node.",

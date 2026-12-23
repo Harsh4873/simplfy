@@ -26,7 +26,7 @@
     "Consistency target: the solution of E[S(θ)] = 0. For a GLM, that is often the coefficient of a correctly specified mean g(E[Y|x]) = xᵀβ, even if V(μ) is wrong. For a misspecified mean, sandwich SEs are honest about noise around the wrong functional.",
     "Do not mix a model-based LRT (which uses the full likelihood, including V) with sandwich SEs and call them one test. Wald with sandwich covariance is the matching robust test. Likelihood-ratio χ² is not sandwich-aware.",
     "Finite-sample sandwiches can be liberal with few clusters. With 8 labs, a bias-reduced or clustered bootstrap SE is often more trustworthy than HC0. Report the number of clusters next to the robust SE.",
-    "In WGS association, sandwich-on-individuals still assumes the estimating equation is unbiased. Population structure that shifts both genotype and phenotype is a mean-model failure; a sandwich will not save you — see the GWAS plates."
+    "In WGS association, sandwich-on-individuals still assumes the estimating equation is unbiased. Population structure that shifts both genotype and phenotype is a mean-model failure; a sandwich will not save you, see the GWAS topics."
   ],
   "formulas": [
     {
@@ -148,7 +148,7 @@
     {
       "id": "sand-figure",
       "kind": "figure",
-      "prompt": "On the nested plate, the inner box is the mean model. Why is that the inner object?",
+      "prompt": "On the figure, the inner box is the mean model. Why is that the inner object?",
       "figureHint": "Reduced: mean g(μ)=xᵀβ. Full: f including V(μ).",
       "choices": [
         "Because sandwich consistency lives on the mean’s estimating equation, which is weaker than the full density",

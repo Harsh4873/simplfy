@@ -1,7 +1,7 @@
 {
   "id": "tb-h37rv-genome",
   "title": "H37Rv as a coordinate system",
-  "dek": "4.4 Mb, ~4,000 genes, GC-rich, reference — not a clinical median. Essentials, PE/PPE, and the repeats you mask are why distances and DST calls move.",
+  "dek": "4.4 Mb, ~4,000 genes, GC-rich, reference, not a clinical median. Essentials, PE/PPE, and the repeats you mask are why distances and DST calls move.",
   "domain": "tb",
   "aliases": [
     "H37Rv",
@@ -20,7 +20,7 @@
   ],
   "story": [
     "H37Rv (Cole 1998 and later assemblies) is the coordinate system: ~4.41 Mb, ~65% GC, ~4,000 annotated coding sequences, Rv numbering. Clinical isolates are not H37Rv with a few SNPs; they are a clonal species with lineage-defining distances of hundreds of SNPs and accessory PE/PPE flux.",
-    "Essentiality is condition-dependent. Saturated transposon screens (TraSH, Himar1 Tn-seq) mark a few hundred genes as required on rich plates; macrophage, hypoxia, and mouse spleens move that set. KatG is dispensable on plates and essential for INH activation — essentiality is not the same as clinical importance.",
+    "Essentiality is condition-dependent. Saturated transposon screens (TraSH, Himar1 Tn-seq) mark a few hundred genes as required on rich plates; macrophage, hypoxia, and mouse spleens move that set. KatG is dispensable on plates and essential for INH activation, essentiality is not the same as clinical importance.",
     "PE/PPE genes, IS6110 copies, and GC-rich repeats are the masking problem. Unmasked SNP distances inflate relatedness metrics. Under-called pncA or Rv0678 in low-complexity sequence is a DST problem. The reference is a map; it is not the patient."
   ],
   "deepTitle": "What to keep in a gDST BAM header",
@@ -28,7 +28,7 @@
     "Always state the reference build (H37Rv NC_000962.3 is still the common DST coordinate). M. bovis BCG Pasteur is the wrong reference for a pulmonary Mtb.",
     "IS6110 copy number varies by lineage (often higher in L2). Ultra’s IS6110/IS1081 extra sensitivity is a copy-number gift, not a new species.",
     "Core genome alignments for transmission typically mask PE/PPE, repeats, and drug-resistance genes if you do not want treatment to look like phylogeny. Say what you masked.",
-    "Essential-gene lists are priors for interpreting loss-of-function. A frameshift in a Tn-seq-essential gene in a viable isolate is contamination, mixed mapping, or a wrong essentiality prior — worth a look at the BAM."
+    "Essential-gene lists are priors for interpreting loss-of-function. A frameshift in a Tn-seq-essential gene in a viable isolate is contamination, mixed mapping, or a wrong essentiality prior, worth a look at the BAM."
   ],
   "visual": {
     "kind": "constellation",
@@ -171,7 +171,7 @@
     {
       "id": "h37-figure",
       "kind": "figure",
-      "prompt": "On the constellation plate, what is the pedagogical point of the term “not the patient”?",
+      "prompt": "On the figure, what is the pedagogical point of the term “not the patient”?",
       "choices": [
         "That WGS should not be used",
         "That the reference genome is a coordinate origin, not the clinical isolate",
@@ -181,7 +181,7 @@
       "answer": "That the reference genome is a coordinate origin, not the clinical isolate",
       "why": "The caption states it. Masking and lineage exist because the patient is not H37Rv.",
       "whyWrong": {
-        "That WGS should not be used": "Opposite of the plate.",
+        "That WGS should not be used": "Opposite of the topic.",
         "That H37Rv lacks rpoB": "It has rpoB.",
         "That PE/PPE genes should be copy-pasted from Mycobrowser into reports": "The user rule is the opposite."
       },

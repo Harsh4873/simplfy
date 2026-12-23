@@ -36,7 +36,7 @@ export function SourcesPage({
   return (
     <div className="sources-shell">
       <div className="source-tabs-wrap">
-        <div className="chips source-tabs" role="tablist" aria-label="Source type" onKeyDown={onTabListKeyDown}>
+        <div className="chips source-tabs" role="tablist" aria-label="My material" onKeyDown={onTabListKeyDown}>
           {(["decks", "classes", "papers"] as const).map((name) => (
             <button
               key={name}
@@ -49,28 +49,10 @@ export function SourcesPage({
               className={cx("chip", tab === name && "is-active")}
               onClick={() => navigate(sourcesRoute(name))}
             >
-              {name[0]?.toUpperCase()}
-              {name.slice(1)}
+              {{ decks: "Notes", classes: "Classes", papers: "Papers" }[name]}
             </button>
           ))}
         </div>
-        <p className="source-lanes">
-          <span>
-            <strong>Decks</strong>
-            one markdown dump, one flip deck
-          </span>
-          <span>
-            <strong>Classes</strong>
-            a course folder — cards from those files only
-          </span>
-          <span>
-            <strong>Papers</strong>
-            a PDF or paper text, not the tutor catalogue
-          </span>
-        </p>
-        <p className="source-lanes-note">
-          Learn is the bundled TB/stats tutor. Filing a class pack does not attach those plates.
-        </p>
       </div>
       <div id="source-panel" role="tabpanel" aria-labelledby={`source-tab-${tab}`}>
       {route.name === "desk" ? <DeskPage api={api} navigate={navigate} /> : null}

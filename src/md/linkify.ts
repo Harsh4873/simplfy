@@ -32,16 +32,26 @@ const STOP_PHRASE = new Set([
   "comparison",
   "experiments",
   "experiment",
+  "atp",
+  "adp",
+  "gtp",
+  "nad",
+  "nadh",
+  "nadph",
+  "dna",
+  "rna",
+  "mrna",
+  "pcr",
+  "usa",
+  "pdf",
   ...GENERIC_CATALOGUE_PHRASE,
 ]);
 
 const EXTRA: Record<string, string[]> = {
-  "wiki-wilks": ["χ²", "χ2", "chi-square", "chi square", "chisquare"],
-  "stats-lrt": ["2ΔLL", "2Δℓ", "likelihood ratio"],
+  "stats-lrt": ["χ²", "χ2", "chi-square", "chi square", "chisquare", "2ΔLL", "2Δℓ", "likelihood ratio"],
   "tb-esx-secretion": ["esxB", "esxA", "PPE68", "ESX", "CFP-10", "ESAT-6"],
   "tb-rifampin": ["rif", "rifampin", "rifampicin"],
-  "stats-ols-glm": ["GLM"],
-  "wiki-glm": ["generalized linear model"],
+  "stats-ols-glm": ["GLM", "generalized linear model"],
   "stats-hierarchical": ["hierarchical"],
 };
 

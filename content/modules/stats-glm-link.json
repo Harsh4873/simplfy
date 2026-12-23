@@ -26,7 +26,7 @@
   "deep": [
     "Offset: η = xᵀβ + offset. For incidence, offset = log(person-time). For WGS, sometimes log(coverage). An offset is a coefficient frozen at 1, not a covariate you forgot to estimate.",
     "Non-canonical links lose some exponential-family niceties: IRLS still runs, but the observed Hessian and expected information can disagree more, and the log-likelihood need not be globally concave (rare but real for some links).",
-    "Prediction intervals on the μ scale need the inverse link and a variance that includes both Var(β̂) and the GLM’s V(μ). A Normal interval on η, then pushed through g⁻¹, is the usual first move (delta method plate).",
+    "Prediction intervals on the μ scale need the inverse link and a variance that includes both Var(β̂) and the GLM’s V(μ). A Normal interval on η, then pushed through g⁻¹, is the usual first move (delta method topic).",
     "Saturated mean: n parameters, μ̂ᵢ = yᵢ (in regular cases). Deviance compares your structured μ(x) to that saturated peak. That is why GLM goodness-of-fit talk is a nested likelihood comparison in disguise."
   ],
   "formulas": [
@@ -39,7 +39,7 @@
     {
       "id": "canonlist",
       "label": "Canonical pairs",
-      "expression": "Gaussian: identity;  Bernoulli: logit;  Poisson: log",
+      "expression": "Gaussian: identity; Bernoulli: logit; Poisson: log",
       "note": "Canonical ≠ compulsory."
     }
   ],
@@ -183,7 +183,7 @@
     {
       "id": "link-figure",
       "kind": "figure",
-      "prompt": "On the GLM flow plate, where does the variance function V(μ) live?",
+      "prompt": "On the GLM figure, where does the variance function V(μ) live?",
       "figureHint": "x → η → μ → Y ~ family.",
       "choices": [
         "Only inside the β vector",

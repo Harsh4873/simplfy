@@ -17,12 +17,12 @@
   ],
   "story": [
     "Labs constantly report functions of fitted parameters: odds ratios e^β, predicted probabilities, attributable fractions, doubling times. The delta method is the first-order Taylor story that turns a covariance matrix for θ̂ into a variance for g(θ̂).",
-    "In one dimension, se(g(θ̂)) ≈ |g′(θ̂)| se(θ̂). If g is logit⁻¹, the derivative π(1−π) shrinks SEs near 0 and 1 on the probability scale — which matches Fisher information for Bernoulli, and which is why a tiny SE on π̂ = 0.01 can still sit next to a huge relative error.",
+    "In one dimension, se(g(θ̂)) ≈ |g′(θ̂)| se(θ̂). If g is logit⁻¹, the derivative π(1−π) shrinks SEs near 0 and 1 on the probability scale, which matches Fisher information for Bernoulli, and which is why a tiny SE on π̂ = 0.01 can still sit next to a huge relative error.",
     "The approximation is local and linear. Near boundaries, or when g is highly curved (ratios of small rates), bootstrap or profile likelihood is the grown-up replacement. Delta method is not illegal there; it is just optimistic."
   ],
   "deepTitle": "The expansion you actually use",
   "deep": [
-    "Multivariate: √n (g(θ̂) − g(θ)) →d N(0, ∇gᵀ I₁⁻¹ ∇g) when the MLE is regular and ∇g ≠ 0. If ∇g(θ) = 0, the first-order term vanishes and you need a second-order (often χ²) expansion — classic for variance components tested at 0, which is not a delta-method problem in disguise.",
+    "Multivariate: √n (g(θ̂) − g(θ)) →d N(0, ∇gᵀ I₁⁻¹ ∇g) when the MLE is regular and ∇g ≠ 0. If ∇g(θ) = 0, the first-order term vanishes and you need a second-order (often χ²) expansion, classic for variance components tested at 0, which is not a delta-method problem in disguise.",
     "GLM prediction: π̂(x) = g⁻¹(xᵀβ̂). Then ∇_β π = (dg⁻¹/dη) x, and Var(π̂) ≈ (dg⁻¹/dη)² xᵀ Cov(β̂) x. For logit, dg⁻¹/dη = π(1−π). For log-linear Poisson, the mean’s SE scales with μ itself.",
     "Fieller intervals for a ratio a/b when b is near 0 are the classic warning that a linear delta interval can include nonsense or exclude the MLE. Transmission probabilities built as ratios of hazards inherit this.",
     "Invariance of the MLE plus delta method SEs is not the same as transforming a Wald interval endpoint-wise. Endpoint transform of a symmetric Wald interval on ψ = logit(π) is usually better than a Wald interval on π itself."
@@ -124,7 +124,7 @@
       },
       {
         "title": "Better report",
-        "body": "Transform the Wald interval on β: exp(1.20 ± 1.96×0.40) = exp(0.416, 1.984) ≈ (1.52, 7.27). Same first-order ingredients, less symmetric theatre on the OR scale."
+        "body": "Transform the Wald interval on β: exp(1.20 ± 1.96×0.40) = exp(0.416, 1.984) ≈ (1.52, 7.27). Same first-order ingredients, a less symmetric interval on the OR scale."
       }
     ],
     "takeaway": "Delta method gives a variance. Transforming an interval on a more Normal scale is often the interval you actually wanted."
@@ -180,7 +180,7 @@
       "answer": "The derivative dπ/dψ that rescales the SE under the delta method",
       "why": "d logit⁻¹(ψ)/dψ = π(1−π). That is g′ in se(g) ≈ |g′| se(ψ).",
       "whyWrong": {
-        "A prior weight": "No prior on this plate.",
+        "A prior weight": "No prior on this figure.",
         "The LRT statistic": "Different object.",
         "Fisher information for a Poisson mean": "Wrong family."
       }

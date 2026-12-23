@@ -18,16 +18,16 @@
     "BDLLfxC"
   ],
   "story": [
-    "Delamanid is activated by the same Ddn/F420 network as pretomanid and then disrupts mycolate synthesis and respiration. Adult dosing is 100 mg twice daily (not Pa’s 200 mg once daily). Pediatric dispersible tablets and weight bands exist — this is one reason DLM shows up in <14 6-month constructs.",
-    "WHO 2025: BDLLfxC uses DLM when Pa is off-limits. Some 9-month modified regimens include D (BDLLfxZ). It is not in BPaLM. Do not add DLM to BPaLM “for luck” — overlapping nitroimidazole activation, more QTc, more pills.",
-    "Resistance: ddn/fbi/fgd1 LOF, cross-R with Pa common. Catalogue 2nd ed expanded DLM-associated variants. QTc monitoring with BDQ/FQ/CFZ is mandatory scheduling, not optional folklore."
+    "Delamanid is activated by the same Ddn/F420 network as pretomanid and then disrupts mycolate synthesis and respiration. Adult dosing is 100 mg twice daily (not Pa’s 200 mg once daily). Pediatric dispersible tablets and weight bands exist, this is one reason DLM shows up in <14 6-month constructs.",
+    "WHO 2025: BDLLfxC uses DLM when Pa is off-limits. Some 9-month modified regimens include D (BDLLfxZ). It is not in BPaLM. Do not add DLM to BPaLM “for luck”, overlapping nitroimidazole activation, more QTc, more pills.",
+    "Resistance: ddn/fbi/fgd1 LOF, cross-R with Pa common. Catalogue 2nd ed expanded DLM-associated variants. QTc monitoring with BDQ/FQ/CFZ is mandatory."
   ],
   "deepTitle": "Why it is not just “oral Pa”",
   "deep": [
     "Different regulators, different pregnancy evidence (still limited, but WHO chose DLM-containing 6-month for pregnancy rather than Pa).",
     "Albumin binding and malabsorption: take with food as labelled.",
     "PubChem CID 6480466. ChEMBL3137307.",
-    "Hypoalbuminemia was a trial exclusion/warning — read the current monograph your NTP uses."
+    "Hypoalbuminemia was a trial exclusion/warning, read the current monograph your NTP uses."
   ],
   "visual": {
     "kind": "mechanism-map",
@@ -134,7 +134,7 @@
       },
       {
         "title": "Stop the nitroimidazole class as counting drugs",
-        "body": "Rebuild on remaining BDQ/LZD/FQ integrity — or admit salvage."
+        "body": "Rebuild on remaining BDQ/LZD/FQ integrity, or admit salvage."
       },
       {
         "title": "QTc",
@@ -191,7 +191,7 @@
         "Because F420 is rpoB"
       ],
       "answer": "Because they share activation; LOF there predicts class trouble",
-      "why": "The plate’s whole point.",
+      "why": "The topic’s whole point.",
       "whyWrong": {
         "Because they are chemically rifamycins": "No.",
         "Because DLM is INH": "No.",

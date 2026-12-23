@@ -19,13 +19,13 @@
   "story": [
     "The sampling model f(y | θ) becomes a likelihood when y is treated as fixed. Nothing in that sentence gives you a probability distribution on θ. Integrating L with respect to θ without a prior is a category error; maximising it is not.",
     "Working on ℓ(θ) = log L is numerical hygiene: products of small densities become sums. The score S(θ) = ∇ℓ is the gradient. Interior MLEs solve S(θ̂) = 0. Observed information −∇²ℓ(θ̂) is the local curvature of the same curve.",
-    "When θ = (ψ, λ) and ψ is the scientific target, the profile likelihood L_p(ψ) = max_λ L(ψ, λ) is the honest 1-D slice. A Wald interval from a transformation you have not profiled can look prettier than the likelihood and be wrong near a boundary — allele frequencies, variance components, mixture weights."
+    "When θ = (ψ, λ) and ψ is the scientific target, the profile likelihood L_p(ψ) = max_λ L(ψ, λ) is the honest 1-D slice. A Wald interval from a transformation you have not profiled can look prettier than the likelihood and be wrong near a boundary, allele frequencies, variance components, mixture weights."
   ],
   "deepTitle": "Relative likelihood, score, and profiling",
   "deep": [
     "Relative likelihood R(θ) = L(θ)/L(θ̂). Contours R ≥ 0.15 are a classical sketch of “plausible θ” without converting the curve into a posterior. They are not confidence sets until you add a sampling argument (Wilks, Bartlett, simulation).",
     "Score identity: under regularity, E_θ[S(θ)] = 0 and Var(S) = I(θ) = E[−∇²ℓ]. The MLE is the root of a mean-zero estimating equation. Sandwich covariance appears when that identity fails because f was misspecified.",
-    "Profile likelihood ratio 2(ℓ(θ̂) − ℓ_p(ψ)) is the LRT for H₀: ψ = ψ₀ with nuisance λ fitted under the restriction. This is the same object as Wilks on a nested pair. Do not profile by plugging in a consistent λ̂ from the full model and calling it a profile — that is a Wald-flavoured shortcut.",
+    "Profile likelihood ratio 2(ℓ(θ̂) − ℓ_p(ψ)) is the LRT for H₀: ψ = ψ₀ with nuisance λ fitted under the restriction. This is the same object as Wilks on a nested pair. Do not profile by plugging in a consistent λ̂ from the full model and calling it a profile, that is a Wald-flavoured shortcut.",
     "In a sequencing lab, the likelihood is often a product over sites or isolates only after you have declared independence. A phylogenetic likelihood replaces that product with a tree-indexed Markov process. The word “likelihood” did not change; the joint f(y | θ) did."
   ],
   "formulas": [
@@ -153,7 +153,7 @@
     {
       "id": "lik-figure",
       "kind": "figure",
-      "prompt": "On the likelihood plate the x-axis is labelled as a parameter. What mistake does that figure refuse?",
+      "prompt": "On the likelihood topic the x-axis is labelled as a parameter. What mistake does that figure refuse?",
       "figureHint": "Three curves of L(θ | y) on θ.",
       "choices": [
         "Treating the likelihood curve as a sampling density of Y",
@@ -162,7 +162,7 @@
         "Reporting an MLE"
       ],
       "answer": "Treating the likelihood curve as a sampling density of Y",
-      "why": "The whole point of the plate is that after y is observed the remaining free coordinate is θ. Those curves are not densities of the data.",
+      "why": "The whole point of the topic is that after y is observed the remaining free coordinate is θ. Those curves are not densities of the data.",
       "whyWrong": {
         "Using a log scale for ℓ": "That is encouraged.",
         "Profiling a nuisance parameter": "That is how you read a multi-parameter L.",

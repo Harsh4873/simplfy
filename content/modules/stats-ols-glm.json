@@ -12,7 +12,12 @@
     "exponential family",
     "link function"
   ],
-  "tags": ["regression", "exponential family", "deviance", "design matrix"],
+  "tags": [
+    "regression",
+    "exponential family",
+    "deviance",
+    "design matrix"
+  ],
   "story": [
     "Ordinary least squares models E[Y] = Xβ and estimates β by minimizing ‖Y − Xβ‖². If ε ~ N(0, σ² I), that minimizer is the MLE, θ̂ = (XᵀX)⁻¹ XᵀY when X has full rank, and the residual sum of squares over σ² is a χ² story.",
     "A GLM keeps a linear predictor η = Xβ but lets the mean μ = E[Y] live in a different relationship to η: g(μ) = η for a link g, and lets Var(Y) follow a variance function V(μ) from an exponential family (Gaussian, Bernoulli/binomial, Poisson, gamma, …).",
@@ -24,7 +29,7 @@
     "Fisher scoring / IRLS: iterate a weighted least-squares problem with working response z = η + (y − μ) g′(μ) and weights 1 / (V(μ) g′(μ)²). OLS is the first and last iteration of that procedure in the Gaussian identity case.",
     "Misspecification of V(μ) still leaves consistent β̂ for the mean parameters under a correct mean model (quasi-likelihood), with sandwich SEs. Overdispersed TB cluster counts are the textbook case for quasi-Poisson or a negative binomial, or for a hierarchical Poisson.",
     "The LRT in GLMs is a difference in deviance. Wald uses β̂ / se(β̂). Do not mix a robust SE with a model-based LRT and call them the same test.",
-    "Geometry of OLS is orthogonal projection; Gauss–Markov is BLUE inside a small class; diagnostics are how you see a hostage row; omitted variables change the target functional. Those specialised plates sit under this GLM umbrella. IRLS is the algorithm that makes a logit feel like weighted OLS."
+    "Geometry of OLS is orthogonal projection; Gauss–Markov is BLUE inside a small class; diagnostics are how you see a hostage row; omitted variables change the target functional. Those specialised topics sit under this GLM umbrella. IRLS is the algorithm that makes a logit feel like weighted OLS."
   ],
   "formulas": [
     {
@@ -36,26 +41,66 @@
     {
       "id": "glm",
       "label": "GLM",
-      "expression": "g(μ) = Xβ,   Var(Y) = φ V(μ)",
+      "expression": "g(μ) = Xβ, Var(Y) = φ V(μ)",
       "note": "Mean through a link; variance tied to the mean by the family."
     }
   ],
   "visual": {
     "kind": "model-plate",
-    "caption": "Plate notation for a GLM: covariates X are observed, β is a parameter, the linear predictor η is deterministic, and Y is observed with a mean tied to η by the link. The family (Gaussian, Bernoulli, Poisson) lives in the arrow from η to Y — that is the variance function.",
+    "caption": "Topic notation for a GLM: covariates X are observed, β is a parameter, the linear predictor η is deterministic, and Y is observed with a mean tied to η by the link. The family (Gaussian, Bernoulli, Poisson) lives in the arrow from η to Y, that is the variance function.",
     "plates": [
-      { "id": "n", "label": "i = 1…n", "x": 18, "y": 22, "w": 64, "h": 58 }
+      {
+        "id": "n",
+        "label": "i = 1…n",
+        "x": 18,
+        "y": 22,
+        "w": 64,
+        "h": 58
+      }
     ],
     "nodes": [
-      { "id": "beta", "label": "β", "x": 8, "y": 48, "shape": "param" },
-      { "id": "x", "label": "xᵢ", "x": 32, "y": 36, "shape": "obs" },
-      { "id": "eta", "label": "ηᵢ", "x": 50, "y": 48, "shape": "det" },
-      { "id": "y", "label": "yᵢ", "x": 70, "y": 48, "shape": "obs" }
+      {
+        "id": "beta",
+        "label": "β",
+        "x": 8,
+        "y": 48,
+        "shape": "param"
+      },
+      {
+        "id": "x",
+        "label": "xᵢ",
+        "x": 32,
+        "y": 36,
+        "shape": "obs"
+      },
+      {
+        "id": "eta",
+        "label": "ηᵢ",
+        "x": 50,
+        "y": 48,
+        "shape": "det"
+      },
+      {
+        "id": "y",
+        "label": "yᵢ",
+        "x": 70,
+        "y": 48,
+        "shape": "obs"
+      }
     ],
     "edges": [
-      { "from": "beta", "to": "eta" },
-      { "from": "x", "to": "eta" },
-      { "from": "eta", "to": "y" }
+      {
+        "from": "beta",
+        "to": "eta"
+      },
+      {
+        "from": "x",
+        "to": "eta"
+      },
+      {
+        "from": "eta",
+        "to": "y"
+      }
     ]
   },
   "sources": [
@@ -77,7 +122,14 @@
       "license": "Citation only"
     }
   ],
-  "related": ["stats-ols-geometry", "stats-glm-link", "stats-iwls", "stats-logit", "stats-poisson", "stats-lrt"],
+  "related": [
+    "stats-ols-geometry",
+    "stats-glm-link",
+    "stats-iwls",
+    "stats-logit",
+    "stats-poisson",
+    "stats-lrt"
+  ],
   "example": {
     "title": "Logit of smear-positive disease",
     "setup": "n = 400 TB cases. Y = 1 if smear-positive. Covariates: cavity (0/1), days of cough, HIV. Fit logit π = β₀ + β_cav + β_days + β_hiv. Nested comparison: drop cavity.",
@@ -121,7 +173,12 @@
       "id": "glm-var",
       "kind": "calculation",
       "prompt": "In a Bernoulli GLM, if π̂ = 0.2, what is the model-based Var(Yᵢ)?",
-      "choices": ["0.2", "0.16", "1", "0.04"],
+      "choices": [
+        "0.2",
+        "0.16",
+        "1",
+        "0.04"
+      ],
       "answer": "0.16",
       "why": "V(μ) = μ(1−μ) = 0.2 × 0.8 = 0.16. Not π, not π².",
       "whyWrong": {
@@ -133,7 +190,7 @@
     {
       "id": "glm-figure",
       "kind": "figure",
-      "prompt": "On the GLM plate, ηᵢ is drawn as a diamond (deterministic). What does that mark?",
+      "prompt": "On the GLM topic, ηᵢ is drawn as a diamond (deterministic). What does that mark?",
       "figureHint": "β is a parameter circle, xᵢ and yᵢ are observed, ηᵢ sits between them.",
       "choices": [
         "That ηᵢ is an extra unknown parameter with its own prior",
@@ -142,11 +199,11 @@
         "That OLS forbids a linear predictor"
       ],
       "answer": "That ηᵢ = xᵢᵀβ is a function of parameters and covariates, not a new source of randomness",
-      "why": "Plate notation: filled/observed, empty/parameter, diamond/deterministic. The randomness is in y | η, through the family.",
+      "why": "Topic notation: filled/observed, empty/parameter, diamond/deterministic. The randomness is in y | η, through the family.",
       "whyWrong": {
-        "That ηᵢ is an extra unknown parameter with its own prior": "That would be another empty circle, perhaps a random effect — the hierarchical plate.",
+        "That ηᵢ is an extra unknown parameter with its own prior": "That would be another empty circle, perhaps a random effect, the hierarchical topic.",
         "That ηᵢ is the only observed node": "x and y are the observed nodes.",
-        "That OLS forbids a linear predictor": "OLS is the identity-link Gaussian case of this plate."
+        "That OLS forbids a linear predictor": "OLS is the identity-link Gaussian case of this topic."
       }
     }
   ]

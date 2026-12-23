@@ -71,9 +71,8 @@ class StageBoundary extends Component<{ resetKey: string; children: ReactNode },
       return (
         <main id="main" className="stage" tabIndex={-1} onBlur={releaseSkipTarget}>
           <div className="page">
-            <h1>This page hit a problem</h1>
-            <p className="lede">The header is still available. Open another section, or reload if this page stays stuck.</p>
-            <p className="hint">{this.state.error.message}</p>
+            <h1>Something went wrong on this page</h1>
+            <p className="lede">Open another page from the menu, or reload.</p>
           </div>
         </main>
       );
@@ -114,6 +113,13 @@ export function Studio() {
     focusRouteHeading();
   }, [routeKey, title, api.ready]);
 
+  const { notice, setNotice } = api;
+  useEffect(() => {
+    if (!notice || /blocking storage/.test(notice)) return;
+    const timer = window.setTimeout(() => setNotice(null), 8000);
+    return () => window.clearTimeout(timer);
+  }, [notice, setNotice]);
+
   useEffect(() => {
     let pending = 0;
     const onVersion = () => {
@@ -122,7 +128,7 @@ export function Studio() {
         let reload = false;
         try {
           reload = window.confirm(
-            "Simplfy updated its study library in another tab. Reload this tab to continue?",
+            "Simplfy was updated in another tab. Reload this one to keep going?",
           );
         } catch {
           setLibraryStale(true);
@@ -163,7 +169,7 @@ export function Studio() {
       <TopBar api={api} route={route} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />
       {libraryStale ? (
         <p className="banner miss" role="alert">
-          This tab lost its study library connection.
+          Simplfy was updated in another tab. Reload this one to keep going.
           <button type="button" className="text-btn" onClick={() => window.location.reload()}>
             Reload
           </button>
@@ -179,11 +185,7 @@ export function Studio() {
       ) : null}
       {api.errors.length ? (
         <p className="banner miss" role="alert">
-          {api.errors.length} catalogue file{api.errors.length === 1 ? "" : "s"} failed validation.{" "}
-          {api.errors
-            .slice(0, 4)
-            .map((entry) => `${entry.file}: ${entry.issues.map((issue) => issue.message).slice(0, 2).join("; ")}`)
-            .join(" ")}
+          {api.errors.length} lesson{api.errors.length === 1 ? "" : "s"} couldn’t be loaded.
         </p>
       ) : null}
       <StageBoundary resetKey={routeKey}>
@@ -195,8 +197,8 @@ export function Studio() {
               <FileLearnPage api={api} item={fileLesson} step={route.step} navigate={navigate} />
             ) : api.ready ? (
               <div className="page">
-                <h1>That file is not on this desk</h1>
-                <p className="lede">Open it from Sources → Classes. Catalogue lessons live under Shelf.</p>
+                <h1>That file isn’t in this browser</h1>
+                <p className="lede">It may have been removed, or added on another device. Look under My material.</p>
               </div>
             ) : null
           ) : null}

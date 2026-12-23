@@ -7,7 +7,7 @@ import { MAX_FILE_BYTES } from "../library/parse";
 import { TOY_PAPER_TEXT } from "./toyPaper";
 
 async function openSources(user: ReturnType<typeof userEvent.setup>, tab: "decks" | "classes" | "papers" = "decks") {
-  await user.click(screen.getByRole("link", { name: /^sources/i }));
+  await user.click(screen.getByRole("link", { name: /^my material/i }));
   if (tab !== "decks") {
     await user.click(screen.getByRole("tab", { name: new RegExp(`^${tab}$`, "i") }));
   }
@@ -22,7 +22,7 @@ describe("studio shell", () => {
     const user = userEvent.setup();
     window.location.hash = "#/shelf";
     render(<Studio />);
-    expect(await screen.findByRole("heading", { level: 1, name: /^shelf$/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: /^all topics$/i })).toBeInTheDocument();
     await user.click(screen.getByRole("link", { name: /skip to content/i }));
     expect(window.location.hash).toBe("#/shelf");
     expect(document.getElementById("main")).toHaveFocus();
@@ -31,10 +31,10 @@ describe("studio shell", () => {
   it("opens a guided lesson for likelihood ratio test and rifampin", async () => {
     const user = userEvent.setup();
     render(<Studio />);
-    const search = await screen.findByLabelText(/name a term/i);
+    const search = await screen.findByLabelText(/^search$/i);
     await user.clear(search);
     await user.type(search, "likelihood ratio test");
-    await user.keyboard("{ArrowDown}{Enter}");
+    await user.keyboard("{Enter}");
     expect(await screen.findByRole("heading", { level: 1, name: /likelihood ratio test/i })).toBeInTheDocument();
     expect(screen.getByText(/reduced model is a subset of the full parameter space/i)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /extra toppings on a pizza/i })).toBeInTheDocument();
@@ -44,7 +44,7 @@ describe("studio shell", () => {
 
     await user.clear(search);
     await user.type(search, "rifampin");
-    await user.keyboard("{ArrowDown}{Enter}");
+    await user.keyboard("{Enter}");
     expect(await screen.findByRole("heading", { level: 1, name: /rifampin and rpob/i })).toBeInTheDocument();
     expect(screen.getAllByText(/s450l/i).length).toBeGreaterThan(0);
   });
@@ -53,12 +53,12 @@ describe("studio shell", () => {
     const user = userEvent.setup();
     render(<Studio />);
     await openSources(user);
-    const submit = await screen.findByRole("button", { name: /file in the studio/i });
+    const submit = await screen.findByRole("button", { name: /^save$/i });
     await waitFor(() => expect(submit).toBeEnabled());
-    const area = screen.getByLabelText(/paste markdown/i);
+    const area = screen.getByLabelText(/^your notes$/i);
     await user.type(area, "Caseum is hypoxic. PZA cares about pH.");
     await user.click(submit);
-    expect(await screen.findByText(/note kept in the local library/i)).toBeInTheDocument();
+    expect(await screen.findByText(/notes saved/i)).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: /caseum is hypoxic/i })).toBeInTheDocument();
   });
 
@@ -66,9 +66,9 @@ describe("studio shell", () => {
     const user = userEvent.setup();
     const view = render(<Studio />);
     await openSources(user);
-    const submit = await screen.findByRole("button", { name: /file in the studio/i });
+    const submit = await screen.findByRole("button", { name: /^save$/i });
     await waitFor(() => expect(submit).toBeEnabled());
-    await user.type(screen.getByLabelText(/paste markdown/i), "Heteroresistance is not a pipeline filter.");
+    await user.type(screen.getByLabelText(/^your notes$/i), "Heteroresistance is not a pipeline filter.");
     await user.click(submit);
     expect(await screen.findByRole("heading", { level: 1, name: /heteroresistance is not a pipeline filter/i })).toBeInTheDocument();
     view.unmount();
@@ -81,44 +81,45 @@ describe("studio shell", () => {
   it("opens a TnSeq lesson onto the desk", async () => {
     const user = userEvent.setup();
     render(<Studio />);
-    const search = await screen.findByLabelText(/name a term/i);
+    const search = await screen.findByLabelText(/^search$/i);
     await user.clear(search);
     await user.type(search, "TRANSIT");
-    await user.keyboard("{ArrowDown}{Enter}");
+    await user.keyboard("{Enter}");
     expect(await screen.findByRole("heading", { level: 1, name: /tnseq and transit/i })).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: /papers/i }));
-    expect(await screen.findByText(/ioerger lab/i)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /^papers$/i, level: 3 })).toBeInTheDocument();
     await user.clear(search);
     await openSources(user);
-    expect(await screen.findByRole("heading", { level: 1, name: /decks/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: /^notes$/i })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /tnseq and transit/i })).not.toBeInTheDocument();
   });
 
   it("opens a papers lookup onto the desk from search", async () => {
     const user = userEvent.setup();
     render(<Studio />);
-    const search = await screen.findByLabelText(/name a term/i);
+    const search = await screen.findByLabelText(/^search$/i);
     await user.clear(search);
     await user.type(search, "prpD");
-    await user.keyboard("{Enter}");
-    expect(await screen.findByRole("heading", { level: 1, name: /^papers$/i })).toBeInTheDocument();
-    expect(screen.getByText(/^ioerger lab$/i)).toBeInTheDocument();
+    await user.click(await screen.findByRole("option", { name: /papers about prpd/i }));
+    expect(await screen.findByRole("heading", { level: 1, name: /^papers about prpd$/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /^papers$/i, level: 3 })).toBeInTheDocument();
     expect(screen.getByText(/griffin/i)).toBeInTheDocument();
     expect(screen.queryByText(/^people he writes with$/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/level 1/i)).not.toBeInTheDocument();
-    expect(await screen.findByText(/lookup · prpd/i)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /pin to home/i }));
+    expect(await screen.findByText(/papers about prpd/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /back to papers/i }));
+    await user.click(await screen.findByRole("button", { name: /pin to home/i }));
     await user.click(screen.getByRole("link", { name: /^home$/i }));
-    expect(await screen.findByText(/lookup · prpd/i)).toBeInTheDocument();
+    expect(await screen.findByText(/papers about prpd/i)).toBeInTheDocument();
   });
 
   it("teaches the central limit theorem instead of recycling the LRT pizza", async () => {
     const user = userEvent.setup();
     render(<Studio />);
-    const search = await screen.findByLabelText(/name a term/i);
+    const search = await screen.findByLabelText(/^search$/i);
     await user.clear(search);
     await user.type(search, "central limit theorem");
-    await user.keyboard("{ArrowDown}{Enter}");
+    await user.keyboard("{Enter}");
     expect(await screen.findByRole("heading", { level: 1, name: /normal law and the central limit theorem/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /crowd of dice/i })).toBeInTheDocument();
   });
@@ -166,15 +167,14 @@ describe("studio shell", () => {
     expect(screen.queryByRole("heading", { name: /catalogue plates/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/also in the simplfy catalogue/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/ioerger/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/does not attach those plates/i)).toBeInTheDocument();
-    expect(screen.getByText(/recall card from the notes/i)).toBeInTheDocument();
+        expect(screen.getAllByText(/flashcards? (?:made|from)/i).length).toBeGreaterThan(0);
     await user.click(screen.getAllByRole("button", { name: /last-class\.md/i })[0]);
     expect(await screen.findByRole("button", { name: /learn this file/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /learn this file/i }));
     expect(await screen.findByRole("heading", { level: 1, name: /last class|dfa/i })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /tnseq/i })).not.toBeInTheDocument();
-    expect(screen.getByText(/class file/i)).toBeInTheDocument();
-    await user.click(screen.getByRole("link", { name: /^learn$/i }));
+    expect(screen.getByText(/^from csce 627$/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: /^lesson$/i }));
     expect(await screen.findByRole("heading", { level: 1, name: /last class|dfa/i })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /tnseq/i })).not.toBeInTheDocument();
   });
@@ -185,7 +185,7 @@ describe("studio shell", () => {
     render(<Studio />);
     await openSources(user, "classes");
     await user.type(screen.getByLabelText(/name this class/i), "Temp name");
-    const open = await screen.findByRole("button", { name: /open empty class/i });
+    const open = await screen.findByRole("button", { name: /create class/i });
     await waitFor(() => expect(open).toBeEnabled());
     await user.click(open);
     expect(await screen.findByRole("heading", { level: 1, name: /temp name/i })).toBeInTheDocument();
@@ -194,7 +194,7 @@ describe("studio shell", () => {
     });
     await user.upload(screen.getByLabelText(/^choose files$/i), [leftover]);
     expect((await screen.findAllByText("leftover.md")).length).toBeGreaterThan(0);
-    await waitFor(() => expect(screen.queryByText(/filed 1 note/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText(/added 1 file/i)).toBeInTheDocument());
     const folder = screen.getByLabelText(/^choose folder$/i);
     const readme = new File(
       ["# CSCE 627 — update pack (read this folder)\n\nThis folder is the briefing for the course."],
@@ -221,7 +221,7 @@ describe("studio shell", () => {
     render(<Studio />);
     await openSources(user, "classes");
     await user.type(screen.getByLabelText(/name this class/i), "Temp name");
-    const open = await screen.findByRole("button", { name: /open empty class/i });
+    const open = await screen.findByRole("button", { name: /create class/i });
     await waitFor(() => expect(open).toBeEnabled());
     await user.click(open);
     expect(await screen.findByRole("heading", { level: 1, name: /temp name/i })).toBeInTheDocument();
@@ -232,7 +232,7 @@ describe("studio shell", () => {
       [new File([leftoverBody], "leftover.md", { type: "text/markdown" })],
     );
     expect((await screen.findAllByText("leftover.md")).length).toBeGreaterThan(0);
-    await waitFor(() => expect(screen.queryByText(/filed 1 note/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText(/added 1 file/i)).toBeInTheDocument());
 
     let db = await openStudioDb();
     const leftoverRow = (await listLibrary(db)).find((row) => row.name === "leftover.md");
@@ -250,7 +250,7 @@ describe("studio shell", () => {
       return file;
     });
     await user.upload(screen.getByLabelText(/^choose folder$/i), bulk);
-    await waitFor(() => expect(screen.queryByText(/partial import/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText(/the old ones were kept/i)).toBeInTheDocument());
     expect((await screen.findAllByText("leftover.md")).length).toBeGreaterThan(0);
     expect((await screen.findAllByText("file-001.md")).length).toBeGreaterThan(0);
 
@@ -270,7 +270,7 @@ describe("studio shell", () => {
     render(<Studio />);
     await openSources(user, "classes");
     await user.type(screen.getByLabelText(/name this class/i), "Temp name");
-    const open = await screen.findByRole("button", { name: /open empty class/i });
+    const open = await screen.findByRole("button", { name: /create class/i });
     await waitFor(() => expect(open).toBeEnabled());
     await user.click(open);
     expect(await screen.findByRole("heading", { level: 1, name: /temp name/i })).toBeInTheDocument();
@@ -281,7 +281,7 @@ describe("studio shell", () => {
       [new File([leftoverBody], "leftover.md", { type: "text/markdown" })],
     );
     expect((await screen.findAllByText("leftover.md")).length).toBeGreaterThan(0);
-    await waitFor(() => expect(screen.queryByText(/filed 1 note/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText(/added 1 file/i)).toBeInTheDocument());
 
     let db = await openStudioDb();
     const leftoverId = (await listLibrary(db)).find((row) => row.name === "leftover.md")!.id;
@@ -295,7 +295,7 @@ describe("studio shell", () => {
     Object.defineProperty(big, "webkitRelativePath", { value: "update/big.md" });
     Object.defineProperty(big, "size", { value: MAX_FILE_BYTES + 1, configurable: true });
     await user.upload(screen.getByLabelText(/^choose folder$/i), [next, big]);
-    await waitFor(() => expect(screen.queryByText(/partial import/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText(/the old ones were kept/i)).toBeInTheDocument());
     expect(screen.queryByText(/12 mb studio limit/i)).toBeInTheDocument();
     expect((await screen.findAllByText("leftover.md")).length).toBeGreaterThan(0);
     expect((await screen.findAllByText("new.md")).length).toBeGreaterThan(0);
@@ -314,9 +314,9 @@ describe("studio shell", () => {
     render(<Studio />);
     await openSources(user, "classes");
     await user.type(screen.getByLabelText(/name this class/i), "Temp name");
-    const open = await screen.findByRole("button", { name: /open empty class/i });
+    const open = await screen.findByRole("button", { name: /create class/i });
     await waitFor(() => expect(open).toBeEnabled());
-    await user.click(screen.getByRole("button", { name: /open empty class/i }));
+    await user.click(screen.getByRole("button", { name: /create class/i }));
     expect(await screen.findByRole("heading", { level: 1, name: /temp name/i })).toBeInTheDocument();
     const rename = screen.getByLabelText(/rename class/i);
     await user.clear(rename);
@@ -330,16 +330,16 @@ describe("studio shell", () => {
     render(<Studio />);
     await openSources(user, "classes");
     await user.type(screen.getByLabelText(/name this class/i), "Host immunology");
-    await user.click(screen.getByRole("button", { name: /open empty class/i }));
+    await user.click(screen.getByRole("button", { name: /create class/i }));
     expect(await screen.findByRole("heading", { level: 1, name: /host immunology/i })).toBeInTheDocument();
-    const submit = await screen.findByRole("button", { name: /file in the studio/i });
+    const submit = await screen.findByRole("button", { name: /^save$/i });
     await waitFor(() => expect(submit).toBeEnabled());
     await user.type(
-      screen.getByLabelText(/paste markdown into this class/i),
+      screen.getByLabelText(/paste notes into this class/i),
       "Himar1 TnSeq with TRANSIT. Essentiality calls on cholesterol, prpD.",
     );
     await user.click(submit);
-    expect(await screen.findByText(/note kept in the local library/i)).toBeInTheDocument();
+    expect(await screen.findByText(/notes saved/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /host immunology/i })).toBeInTheDocument();
   });
 
@@ -347,9 +347,9 @@ describe("studio shell", () => {
     const user = userEvent.setup();
     render(<Studio />);
     await openSources(user);
-    const submit = await screen.findByRole("button", { name: /file in the studio/i });
+    const submit = await screen.findByRole("button", { name: /^save$/i });
     await waitFor(() => expect(submit).toBeEnabled());
-    const area = screen.getByLabelText(/paste markdown/i);
+    const area = screen.getByLabelText(/^your notes$/i);
     await user.click(area);
     await user.paste(`## Picture
 
@@ -360,14 +360,14 @@ Xu asks if a knockout gets sicker when rif is in the flask. Hits are envelope an
     await user.click(submit);
     expect(await screen.findByRole("button", { name: /study this deck/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /study this deck/i }));
-    expect(await screen.findByRole("heading", { name: /flip until it sticks/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /^flashcards$/i })).toBeInTheDocument();
     expect(screen.getAllByText(/picture|rho/i).length).toBeGreaterThan(0);
-    await user.click(screen.getByRole("link", { name: /^sources/i }));
-    expect(await screen.findByRole("heading", { level: 1, name: /decks/i })).toBeInTheDocument();
+    await user.click(screen.getByRole("link", { name: /^my material/i }));
+    expect(await screen.findByRole("heading", { level: 1, name: /^notes$/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^study$/i })).toBeInTheDocument();
     await user.click(screen.getByRole("link", { name: /^home$/i }));
     expect(screen.queryByRole("button", { name: /^study$/i })).not.toBeInTheDocument();
-    await user.click(screen.getByRole("link", { name: /^sources/i }));
+    await user.click(screen.getByRole("link", { name: /^my material/i }));
     await user.click(screen.getByRole("button", { name: /pin to home/i }));
     await user.click(screen.getByRole("link", { name: /^home$/i }));
     expect(await screen.findByRole("button", { name: /^study$/i })).toBeInTheDocument();
@@ -383,15 +383,14 @@ Xu asks if a knockout gets sicker when rif is in the flask. Hits are envelope an
     await user.upload(choose, paper);
     expect(await screen.findByRole("button", { name: /study this deck/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: /toy assay for counting colonies/i })).toBeInTheDocument();
-    expect(screen.getByText(/^paper$/i)).toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 1, name: /toy-assay/i })).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /study this deck/i }));
-    expect(await screen.findByRole("heading", { name: /flip until it sticks/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /^flashcards$/i })).toBeInTheDocument();
     expect(screen.getAllByText(/abstract/i).length).toBeGreaterThan(0);
-    await user.click(screen.getByRole("link", { name: /^sources/i }));
+    await user.click(screen.getByRole("link", { name: /^my material/i }));
     await user.click(screen.getByRole("tab", { name: /^papers$/i }));
     expect(await screen.findByRole("heading", { level: 1, name: /^papers$/i })).toBeInTheDocument();
-    expect(screen.getByText(/paper ·/i)).toBeInTheDocument();
+    expect(screen.getByText(/paper, \d+ flashcards?/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /^study$/i })).toBeInTheDocument();
   });
 
@@ -400,16 +399,16 @@ Xu asks if a knockout gets sicker when rif is in the flask. Hits are envelope an
     render(<Studio />);
     await openSources(user, "classes");
     await user.type(screen.getByLabelText(/name this class/i), "Host immunology");
-    await user.click(screen.getByRole("button", { name: /open empty class/i }));
+    await user.click(screen.getByRole("button", { name: /create class/i }));
     expect(await screen.findByRole("heading", { level: 1, name: /host immunology/i })).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: /^papers$/i }));
-    const submit = await screen.findByRole("button", { name: /file in the studio/i });
+    const submit = await screen.findByRole("button", { name: /^save$/i });
     await waitFor(() => expect(submit).toBeEnabled());
-    await user.click(screen.getByLabelText(/paste markdown text of a paper/i));
+    await user.click(screen.getByLabelText(/paste the text of a paper/i));
     await user.paste(TOY_PAPER_TEXT);
     await user.click(submit);
     expect(await screen.findByRole("button", { name: /study this deck/i })).toBeInTheDocument();
-    const select = screen.getByLabelText(/own deck, or file it into a class/i);
+    const select = screen.getByLabelText(/^class$/i);
     await user.selectOptions(select, screen.getByRole("option", { name: /host immunology/i }));
     await user.click(screen.getByRole("button", { name: /^save$/i }));
     expect(await screen.findByRole("button", { name: /host immunology/i })).toBeInTheDocument();
@@ -425,7 +424,7 @@ Xu asks if a knockout gets sicker when rif is in the flask. Hits are envelope an
     Object.defineProperty(big, "size", { value: MAX_FILE_BYTES + 1 });
     await user.upload(input, big);
     expect(await screen.findByText(/exceeded the 12 mb studio limit/i)).toBeInTheDocument();
-    expect(screen.queryByText(/filed 0/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/saved 0/i)).not.toBeInTheDocument();
   });
 
   it("switches between light and dark themes", async () => {

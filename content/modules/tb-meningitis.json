@@ -19,13 +19,13 @@
   ],
   "story": [
     "Tuberculous meningitis presents as subacute meningitis with basal enhancement, hydrocephalus, and cranial-nerve palsies. Mortality and disability are high. Do not wait for a perfect CSF WRD if the prior is high: treat, then confirm. Ultra on CSF plus a large-volume culture is the lab spine; a negative NAAT does not exclude TBM.",
-    "WHO: DS-TBM is treated with first-line drugs for at least 6 months (many national overlays still use 9–12). Adjunctive dexamethasone or prednisolone tapered over 6–8 weeks is a strong recommendation. HIV: delay ART 4–8 weeks. Drug-resistant TBM needs drugs that actually enter CSF (FQ, LZD, INH, PZA, some rifamycin at adequate exposure) — pretomanid/BPaLM evidence in TBM is not the pulmonary trial.",
+    "WHO: DS-TBM is treated with first-line drugs for at least 6 months (many national overlays still use 9–12). Adjunctive dexamethasone or prednisolone tapered over 6–8 weeks is a strong recommendation. HIV: delay ART 4–8 weeks. Drug-resistant TBM needs drugs that actually enter CSF (FQ, LZD, INH, PZA, some rifamycin at adequate exposure), pretomanid/BPaLM evidence in TBM is not the pulmonary trial.",
     "Pediatric Cape Town-style intensified regimens (higher RIF/INH/PZA, ethionamide instead of EMB) appear in WHO child-TBM discussions. Adult intensified RIF (higher IV doses) is trial territory; do not freelance 35 mg/kg without a protocol."
   ],
   "deepTitle": "CSF pharmacology and complications",
   "deep": [
-    "INH, PZA, LZD, levofloxacin: decent CSF. EMB and AMK: poor. Rifampin CSF fractions are low — another reason intensified RIF is researched.",
-    "Hydrocephalus may need EVD/shunt. Hyponatraemia is cerebral salt wasting or SIADH — different water prescriptions.",
+    "INH, PZA, LZD, levofloxacin: decent CSF. EMB and AMK: poor. Rifampin CSF fractions are low, another reason intensified RIF is researched.",
+    "Hydrocephalus may need EVD/shunt. Hyponatraemia is cerebral salt wasting or SIADH, different water prescriptions.",
     "Paradoxical worsening on treatment can be IRIS or infarct. Imaging beats swapping to MDR empirically without a DST trigger.",
     "Pregnancy does not forbid TBM therapy; it forbids forgetting steroids and a real rifamycin."
   ],
@@ -121,7 +121,7 @@
     },
     {
       "title": "CDC Core Curriculum — extrapulmonary / CNS TB",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -146,7 +146,7 @@
     "steps": [
       {
         "title": "Treat TBM now with steroids",
-        "body": "Trace in naive CSF is not relic DNA from a 2018 lung. Start a CNS-penetrating regimen; RIF is uncalled — hunt a better DST (repeat CSF, extra-neural WRD, tNGS)."
+        "body": "Trace in naive CSF is not relic DNA from a 2018 lung. Start a CNS-penetrating regimen; RIF is uncalled, hunt a better DST (repeat CSF, extra-neural WRD, tNGS)."
       },
       {
         "title": "Do not start ART today",
@@ -154,7 +154,7 @@
       },
       {
         "title": "BPaLM is not automatic",
-        "body": "Indeterminate RIF is not RR. If RR is proven, pulmonary BPaLM evidence is thin for TBM — expert DR-TBM construction with CSF-penetrating agents."
+        "body": "Indeterminate RIF is not RR. If RR is proven, pulmonary BPaLM evidence is thin for TBM, expert DR-TBM construction with CSF-penetrating agents."
       }
     ],
     "takeaway": "TBM: immediate TB drugs + steroids; delayed ART; DST without delaying the first dose."

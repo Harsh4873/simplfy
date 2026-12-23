@@ -1,7 +1,7 @@
 {
   "id": "tb-xpert-ultra",
   "title": "Xpert Ultra and molecular WRDs",
-  "dek": "WHO-recommended rapid diagnostics are the front door: MTBC DNA plus an rpoB window. Ultra added IS6110/IS1081 and melt — and the trace call that needs a brain.",
+  "dek": "WHO-recommended rapid diagnostics are the front door: MTBC DNA plus an rpoB window. Ultra added IS6110/IS1081 and melt, and the trace call that needs a brain.",
   "domain": "tb",
   "aliases": [
     "Xpert Ultra",
@@ -19,7 +19,7 @@
     "rpoB"
   ],
   "story": [
-    "WHO’s diagnostic spine starts with a WHO-recommended rapid molecular diagnostic (mWRD) on an appropriate specimen — not smear-first, not IGRA-first. Xpert MTB/RIF Ultra is the most widely deployed: it detects MTBC DNA and interrogates the rpoB RRDR as a rifampin surrogate in the same cartridge.",
+    "WHO’s diagnostic spine starts with a WHO-recommended rapid molecular diagnostic (mWRD) on an appropriate specimen, not smear-first, not IGRA-first. Xpert MTB/RIF Ultra is the most widely deployed: it detects MTBC DNA and interrogates the rpoB RRDR as a rifampin surrogate in the same cartridge.",
     "Ultra lowered the limit of detection versus classic Xpert by adding multi-copy IS6110 and IS1081 targets and melt analysis. The cost is the “trace” semi-quantitative band: true paucibacillary disease, or lingering DNA, especially in previously treated lungs. Trace often makes RIF indeterminate because the RRDR probes starved for template.",
     "Cousins: Truenat MTB/RIF, TB-LAMP (no RIF), line-probe assays, and targeted NGS as follow-on WRDs. A WRD is defined by WHO evaluation, not by the marketing word “PCR.” None of them is WGS, and none grades BDQ/LZD/Pa by itself."
   ],
@@ -28,7 +28,7 @@
     "Silent RRDR SNPs can drop a probe and look RIF-R. Disputed/borderline rpoB alleles can look RIF-R on cartridge and fussy on MGIT. I491F is outside the window and looks RIF-S on Xpert.",
     "Heteroresistance below the probe’s mixing threshold looks RIF-S. That is not a reason to skip culture.",
     "Stool as a pediatric WRD specimen is a 2020s WHO recommendation: you are detecting swallowed DNA/bacilli, not inventing a new disease site.",
-    "False MTB-not-detected in a high-suspicion HIV or pediatric case is an expected sensitivity miss. Repeat, change specimen, culture, LAM — do not stop."
+    "False MTB-not-detected in a high-suspicion HIV or pediatric case is an expected sensitivity miss. Repeat, change specimen, culture, LAM, do not stop."
   ],
   "visual": {
     "kind": "gene-track",
@@ -81,7 +81,7 @@
     },
     {
       "title": "CDC Core Curriculum — NAAT",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -115,7 +115,7 @@
       },
       {
         "title": "If disease is likely, treat as TB with unknown RIF pending",
-        "body": "Clinical judgement plus follow-on tNGS/WGS if available — not “trace equals colonisation” by slogan."
+        "body": "Clinical judgement plus follow-on tNGS/WGS if available, not an automatic “trace equals colonisation.”"
       }
     ],
     "takeaway": "Ultra is a windowed NAAT. Trace is a band, not a DST."
@@ -168,7 +168,7 @@
         "Because I491F is a host SNP"
       ],
       "answer": "Because Ultra’s rpoB beacons do not tile codon 491",
-      "why": "Same lesson as the rifampin plate, now in cartridge geometry.",
+      "why": "Same lesson as the rifampin topic, now in cartridge geometry.",
       "whyWrong": {
         "Because I491F is an IS6110 insertion": "It is an rpoB missense.",
         "Because trace is defined at codon 491": "Trace is an IS/LOD band.",

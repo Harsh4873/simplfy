@@ -25,7 +25,7 @@
   "deepTitle": "Numbering, MIC, and hetero",
   "deep": [
     "E. coli GyrA 83/87 talk does not map 1:1 onto Mtb 90/94. State Mtb numbering.",
-    "Moxifloxacin MICs can remain lower than older FQs for some alleles — “moxi still has activity” is a MIC statement, not a licence to keep the M in BPaLM against D94G.",
+    "Moxifloxacin MICs can remain lower than older FQs for some alleles, “moxi still has activity” is a MIC statement, not a licence to keep the M in BPaLM against D94G.",
     "Minority QRDR alleles in sputum predict FQ failure under BPaLM better than a MGIT that grew the susceptible majority.",
     "gyrB alleles are easy to under-call if the panel only tiles gyrA."
   ],

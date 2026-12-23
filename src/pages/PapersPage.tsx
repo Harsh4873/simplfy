@@ -25,7 +25,7 @@ export function PapersPage({
 
   useEffect(() => {
     if (!api.ready || !q?.trim()) return;
-    void api.touchPapers(q, `Lookup · ${q}`);
+    void api.touchPapers(q, `Papers about ${q}`);
   }, [api.ready, api.touchPapers, q]);
 
   const filed = api.studios.filter((canvas) => {
@@ -55,19 +55,51 @@ export function PapersPage({
     navigate({ name: "papers", q: next || undefined });
   };
 
+  const lookupForm = (
+    <form className="paste lookup-form" onSubmit={onLookup}>
+      <label htmlFor="paper-q">Gene, drug or method</label>
+      <div className="search-row">
+        <input
+          id="paper-q"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          placeholder="rpoB, TnSeq, granuloma"
+          autoComplete="off"
+        />
+        <button type="submit" className="solid">
+          Search
+        </button>
+      </div>
+    </form>
+  );
+
+  if (q?.trim()) {
+    return (
+      <div className="page">
+        <header className="page-head">
+          <p className="back-row">
+            <button type="button" className="text-btn" onClick={() => navigate({ name: "papers" })}>
+              Back to Papers
+            </button>
+          </p>
+          <h1>Papers about {q.trim()}</h1>
+        </header>
+        {lookupForm}
+        <PapersBoard query={q} />
+      </div>
+    );
+  }
+
   return (
     <div className="page">
       <header className="page-head">
-        <p className="kicker">Sources</p>
         <h1>Papers</h1>
         <p className="lede">
-          Drop a PDF with a text layer, or paste markdown of a paper. Filed papers live in this
-          list. The gene/drug lookup below is the bundled catalogue, not your files, and a folder
-          pack belongs on Classes.
+          Add a paper to get a short lesson and flashcards from it.
         </p>
       </header>
       <form className="paste" onSubmit={(event) => void onPaste(event)}>
-        <label htmlFor="paper-note">Paste markdown text of a paper</label>
+        <label htmlFor="paper-note">Paste the text of a paper</label>
         <textarea
           id="paper-note"
           name="note"
@@ -75,7 +107,7 @@ export function PapersPage({
           placeholder="Title, Abstract, Introduction…"
         />
         <button type="submit" className="solid" disabled={!api.ready}>
-          File in the studio
+          Save
         </button>
       </form>
       <div
@@ -86,8 +118,8 @@ export function PapersPage({
           void filesFromDataTransfer(event.dataTransfer).then((files) => ingest(files));
         }}
       >
-        <p>Drop a PDF or a markdown file of a paper.</p>
-        <p className="hint">Image-only scans store the blob but cannot cut cards. Folder packs go under Classes.</p>
+        <p>Or drop a PDF or text file</p>
+        <p className="hint">The PDF needs selectable text. Scanned pages don’t work.</p>
         <button type="button" className="solid" onClick={() => fileRef.current?.click()} disabled={!api.ready || api.busy}>
           Choose files
         </button>
@@ -112,14 +144,12 @@ export function PapersPage({
           ))}
         </ul>
       ) : (
-        <p className="hint">No filed papers yet. A PDF or Abstract/Introduction paste shows up here.</p>
+        <p className="hint">No papers yet.</p>
       )}
       <section>
-        <h2 className="section-title">Catalogue lookup</h2>
-        <p className="lede">
-          Type a gene, a drug, a method. Matches from the local shelf come out in lab order: Ioerger,
-          then people he writes with, then the TB field, then explainers. Not a live PubMed crawl.
-        </p>
+        <h2 className="section-title">Find papers by topic</h2>
+        <p className="lede">Search the reading lists that come with the lessons.</p>
+        {lookupForm}
         {lookups.length ? (
           <ul className="desk-grid">
             {lookups.map((canvas) => (
@@ -127,26 +157,6 @@ export function PapersPage({
             ))}
           </ul>
         ) : null}
-        <form className="paste lookup-form" onSubmit={onLookup}>
-          <label htmlFor="paper-q">Look up a gene, drug, or idea</label>
-          <div className="search-row">
-            <input
-              id="paper-q"
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              placeholder="rpoB, prpD, TnSeq, TRANSIT, granuloma…"
-              autoComplete="off"
-            />
-            <button type="submit" className="solid">
-              Look up
-            </button>
-          </div>
-        </form>
-        {q?.trim() ? (
-          <PapersBoard query={q} />
-        ) : (
-          <p className="hint">Type a gene, drug, or method, then look it up. The shelf stays quiet until then.</p>
-        )}
       </section>
     </div>
   );

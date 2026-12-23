@@ -25,7 +25,7 @@
   "deep": [
     "Fisher’s exact test is a permutation test on a 2×2 table, conditioning on margins. It is exact under that conditional null. It is not the only 2×2 test, and it is conservative if you wanted a different unconditional model.",
     "Multiple testing: Westfall–Young permutes and takes the max statistic, capturing dependence among tests. Bonferroni uses a union bound and ignores that dependence. In GWAS, permutation of a structured sample is expensive and still needs a kinship-aware shuffle or a mixed-model null.",
-    "Permutation of residuals in regression can test a coefficient when the null model’s fitted structure is kept. Permuting Y against a column of X while leaving confounders unpermuted is the usual mistake — it breaks the relationship between Y and the confounders.",
+    "Permutation of residuals in regression can test a coefficient when the null model’s fitted structure is kept. Permuting Y against a column of X while leaving confounders unpermuted is the usual mistake, it breaks the relationship between Y and the confounders.",
     "A huge permutation p = 0.00001 is still a p-value under a null. It is not an effect size and not a posterior. Combine with the scientific contrast (risk difference, OR, MIC shift)."
   ],
   "formulas": [
@@ -38,7 +38,7 @@
     {
       "id": "exch",
       "label": "Exchangeability under H₀",
-      "expression": "law(Y | assignment) = law(Y | π(assignment))  under H₀",
+      "expression": "law(Y | assignment) = law(Y | π(assignment)) under H₀",
       "note": "The design’s allowed π are the only legal shuffles."
     }
   ],
@@ -194,7 +194,7 @@
     {
       "id": "perm-figure",
       "kind": "figure",
-      "prompt": "On the flow plate, the exit “wrong null” is for:",
+      "prompt": "On the figure, the exit “wrong null” is for:",
       "figureHint": "Decision: H₀ exchangeable? No → wrong null.",
       "choices": [
         "When B is large",
@@ -203,7 +203,7 @@
         "When you use a +1 p-value"
       ],
       "answer": "When you shuffle as if labels were exchangeable but population structure, batches, or clusters remain under the scientific null",
-      "why": "That is the GWAS/household failure mode the plate is drawn to prevent.",
+      "why": "That is the GWAS/household failure mode the topic is drawn to prevent.",
       "whyWrong": {
         "When B is large": "That is Monte Carlo precision.",
         "When the test statistic is a mean": "Means are allowed.",

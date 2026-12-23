@@ -47,7 +47,7 @@
   ],
   "visual": {
     "kind": "density-shift",
-    "caption": "Three sampling models on the same numeric scale: a tight assay error, a noisier field measurement, and a mixture-like smear of two labs. Changing the law of Y changes every likelihood downstream — not just the picture.",
+    "caption": "Three sampling models on the same numeric scale: a tight assay error, a noisier field measurement, and a mixture-like smear of two labs. Changing the law of Y changes every likelihood downstream, not just the picture.",
     "xLabel": "numeric observation y (schematic MIC or log-count)",
     "curves": [
       {
@@ -86,7 +86,7 @@
     {
       "title": "Introduction to Modern Statistics, 2nd edition",
       "url": "https://openintro-ims.netlify.app/",
-      "attribution": "CC BY-SA 3.0 open text (Diez, Çetinkaya-Rundel, Barr). Probability and sampling facts only. This plate is original Simplfy teaching notes and is not a publisher-branded derivative.",
+      "attribution": "CC BY-SA 3.0 open text (Diez, Çetinkaya-Rundel, Barr). Probability and sampling facts only. This topic is original Simplfy teaching notes and is not a publisher-branded derivative.",
       "license": "CC BY-SA 3.0"
     },
     {
@@ -117,7 +117,7 @@
       },
       {
         "title": "What changes in the lab notebook",
-        "body": "If the scientific target is household risk, keep the cluster in the likelihood. If the target is a population mean and you insist on a working independence model, at least use a cluster-robust variance — and admit the likelihood is misspecified."
+        "body": "If the scientific target is household risk, keep the cluster in the likelihood. If the target is a population mean and you insist on a working independence model, at least use a cluster-robust variance, and admit the likelihood is misspecified."
       }
     ],
     "takeaway": "The random variable is the sampling claim. Independence is part of that claim, not a default font."
@@ -162,18 +162,18 @@
     {
       "id": "rv-figure",
       "kind": "figure",
-      "prompt": "On the density plate, why are three curves drawn on one y-axis?",
+      "prompt": "On the figure, why are three curves drawn on one y-axis?",
       "figureHint": "Assay-scale, field-scale, and two-lab smear.",
       "choices": [
         "Because all measurements share one true sampling law",
-        "To show that changing the law of Y — assay noise versus field noise versus lab mixture — is a different model, not a cosmetic rescaling",
+        "To show that changing the law of Y, assay noise versus field noise versus lab mixture, is a different model, not a cosmetic rescaling",
         "Because variance is a property of a single observed number",
         "Because iid products ignore the density of Y"
       ],
-      "answer": "To show that changing the law of Y — assay noise versus field noise versus lab mixture — is a different model, not a cosmetic rescaling",
+      "answer": "To show that changing the law of Y, assay noise versus field noise versus lab mixture, is a different model, not a cosmetic rescaling",
       "why": "Each curve is a candidate sampling model. Downstream MLEs and tests inherit whichever law you pick.",
       "whyWrong": {
-        "Because all measurements share one true sampling law": "The plate is arguing the opposite: the law is a choice.",
+        "Because all measurements share one true sampling law": "The topic is arguing the opposite: the law is a choice.",
         "Because variance is a property of a single observed number": "Variance lives on the random variable, not on a realised cell.",
         "Because iid products ignore the density of Y": "The product is built from that density."
       }

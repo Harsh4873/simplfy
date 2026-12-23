@@ -16,9 +16,9 @@
     "reporting"
   ],
   "story": [
-    "If π = P(event), the odds are π/(1−π). Probability 0.20 is odds 1:4, or 0.25. Probability 0.80 is odds 4:1, or 4. The map is one-to-one on (0,1), so nothing is lost — but the numbers are not interchangeable in a sentence. “Twenty percent” and “four to one against” are the same event; “odds of 0.20” is a different event (π ≈ 0.17).",
+    "If π = P(event), the odds are π/(1−π). Probability 0.20 is odds 1:4, or 0.25. Probability 0.80 is odds 4:1, or 4. The map is one-to-one on (0,1), so nothing is lost, but the numbers are not interchangeable in a sentence. “Twenty percent” and “four to one against” are the same event; “odds of 0.20” is a different event (π ≈ 0.17).",
     "Relative risk is a ratio of probabilities. An odds ratio is a ratio of odds. They nearly agree when both π’s are small and diverge as π grows. Logistic regression reports log odds ratios. Captioning exp(β) as a risk ratio because it is “easier for clinicians” is a specification error, not a courtesy.",
-    "Diagnostic Bayes is often cleaner in odds: posterior odds = likelihood ratio × prior odds. That identity is why likelihood ratios appear on the Se/Sp plate. It is still not a licence to call PPV an odds."
+    "Diagnostic Bayes is often cleaner in odds: posterior odds = likelihood ratio × prior odds. That identity is why likelihood ratios appear on the Se/Sp topic. It is still not a licence to call PPV an odds."
   ],
   "deepTitle": "Maps you can invert",
   "deep": [
@@ -26,7 +26,7 @@
     "A doubling of odds is not a doubling of probability except in the rare-event limit. Odds from 0.01 to 0.02 (π from ~0.01 to ~0.02) is almost a doubled risk. Odds from 1 to 2 is π from 0.50 to 0.67, not 100%.",
     "Log-binomial and identity-binomial models exist when the scientific target is a risk ratio or a risk difference. Use them (and their numerical fuss) instead of misreading a logit.",
     "Gambling language (“3 to 1”) is odds. Epidemiology “risk” is usually a probability. Do not mix the dialects in one abstract.",
-    "Hazard ratios are neither odds ratios nor risk ratios; they are ratios of instantaneous rates. Own later plates if you model time-to-conversion."
+    "Hazard ratios are neither odds ratios nor risk ratios; they are ratios of instantaneous rates. Own later topics if you model time-to-conversion."
   ],
   "formulas": [
     {
@@ -46,18 +46,58 @@
     "kind": "model-plate",
     "caption": "π is the Bernoulli mean (observed-data scale). Odds are a deterministic transform. Logistic regression’s linear predictor lives on log-odds. Forgetting the inverse leaves you quoting logits as percentages.",
     "plates": [
-      { "id": "i", "label": "i = 1…n trials", "x": 22, "y": 16, "w": 58, "h": 68 }
+      {
+        "id": "i",
+        "label": "i = 1…n trials",
+        "x": 22,
+        "y": 16,
+        "w": 58,
+        "h": 68
+      }
     ],
     "nodes": [
-      { "id": "pi", "label": "π", "x": 38, "y": 38, "shape": "param" },
-      { "id": "o", "label": "o", "x": 58, "y": 38, "shape": "det" },
-      { "id": "eta", "label": "η", "x": 78, "y": 38, "shape": "det" },
-      { "id": "y", "label": "y", "x": 58, "y": 62, "shape": "obs" }
+      {
+        "id": "pi",
+        "label": "π",
+        "x": 38,
+        "y": 38,
+        "shape": "param"
+      },
+      {
+        "id": "o",
+        "label": "o",
+        "x": 58,
+        "y": 38,
+        "shape": "det"
+      },
+      {
+        "id": "eta",
+        "label": "η",
+        "x": 78,
+        "y": 38,
+        "shape": "det"
+      },
+      {
+        "id": "y",
+        "label": "y",
+        "x": 58,
+        "y": 62,
+        "shape": "obs"
+      }
     ],
     "edges": [
-      { "from": "pi", "to": "o" },
-      { "from": "o", "to": "eta" },
-      { "from": "pi", "to": "y" }
+      {
+        "from": "pi",
+        "to": "o"
+      },
+      {
+        "from": "o",
+        "to": "eta"
+      },
+      {
+        "from": "pi",
+        "to": "y"
+      }
     ]
   },
   "sources": [
@@ -81,9 +121,7 @@
     }
   ],
   "related": [
-    "wiki-odds-ratio",
     "stats-logit",
-    "wiki-relative-risk",
     "stats-predictive-values",
     "stats-bernoulli-binomial",
     "stats-se-sp"
@@ -103,7 +141,7 @@
       },
       {
         "title": "If the baseline had been 0.02",
-        "body": "Odds₀ ≈ 0.0204, new odds ≈ 0.061, π₁ ≈ 0.058, RR ≈ 2.9 — close to 3. The approximation is a small-π story, not a slogan that survives cavitary-TB event rates."
+        "body": "Odds₀ ≈ 0.0204, new odds ≈ 0.061, π₁ ≈ 0.058, RR ≈ 2.9, close to 3. The approximation is a small-π story, and it breaks down at cavitary-TB event rates."
       }
     ],
     "takeaway": "Convert odds to π before you say “likely.” OR ≈ RR only when both risks are small."
@@ -113,7 +151,12 @@
       "id": "op-def",
       "kind": "conceptual",
       "prompt": "If π = 0.5, the odds equal:",
-      "choices": ["0.5", "1", "2", "0"],
+      "choices": [
+        "0.5",
+        "1",
+        "2",
+        "0"
+      ],
       "answer": "1",
       "why": "0.5/0.5 = 1, even odds. The probability is 0.5; the odds are 1.",
       "whyWrong": {
@@ -126,7 +169,12 @@
       "id": "op-calc",
       "kind": "calculation",
       "prompt": "π = 0.20. What are the odds?",
-      "choices": ["0.20", "0.25", "0.80", "4"],
+      "choices": [
+        "0.20",
+        "0.25",
+        "0.80",
+        "4"
+      ],
       "answer": "0.25",
       "why": "0.20/0.80 = 0.25, or 1:4. Probability 0.20 is not odds 0.20.",
       "whyWrong": {
@@ -138,7 +186,7 @@
     {
       "id": "op-figure",
       "kind": "figure",
-      "prompt": "On the plate diagram, why is o drawn as a deterministic node between π and η?",
+      "prompt": "On the figure diagram, why is o drawn as a deterministic node between π and η?",
       "figureHint": "Diamond o sits between π and η.",
       "choices": [
         "Because odds are an extra random error term",

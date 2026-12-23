@@ -1,7 +1,7 @@
 {
   "id": "tb-tnseq-transit",
   "title": "TnSeq and TRANSIT as a genome-wide essentiality assay",
-  "dek": "Himar1 inserts at TA dinucleotides. A saturated library turns insertion density into a fitness map. TRANSIT is the analysis stack (Gumbel, HMM, resampling) — not a DST catalogue.",
+  "dek": "Himar1 inserts at TA dinucleotides. A saturated library turns insertion density into a fitness map. TRANSIT is the analysis stack (Gumbel, HMM, resampling), not a DST catalogue.",
   "domain": "tb",
   "aliases": [
     "Tn-seq",
@@ -19,9 +19,9 @@
     "genomics"
   ],
   "story": [
-    "Transposon sequencing (TnSeq) asks, at genome scale, which loci tolerate insertion. In M. tuberculosis the workhorse is Himar1, which inserts at TA dinucleotides. H37Rv carries on the order of 74,000 TA sites. A saturated library — many independent insertions per TA, across a large pool — makes the absence of reads at a site informative rather than a sampling zero.",
+    "Transposon sequencing (TnSeq) asks, at genome scale, which loci tolerate insertion. In M. tuberculosis the workhorse is Himar1, which inserts at TA dinucleotides. H37Rv carries on the order of 74,000 TA sites. A saturated library, many independent insertions per TA, across a large pool, makes the absence of reads at a site informative rather than a sampling zero.",
     "After outgrowth (7H10, macrophage, mouse spleen, a drug at sub-MIC), you sequence the insertion junctions. Genes that drop out of the pool are candidate essentials or condition-essentials. Genes that stay densely inserted are dispensable in that condition. This is a relative fitness assay on a pool, not a MIC and not a WHO catalogue grade.",
-    "TRANSIT (DeJesus, Ioerger and colleagues) is the usual analysis environment: Gumbel methods for essentiality of a whole gene, HMM models that can call domain-level essential segments inside a gene, and resampling tests for conditioned libraries. The software does not know your medium. A “non-essential” call on rich plates is compatible with essentiality in hypoxia or in a mouse."
+    "TRANSIT (DeJesus, Ioerger and colleagues) is the usual analysis environment: Gumbel methods for essentiality of a whole gene, HMM models that can call domain-level essential segments inside a gene, and resampling tests for conditioned libraries. The software does not know your medium. A “non-essential” call on rich topics is compatible with essentiality in hypoxia or in a mouse."
   ],
   "deepTitle": "What a computational lab actually checks",
   "deep": [
@@ -29,7 +29,7 @@
     "Read counts are compositional. A bottleneck (mouse infection, a harsh macrophage) inflates apparent essentiality because many insertions are lost by chance. Resampling and HMM help; they do not replace a bottleneck diagnostic (unique-insertion counts, occupancy).",
     "Polar effects: an insertion can knock down a downstream gene in an operon. Essentiality of RvXXXX may be an operon artefact. CRISPRi and complementation are how you argue the gene rather than the TA.",
     "TraSH and earlier microarray insertion methods are ancestors. Do not meta-analyse a 2003 TraSH list with a 2020 Himar1 HMM as if they were one likelihood.",
-    "Clinical WGS: a frameshift in a TnSeq-essential gene in a viable isolate is a mapping problem, a mixed sample, a wrong essentiality prior, or a condition mismatch — look at the BAM before you invent new biology."
+    "Clinical WGS: a frameshift in a TnSeq-essential gene in a viable isolate is a mapping problem, a mixed sample, a wrong essentiality prior, or a condition mismatch, look at the BAM before you invent new biology."
   ],
   "formulas": [
     {
@@ -47,14 +47,38 @@
     "end": 900,
     "unit": "bp",
     "regions": [
-      { "start": 1, "end": 420, "label": "HMM-essential segment" },
-      { "start": 640, "end": 900, "label": "inserted (dispensable)" }
+      {
+        "start": 1,
+        "end": 420,
+        "label": "HMM-essential segment"
+      },
+      {
+        "start": 640,
+        "end": 900,
+        "label": "inserted (dispensable)"
+      }
     ],
     "marks": [
-      { "pos": 40, "label": "TA-N", "note": "Himar1 site" },
-      { "pos": 200, "label": "cold", "note": "no reads" },
-      { "pos": 720, "label": "hot TA", "note": "high counts" },
-      { "pos": 880, "label": "TA-C", "note": "tolerant" }
+      {
+        "pos": 40,
+        "label": "TA-N",
+        "note": "Himar1 site"
+      },
+      {
+        "pos": 200,
+        "label": "cold",
+        "note": "no reads"
+      },
+      {
+        "pos": 720,
+        "label": "hot TA",
+        "note": "high counts"
+      },
+      {
+        "pos": 880,
+        "label": "TA-C",
+        "note": "tolerant"
+      }
     ]
   },
   "sources": [
@@ -67,7 +91,7 @@
     {
       "title": "TRANSIT documentation (Ioerger lab)",
       "url": "https://transit.readthedocs.io/",
-      "attribution": "Method names (Gumbel, HMM, resampling) as used in public software docs. This plate does not copy tutorial text.",
+      "attribution": "Method names (Gumbel, HMM, resampling) as used in public software docs. This topic does not copy tutorial text.",
       "license": "Open software documentation; teaching paraphrase"
     },
     {
@@ -127,7 +151,12 @@
       "id": "tn-calc",
       "kind": "calculation",
       "prompt": "A gene with 3 TA sites in a library with independent occupancy 0.5 per TA (toy model). P(all three empty | tolerated) is:",
-      "choices": ["0.5", "0.125", "0.875", "0"],
+      "choices": [
+        "0.5",
+        "0.125",
+        "0.875",
+        "0"
+      ],
       "answer": "0.125",
       "why": "0.5³ = 0.125. Empty is not automatic essentiality when n_TA is tiny.",
       "whyWrong": {

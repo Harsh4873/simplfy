@@ -77,7 +77,7 @@ export function NotesPage({
     const hasFiles = api.library.some((item) => item.collectionId === target.id);
     if (!hasFiles) return true;
     return window.confirm(
-      `Replace the files in "${target.name}"? A complete folder drop deletes class files that are not in the drop, along with their recall cards.`,
+      `Replace the files in "${target.name}"? Files that are not in the new folder are deleted, along with their flashcards.`,
     );
   };
 
@@ -124,9 +124,9 @@ export function NotesPage({
 
   if (file) {
     return (
-      <div className="page notes-page">
-        <aside className="notes-rail">
-          <p className="kicker">
+      <div className="page note-page">
+        <div className="notes-stage">
+          <p className="back-row">
             <button
               type="button"
               className="text-btn"
@@ -138,12 +138,9 @@ export function NotesPage({
                 navigate(isPaperItem(file) ? { name: "papers" } : { name: "desk" });
               }}
             >
-              ← {collection?.name ?? (isPaperItem(file) ? "Papers" : "Decks")}
+              Back to {collection?.name ?? (isPaperItem(file) ? "Papers" : "Notes")}
             </button>
           </p>
-          <p className="muted">{file.relPath || file.name}</p>
-        </aside>
-        <div className="notes-stage">
           <div className="step-nav">
             <button
               type="button"
@@ -163,8 +160,8 @@ export function NotesPage({
             ) : (
               <p className="hint">
                 {isPaperItem(file)
-                  ? "This file has no text layer we can split. A PDF with selectable text, or a markdown paper with Abstract / Introduction, becomes flip cards."
-                  : "Add ## headings or longer paragraphs and we will cut a flip deck from this dump."}
+                  ? "There’s no text to read in this file. Use a PDF with selectable text, or paste the text."
+                  : "Add headings or longer paragraphs to turn these notes into flashcards."}
               </p>
             )}
             <button
@@ -188,14 +185,10 @@ export function NotesPage({
                 })();
               }}
             >
-              <label htmlFor="file-in-class">
-                {file.collectionId
-                  ? "Filed in a class pack — or keep it as its own deck"
-                  : "Own deck, or file it into a class"}
-              </label>
+              <label htmlFor="file-in-class">Class</label>
               <div className="search-row">
                 <select id="file-in-class" name="classId" defaultValue={file.collectionId ?? ""} key={file.collectionId ?? "solo"}>
-                  <option value="">Own deck (not a class pack)</option>
+                  <option value="">No class</option>
                   {api.collections.map((row) => (
                     <option key={row.id} value={row.id}>
                       {row.name}
@@ -218,7 +211,7 @@ export function NotesPage({
           />
           {related.length ? (
             <section className="related">
-              <p className="kicker">Also in the Simplfy catalogue</p>
+              <p className="kicker">Related built-in lessons</p>
               <ul className="map-list">
                 {related.map((module) => (
                   <li key={module.id}>
@@ -248,17 +241,23 @@ export function NotesPage({
     return (
       <div className="page notes-page notes-lead">
         <div className="notes-stage">
-          <p className="kicker">Class</p>
           <h1>{collection.name}</h1>
-          <p className="lede">
-            This class is only the files in the pack. An update folder replaces the previous files
-            and rebuilds flip cards from those notes. The TB/stats tutor stays under Learn — it
-            never joins this pack. Pin the class to Home.
-          </p>
+          {classItems.length === 0 ? (
+            <p className="lede">Add the files for this class, or paste your notes, to get flashcards.</p>
+          ) : (
+            <p className="lede">
+              {noteDeck.length
+                ? `${noteDeck.length} flashcard${noteDeck.length === 1 ? "" : "s"} from ${classItems.length} file${classItems.length === 1 ? "" : "s"}.`
+                : "These files don’t have headings or full paragraphs to make flashcards from."}
+              {noteDeck.length >= MAX_CLASS_CARDS ? " That’s the most a class can hold, so some later files have none." : ""}
+            </p>
+          )}
           <div className="step-nav">
-            <button type="button" className="solid" onClick={() => navigate({ name: "recall", classId: collection.id })}>
-              Recall this class
-            </button>
+            {noteDeck.length ? (
+              <button type="button" className="solid" onClick={() => navigate({ name: "recall", classId: collection.id })}>
+                Study flashcards
+              </button>
+            ) : null}
             <button
               type="button"
               className="ghost"
@@ -276,7 +275,7 @@ export function NotesPage({
               type="button"
               className="ghost danger"
               onClick={() => {
-                if (!window.confirm(`Remove the class "${collection.name}", its files, and their recall cards?`)) return;
+                if (!window.confirm(`Remove the class "${collection.name}", its files and their flashcards?`)) return;
                 void (async () => {
                   await api.removeCollection(collection.id);
                   navigate({ name: "notes" });
@@ -286,85 +285,66 @@ export function NotesPage({
               Remove class
             </button>
           </div>
-          <section>
-            <h2 className="section-title">This pack</h2>
-            {classItems.length === 0 ? (
-              <p className="hint">No files yet. Drop the update folder for this class.</p>
-            ) : (
-              <ul className="map-list">
-                {sortPackFiles(classItems).map((item) => (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      className="text-btn"
-                      onClick={() => navigate(libraryNoteRoute(item.id, collection.id))}
-                    >
-                      {fileLabel(item)}
-                    </button>
-                    {item.brief?.title && item.brief.title !== fileLabel(item) ? (
-                      <span className="muted"> — {item.brief.title}</span>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-          <section>
-            <h2 className="section-title">Deck from these notes</h2>
-            {noteDeck.length === 0 ? (
-              <p className="hint">Drop a markdown pack or a PDF with a text layer and we cut recall cards from headings, sections, tables, and todos.</p>
-            ) : (
-              <>
-                <p className="lede">
-                  {noteDeck.length} card{noteDeck.length === 1 ? "" : "s"} built from this class’s files.{" "}
-                  <button type="button" className="text-btn" onClick={() => navigate({ name: "recall", classId: collection.id })}>
-                    Recall this class
-                  </button>
-                </p>
-                {noteDeck.length >= MAX_CLASS_CARDS ? (
-                  <p className="hint">
-                    This class deck holds at most {MAX_CLASS_CARDS} cards. If the pack has more, later files were left out.
-                  </p>
-                ) : null}
-              </>
-            )}
-          </section>
+          {classItems.length ? (
+            <section>
+              <h2 className="section-title">Files</h2>
+              {folders.map(([folder, items]) => (
+              <div key={folder || "(root)"} className="class-folder">
+                {folder ? <p className="muted">{folder}/</p> : null}
+                <ul className="lib-list">
+                  {items.map((item) => {
+                    const label = fileLabel(item);
+                    const subtitle =
+                      item.brief?.title && item.brief.title.toLowerCase() !== label.toLowerCase()
+                        ? item.brief.title
+                        : /pdf/.test(item.mime) ? "PDF" : "Text";
+                    return (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        className="lib-item"
+                        onClick={() => navigate(libraryNoteRoute(item.id, collection.id))}
+                      >
+                        <span>{label}</span>
+                        <span className="muted">{subtitle}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="ghost danger"
+                        onClick={() => {
+                          if (!window.confirm(`Remove "${label}" and its flashcards?`)) return;
+                          void api.removeLibrary(item.id);
+                        }}
+                        aria-label={`Remove ${label}`}
+                      >
+                        Remove
+                      </button>
+                    </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              ))}
+            </section>
+          ) : null}
         </div>
         <aside className="notes-rail">
           <p className="kicker">
             <button type="button" className="text-btn" onClick={() => navigate({ name: "notes" })}>
-              ← All classes
+              Back to all classes
             </button>
           </p>
-          <h2 className="section-title">{collection.name}</h2>
-          <form
-            className="paste"
-            onSubmit={(event) => {
-              event.preventDefault();
-              const name = String(new FormData(event.currentTarget).get("name") ?? "");
-              void api.renameCollection(collection.id, name);
-            }}
-          >
-            <label htmlFor="rename-class">Rename class</label>
-            <div className="search-row">
-              <input id="rename-class" name="name" defaultValue={collection.name} key={collection.name} autoComplete="off" />
-              <button type="submit" className="ghost" disabled={!api.ready}>
-                Save name
-              </button>
-            </div>
-          </form>
           <div className={cx("drop", api.busy && "is-busy")} {...dropProps}>
-            <p>Drop an update folder to replace these files and rebuild the deck.</p>
+            <p>Add files</p>
             <p className="hint">
-              Add files merges — a PDF or markdown paper joins this class and still gets its own
-              Study deck. Add folder / drop a directory replaces this class with that pack.
+              PDF or text. Choosing a folder replaces the files already in this class.
             </p>
             <div className="step-nav">
               <button type="button" className="text-btn" onClick={() => fileRef.current?.click()} disabled={!api.ready || api.busy}>
-                Add files
+                Choose files
               </button>
               <button type="button" className="text-btn" onClick={() => folderRef.current?.click()} disabled={!api.ready || api.busy}>
-                Add folder
+                Choose a folder
               </button>
             </div>
             <input
@@ -396,54 +376,28 @@ export function NotesPage({
             />
           </div>
           <form className="paste" onSubmit={(event) => void onPaste(event)}>
-            <label htmlFor="note">Paste markdown into this class</label>
-            <textarea id="note" name="note" rows={4} placeholder="A confusing paragraph, or a whole slide dump…" />
+            <label htmlFor="note">Paste notes into this class</label>
+            <textarea id="note" name="note" rows={4} placeholder="Paste your notes here" />
             <button type="submit" className="solid" disabled={!api.ready}>
-              File in the studio
+              Save
             </button>
           </form>
-          <p className="kicker">Files in this pack</p>
-          {classItems.length === 0 ? (
-            <p className="hint">Empty class. Drop a folder of notes, or add a PDF / markdown file.</p>
-          ) : (
-            folders.map(([folder, items]) => (
-              <div key={folder || "(root)"} className="class-folder">
-                {folder ? <p className="muted">{folder}/</p> : null}
-                <ul className="lib-list">
-                  {items.map((item) => {
-                    const label = fileLabel(item);
-                    const subtitle =
-                      item.brief?.title && item.brief.title.toLowerCase() !== label.toLowerCase()
-                        ? item.brief.title
-                        : item.mime;
-                    return (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        className="lib-item"
-                        onClick={() => navigate(libraryNoteRoute(item.id, collection.id))}
-                      >
-                        <span>{label}</span>
-                        <span className="muted">{subtitle}</span>
-                      </button>
-                      <button
-                        type="button"
-                        className="ghost danger"
-                        onClick={() => {
-                          if (!window.confirm(`Remove "${label}" and its recall cards from this desk?`)) return;
-                          void api.removeLibrary(item.id);
-                        }}
-                        aria-label={`Remove ${label}`}
-                      >
-                        Remove
-                      </button>
-                    </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))
-          )}
+          <form
+            className="paste"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const name = String(new FormData(event.currentTarget).get("name") ?? "");
+              void api.renameCollection(collection.id, name);
+            }}
+          >
+            <label htmlFor="rename-class">Rename class</label>
+            <div className="search-row">
+              <input id="rename-class" name="name" defaultValue={collection.name} key={collection.name} autoComplete="off" />
+              <button type="submit" className="ghost" disabled={!api.ready}>
+                Save name
+              </button>
+            </div>
+          </form>
         </aside>
       </div>
     );
@@ -452,13 +406,8 @@ export function NotesPage({
   return (
     <div className="page notes-page notes-lead">
       <div className="notes-stage">
-        <p className="kicker">Topic / class folders</p>
         <h1>Classes</h1>
-        <p className="lede">
-          Drop a lecture folder or an update pack. README title or the folder name becomes the
-          class. Flip cards come from those files only. Learn is the bundled tutor; it does not
-          mix into a class. Paste dumps live under Decks; PDFs live under Papers.
-        </p>
+        <p className="lede">Keep the notes for one course together and study them as one set of flashcards.</p>
         <form
           className="paste"
           onSubmit={(event) => {
@@ -475,16 +424,13 @@ export function NotesPage({
           <div className="search-row">
             <input ref={nameRef} id="class-name" placeholder="STAT 651, TB methods, …" autoComplete="off" />
             <button type="submit" className="ghost" disabled={!api.ready}>
-              Open empty class
+              Create class
             </button>
           </div>
         </form>
         <div className={cx("drop drop-large", api.busy && "is-busy")} {...dropProps}>
-          <p>Drop a folder of lecture notes or an update pack.</p>
-          <p className="hint">
-            Skips .git, node_modules, images. First 80 files. Generic folder names like “update”
-            use the README heading. Dropping a folder replaces that class’s files.
-          </p>
+          <p>Drop a folder of lecture notes.</p>
+          <p className="hint">Up to 80 PDF or text files. Images are skipped.</p>
           <div className="step-nav">
             <button type="button" className="solid" onClick={() => folderRef.current?.click()} disabled={!api.ready || api.busy}>
               Choose folder
@@ -523,9 +469,8 @@ export function NotesPage({
         </div>
       </div>
       <aside className="notes-rail">
-        <p className="kicker">Classes</p>
         {api.collections.length === 0 ? (
-          <p className="hint">No classes yet. Name one, or drop an update folder — README title or folder name becomes the class.</p>
+          <p className="hint">No classes yet.</p>
         ) : (
           <ul className="lib-list">
             {api.collections.map((row) => {

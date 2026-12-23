@@ -24,7 +24,7 @@
   "deepTitle": "Working weights as information",
   "deep": [
     "At convergence, Var̂(β̂) ≈ (Xᵀ W X)⁻¹ φ, with W evaluated at μ̂. Those weights are Fisher information in disguise. Quasi-likelihood keeps the same IRLS and replaces φ or V(μ) without a full pmf.",
-    "Canonical Bernoulli: g′(μ) = 1/(μ(1−μ)), V(μ) = μ(1−μ), so W = μ(1−μ). Points with μ̂ near 0 or 1 get tiny weight — the algorithm itself downweights sure events. That is information, not a bug, until complete separation makes μ̂ hit 0/1 and W collapse.",
+    "Canonical Bernoulli: g′(μ) = 1/(μ(1−μ)), V(μ) = μ(1−μ), so W = μ(1−μ). Points with μ̂ near 0 or 1 get tiny weight, the algorithm itself downweights sure events. That is information, not a bug, until complete separation makes μ̂ hit 0/1 and W collapse.",
     "Offsets enter η before z is built. Observation weights (survey weights) multiply W. Do not confuse survey weights with IRLS working weights; they can both be present.",
     "Failure to converge is a result. Report it. Firth / penalised logistic, exact logistic, or a Bayesian prior with positive curvature are the usual scientific exits, not “more iterations.”"
   ],
@@ -193,7 +193,7 @@
     {
       "id": "iwls-figure",
       "kind": "figure",
-      "prompt": "On the IRLS flow plate, the back-arrow “not yet” means:",
+      "prompt": "On the IRLS figure, the back-arrow “not yet” means:",
       "figureHint": "Loop from weighted OLS back to μ, η.",
       "choices": [
         "The algorithm is drawing a posterior",

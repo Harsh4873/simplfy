@@ -24,7 +24,7 @@
   ],
   "deepTitle": "TPT vs treatment doses",
   "deep": [
-    "6Lfx TPT is daily LFX for 6 months after disease exclusion — not a week of cough medicine.",
+    "6Lfx TPT is daily LFX for 6 months after disease exclusion, not a week of cough medicine.",
     "Children tolerate LFX in DR-TB with attention to musculoskeletal AEs.",
     "PubChem CID 149096. ChEMBL33 (levofloxacin) / ofloxacin family.",
     "Do not combine MXF and LFX as two FQs. They are one mechanism."
@@ -101,7 +101,7 @@
       },
       {
         "title": "Disease exclusion still stands",
-        "body": "Do not invent 3HP as a rescue for MDR infection — 3HP is DS drugs."
+        "body": "Do not invent 3HP as a rescue for MDR infection, 3HP is DS drugs."
       },
       {
         "title": "Expert prevention + close follow-up",

@@ -6,7 +6,6 @@ import type { Route, LessonStep } from "../app/routes";
 import { LESSON_STEPS, STEP_META, toHash } from "../app/routes";
 import type { StudioApi } from "../studio/useStudio";
 import { CheckCard } from "../quiz/CheckCard";
-import { ConceptMap } from "../studio/ConceptMap";
 import { sayBackItem } from "../lesson/fromModule";
 import { PapersBoard } from "../papers/PapersBoard";
 import { cx } from "../ui/cx";
@@ -52,37 +51,41 @@ function TeachStep({ module, onNext }: { module: StudyModule; onNext: () => void
   const { overlay } = lessonFromModule(module);
   return (
     <div className="lesson-body">
-      <aside className="callout analogy">
-        <p className="kicker">Analogy</p>
-        <h2>{overlay.analogy.title}</h2>
-        <p>{overlay.analogy.body}</p>
-      </aside>
       <section>
-        <p className="kicker">In plain speech</p>
         {overlay.plain.map((para, index) => (
           <p key={textKey(para, index)} className="prose">
             {para}
           </p>
         ))}
       </section>
-      <VisualPlate spec={module.visual} kicker={`Fig · ${module.visual.kind.replaceAll("-", " ")}`} />
-      <section>
-        <p className="kicker">Why this matters</p>
-        <p className="prose">{overlay.whyItMatters}</p>
-      </section>
-      <section>
-        <p className="kicker">Watch for</p>
-        <ul className="watch-list">
-          {overlay.watchFor.map((item, index) => (
-            <li key={textKey(item, index)}>{item}</li>
-          ))}
-        </ul>
-      </section>
-      <p className="also">
-        Also called: {module.aliases.slice(0, 8).join(" · ")}
-      </p>
+      {overlay.analogy ? (
+        <aside className="callout analogy">
+          <h2>{overlay.analogy.title}</h2>
+          <p>{overlay.analogy.body}</p>
+        </aside>
+      ) : null}
+      <VisualPlate spec={module.visual} />
+      {overlay.whyItMatters ? (
+        <section>
+          <h2>Why it matters</h2>
+          <p className="prose">{overlay.whyItMatters}</p>
+        </section>
+      ) : null}
+      {overlay.watchFor.length ? (
+        <section>
+          <h2>Common mistakes</h2>
+          <ul className="watch-list">
+            {overlay.watchFor.map((item, index) => (
+              <li key={textKey(item, index)}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {module.aliases.length ? (
+        <p className="also">Also called {module.aliases.slice(0, 8).join(", ")}</p>
+      ) : null}
       <button type="button" className="solid" onClick={onNext}>
-        Next: we work one problem
+        See a worked example
       </button>
     </div>
   );
@@ -100,12 +103,11 @@ function ExampleStep({ module, onNext }: { module: StudyModule; onNext: () => vo
   const current = module.example.steps[step];
   return (
     <div className="lesson-body">
-      <p className="kicker">Worked example</p>
       <h2>{module.example.title}</h2>
       <p className="prose">{module.example.setup}</p>
       <div className="step-nav">
         <button type="button" className="ghost" onClick={() => setShowAll((value) => !value)}>
-          {showAll ? "Step through" : "Show all steps"}
+          {showAll ? "One at a time" : "Show all steps"}
         </button>
       </div>
       {showAll ? (
@@ -121,7 +123,7 @@ function ExampleStep({ module, onNext }: { module: StudyModule; onNext: () => vo
       ) : (
         <div className="step">
           <p className="kicker">
-            Step {step + 1} / {module.example.steps.length}
+            Step {step + 1} of {module.example.steps.length}
           </p>
           <h3>{current.title}</h3>
           <p>{current.body}</p>
@@ -147,7 +149,7 @@ function ExampleStep({ module, onNext }: { module: StudyModule; onNext: () => vo
         <p className="takeaway">{module.example.takeaway}</p>
       ) : null}
       <button type="button" className="solid" onClick={onNext}>
-        Your turn — practice
+        Practice
       </button>
     </div>
   );
@@ -174,19 +176,19 @@ function PracticeStep({
   return (
     <div className="lesson-body">
       <p className="kicker">
-        Practice · {index + 1} / {module.check.length}
+        Question {index + 1} of {module.check.length}
       </p>
-      <h2>You try</h2>
+      <h2>Practice questions</h2>
       <p className="section-dek">
-        Work it on scratch paper or in the box. Then pick an answer. Misses land on the recall deck.
+        Pick an answer. Questions you miss are added to your flashcards.
       </p>
       <label className="scratch">
-        Scratch work (not graded)
+        Notes
         <textarea
           rows={4}
           value={scratch}
           onChange={(event) => setScratch(event.target.value)}
-          placeholder="Arithmetic, a sentence, a guess at the nested pair…"
+          placeholder="Work it out here if you like"
         />
       </label>
       <CheckCard moduleId={module.id} item={item} onMiss={(id, check) => void api.missCheck(id, check)} />
@@ -211,11 +213,11 @@ function PracticeStep({
             setScratch("");
           }}
         >
-          Next problem
+          Next question
         </button>
       </div>
       <button type="button" className="solid" onClick={onNext}>
-        Say it back in your own words
+        Explain it in your own words
       </button>
     </div>
   );
@@ -252,8 +254,7 @@ function SayBackStep({
 
   return (
     <div className="lesson-body">
-      <p className="kicker">Rhetorical check</p>
-      <h2>Now you explain it</h2>
+      <h2>Explain it in your own words</h2>
       <p className="prompt">{lesson.overlay.sayBackPrompt}</p>
       <label className="scratch">
         Your words
@@ -261,12 +262,12 @@ function SayBackStep({
           rows={7}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          placeholder="Pretend you are teaching a tired labmate. Analogy first is allowed."
+          placeholder="Write a few sentences."
         />
       </label>
       <div className="step-nav">
         <button type="button" className="ghost" onClick={() => setRevealed(true)} disabled={revealed}>
-          Reveal a model answer
+          Show a sample answer
         </button>
         <button
           type="button"
@@ -279,43 +280,40 @@ function SayBackStep({
             void api.parkCheck(module.id, sayBackItem(module)).then((id) => {
               if (generation !== parkGeneration.current || !id) return;
               setParkedId(id);
-              setParkNote("Parked on your recall deck.");
+              setParkNote("Added to your flashcards.");
             }).finally(() => {
               if (generation === parkGeneration.current) setParking(false);
             });
           }}
         >
-          {onDeck ? "On your deck" : "Park this on my deck"}
+          {onDeck ? "In your flashcards" : "Add to flashcards"}
         </button>
-        <button
-          type="button"
-          className="solid quiet"
-          disabled={parking}
-          onClick={() => {
-            if (parking) return;
-            const card = api.recall.find((row) => row.moduleId === module.id && row.checkId === "say-back" && !row.noteId);
-            const id = card?.id ?? parkedId;
-            if (!id) {
-              setParkNote("Park this on your deck first. Then you can clear it when you can say it.");
-              return;
-            }
-            setParkedId(null);
-            setParkNote(null);
-            void api.clearRecall(id);
-          }}
-        >
-          I can say this
-        </button>
+        {onDeck ? (
+          <button
+            type="button"
+            className="ghost"
+            disabled={parking}
+            onClick={() => {
+              const card = api.recall.find((row) => row.moduleId === module.id && row.checkId === "say-back" && !row.noteId);
+              const id = card?.id ?? parkedId;
+              setParkedId(null);
+              setParkNote(null);
+              if (id) void api.clearRecall(id);
+            }}
+          >
+            Remove from flashcards
+          </button>
+        ) : null}
       </div>
       {parkNote ? <p className="hint" role="status">{parkNote}</p> : null}
       {revealed ? (
         <aside className="callout model">
-          <p className="kicker">A solid answer</p>
+          <p className="kicker">Sample answer</p>
           <p>{lesson.overlay.sayBackModel}</p>
         </aside>
       ) : null}
       <button type="button" className="solid" onClick={onNext}>
-        Open the dense shelf
+        Read the full notes
       </button>
     </div>
   );
@@ -323,6 +321,33 @@ function SayBackStep({
 
 function formulas(module: StudyModule) {
   return module.formulas ?? [];
+}
+
+function RelatedTopics({
+  module,
+  api,
+  onOpen,
+}: {
+  module: StudyModule;
+  api: StudioApi;
+  onOpen: (module: StudyModule) => void;
+}) {
+  const related = module.related.map((id) => api.byId.get(id)).filter((row): row is StudyModule => Boolean(row));
+  if (!related.length) return null;
+  return (
+    <section className="related">
+      <h3>Related topics</h3>
+      <ul className="map-list">
+        {related.map((row) => (
+          <li key={row.id}>
+            <button type="button" className="text-btn" onClick={() => onOpen(row)}>
+              {row.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 function ShelfStep({
@@ -338,7 +363,6 @@ function ShelfStep({
 }) {
   return (
     <div className="lesson-body shelf-step">
-      <p className="kicker">Reference shelf</p>
       <h2>{module.deepTitle}</h2>
       <div className="story">
         {module.story.map((para, index) => (
@@ -357,9 +381,9 @@ function ShelfStep({
           <p>{formula.note}</p>
         </figure>
       ))}
-      <ConceptMap module={module} byId={api.byId} onOpen={onOpen} />
+      <RelatedTopics module={module} api={api} onOpen={onOpen} />
       <footer className="sources">
-        <p className="kicker">Sources</p>
+        <h3>Sources</h3>
         <ul>
           {module.sources.map((source) => (
             <li key={source.title}>
@@ -368,14 +392,14 @@ function ShelfStep({
               ) : (
                 <span>{source.title}</span>
               )}
-              <span className="muted">
-                {" "}
-                — {source.attribution} ({source.license})
-              </span>
+              <span className="muted"> ({source.license})</span>
             </li>
           ))}
         </ul>
       </footer>
+      {module.domain === "tb" ? (
+        <p className="hint">For study only. Follow current WHO or CDC guidance when treating patients.</p>
+      ) : null}
       <button type="button" className="solid" onClick={onPapers}>
         Papers for this topic
       </button>
@@ -394,12 +418,7 @@ function PapersStep({
   const gene = module.visual.kind === "gene-track" ? module.visual.gene : "";
   return (
     <div className="lesson-body">
-      <p className="kicker">Papers for this plate</p>
-      <h2>What to read</h2>
-      <p className="section-dek">
-        Ranked for this topic: Ioerger first if he wrote on it, then people he writes with, then the
-        TB field, then other papers, then explainers. A ring with nothing in it stays hidden.
-      </p>
+      <h2>Papers for this topic</h2>
       <form
         className="paste lookup-form"
         onSubmit={(event) => {
@@ -407,16 +426,16 @@ function PapersStep({
           if (draft.trim()) onLookup(draft.trim());
         }}
       >
-        <label htmlFor="lesson-paper-q">Narrow or jump to a gene lookup</label>
+        <label htmlFor="lesson-paper-q">Search papers by gene, drug or method</label>
         <div className="search-row">
           <input
             id="lesson-paper-q"
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
-            placeholder={gene ? `${gene}, or another locus…` : "gene, drug, method…"}
+            placeholder={gene || "rpoB, bedaquiline, TnSeq"}
           />
           <button type="submit" className="ghost">
-            Open lookup
+            Search
           </button>
         </div>
       </form>
@@ -446,10 +465,10 @@ export function LearnPage({
   if (!module) {
     return (
       <div className="page">
-        <h1>No lesson for that id</h1>
-        <p className="lede">It is not in the catalogue. Search a term, or go back to the shelf.</p>
+        <h1>Lesson not found</h1>
+        <p className="lede">That lesson doesn’t exist. Search for a topic or browse them all.</p>
         <button type="button" className="solid" onClick={() => navigate({ name: "shelf" })}>
-          Browse the shelf
+          Browse all topics
         </button>
       </div>
     );
@@ -465,8 +484,7 @@ export function LearnPage({
     <article className="page learn-page">
       <header className="lesson-head">
         <p className="kicker">
-          <span className={cx("domain", module.domain)}>{module.domain === "tb" ? "TB" : "Stats"}</span>
-          {lessonFromModule(module).featured ? <span className="pill">Guided script</span> : <span className="pill quiet">Derived lesson</span>}
+          <span className={cx("domain", module.domain)}>{module.domain === "tb" ? "TB" : "Statistics"}</span>
         </p>
         <h1>{module.title}</h1>
         <p className="dek">{module.dek}</p>

@@ -18,7 +18,7 @@
   "story": [
     "Diabetes mellitus and TB associate bidirectionally: TB unmasks hyperglycaemia; diabetes increases risk of TB disease and of delayed culture conversion, relapse, and death. WHO recommends screening people with TB for diabetes and screening people with diabetes for TB in high-burden settings. This is not a different MTBC species.",
     "Regimens remain WHO DS or DR algorithms. What changes is monitoring: INH/LZD neuropathy stacks with diabetic neuropathy; renal dosing for EMB/injectables if diabetic kidney disease; hepatotoxicity risk; and drug–drug noise with some oral hypoglycaemics and rifampin induction (sulfonylureas, others). Glycaemic control during therapy is part of the TB outcome, not an endocrine courtesy consult.",
-    "Cavities and atypical radiographs happen. Do not skip mWRD because the film “looks bacterial.” Prednisone for IRIS in a person with diabetes is a glucose bomb — plan it."
+    "Cavities and atypical radiographs happen. Do not skip mWRD because the film “looks bacterial.” Prednisone for IRIS in a person with diabetes is a glucose bomb, plan it."
   ],
   "deepTitle": "Metformin, rifampin, and the A1c",
   "deep": [
@@ -111,7 +111,7 @@
     },
     {
       "title": "CDC TB and diabetes overlay",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },

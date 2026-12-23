@@ -26,15 +26,15 @@
   "deep": [
     "68–95–99.7 is a Normal mnemonic for 1, 2, 3 σ. Chebyshev only gives 1/k². If you need 0.003 outside 3σ, you assumed a shape.",
     "Law of large numbers: Ȳ_n →p μ. That is consistency of the mean, not a Normal shape. The CLT is the next-order fluctuation, order 1/√n.",
-    "Delta method: a smooth g(Ȳ) inherits a Normal limit with variance (g′(μ))² σ²/n. Logits, log-rates, and back-transformed CFU intervals live here (own plate).",
+    "Delta method: a smooth g(Ȳ) inherits a Normal limit with variance (g′(μ))² σ²/n. Logits, log-rates, and back-transformed CFU intervals live here (own topic).",
     "Sums of independent Normals: if Yⱼ ~ N(μⱼ, σⱼ²) independent, ∑ Yⱼ ~ N(∑ μⱼ, ∑ σⱼ²). χ²_k is the law of a sum of k independent standard Normal squares. t uses a Normal numerator over an independent χ²-based denominator. Those named laws are why software prints t and χ², not because the genes are Gaussian.",
-    "Failure modes: heavy tails (no finite variance, CLT may fail), dependence (you need a different n_eff), and rare events (skewed binomial, Poisson). QQ plots (own plate) are a display of this assumption, not a ritual blessing."
+    "Failure modes: heavy tails (no finite variance, CLT may fail), dependence (you need a different n_eff), and rare events (skewed binomial, Poisson). QQ plots (own topic) are a display of this assumption, not a ritual blessing."
   ],
   "formulas": [
     {
       "id": "clt",
       "label": "Classical CLT",
-      "expression": "√n (Ȳ_n − μ) / σ  →d  N(0,1)",
+      "expression": "√n (Ȳ_n − μ) / σ  →d N(0,1)",
       "note": "iid, finite variance. The Yᵢ need not be Normal."
     },
     {
@@ -46,12 +46,27 @@
   ],
   "visual": {
     "kind": "density-shift",
-    "caption": "Three laws on the scale of a sample mean: a skewed parent (schematic), the tighter sampling law of Ȳ at moderate n, and the Normal approximation sitting on that mean. The CLT is the last curve being a usable stand-in for the middle one — not a claim about the parent.",
+    "caption": "Three laws on the scale of a sample mean: a skewed parent (schematic), the tighter sampling law of Ȳ at moderate n, and the Normal approximation sitting on that mean. The CLT is the last curve being a usable stand-in for the middle one, not a claim about the parent.",
     "xLabel": "value (schematic Ȳ or Y)",
     "curves": [
-      { "id": "parent", "label": "skewed parent Y", "mean": -0.4, "sd": 1.2 },
-      { "id": "mean", "label": "sampling law of Ȳ", "mean": 0.15, "sd": 0.45 },
-      { "id": "norm", "label": "Normal approximation", "mean": 0.15, "sd": 0.42 }
+      {
+        "id": "parent",
+        "label": "skewed parent Y",
+        "mean": -0.4,
+        "sd": 1.2
+      },
+      {
+        "id": "mean",
+        "label": "sampling law of Ȳ",
+        "mean": 0.15,
+        "sd": 0.45
+      },
+      {
+        "id": "norm",
+        "label": "Normal approximation",
+        "mean": 0.15,
+        "sd": 0.42
+      }
     ]
   },
   "sources": [
@@ -79,8 +94,7 @@
     "stats-sd-versus-se",
     "stats-delta-method",
     "stats-chi-square",
-    "stats-bernoulli-binomial",
-    "wiki-qq"
+    "stats-bernoulli-binomial"
   ],
   "example": {
     "title": "Proportion with n = 50 versus n = 8",
@@ -88,7 +102,7 @@
     "steps": [
       {
         "title": "n = 50",
-        "body": "se ≈ √(0.16×0.84/50) ≈ 0.052. The 1.96 se interval is about 0.06 to 0.26. nπ̂ = 8 is a bit thin for Wald theatre, but the Normal approximation is at least discussing a mean of 50 bounded indicators."
+        "body": "se ≈ √(0.16×0.84/50) ≈ 0.052. The 1.96 se interval is about 0.06 to 0.26. nπ̂ = 8 is a bit small for a Wald interval, but the Normal approximation is at least discussing a mean of 50 bounded indicators."
       },
       {
         "title": "n = 8",
@@ -116,7 +130,7 @@
       "answer": "The sampling law of Ȳ_n (and similar means) becoming approximately Normal as n grows, given finite variance",
       "why": "The Yᵢ need not be Normal. The mean’s sampling law is the object that Gaussianises.",
       "whyWrong": {
-        "The histogram of the raw observations Yᵢ always looking bell-shaped for n > 30": "n > 30 is folklore; the parent can stay skewed.",
+        "The histogram of the raw observations Yᵢ always looking bell-shaped for n > 30": "“n > 30” is a rule of thumb; the parent can stay skewed.",
         "Independence being unnecessary": "The classical statement uses iid (or weak dependence with a different proof).",
         "Variance becoming infinite": "The classical CLT needs finite variance."
       }
@@ -125,7 +139,12 @@
       "id": "clt-se",
       "kind": "calculation",
       "prompt": "iid observations with s = 10, n = 25. The usual Normal-approximation SE for Ȳ is:",
-      "choices": ["10", "2", "0.4", "50"],
+      "choices": [
+        "10",
+        "2",
+        "0.4",
+        "50"
+      ],
       "answer": "2",
       "why": "s/√n = 10/5 = 2. The SD of one Y is 10; the SE of the mean divides by √n.",
       "whyWrong": {
@@ -137,7 +156,7 @@
     {
       "id": "clt-figure",
       "kind": "figure",
-      "prompt": "On the density plate, the Normal curve is drawn next to the sampling law of Ȳ in order to show:",
+      "prompt": "On the figure, the Normal curve is drawn next to the sampling law of Ȳ in order to show:",
       "figureHint": "Three curves: skewed parent, Ȳ, Normal stand-in.",
       "choices": [
         "That the parent Y must be Gaussian before you may compute Ȳ",

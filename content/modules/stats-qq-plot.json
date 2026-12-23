@@ -1,7 +1,7 @@
 {
   "id": "stats-qq-plot",
   "title": "Reading a Q–Q plot",
-  "dek": "Sample order statistics against theoretical quantiles of a named reference. The diagonal is a bulk match. Slope is scale, intercept is location, a bow is shape, peeled tails are tails — or QC.",
+  "dek": "Sample order statistics against theoretical quantiles of a named reference. The diagonal is a bulk match. Slope is scale, intercept is location, a bow is shape, peeled tails are tails, or QC.",
   "domain": "stats",
   "aliases": [
     "quantile-quantile plot",
@@ -17,22 +17,22 @@
   ],
   "story": [
     "A Q–Q plot is a scatter of sample quantiles against theoretical quantiles of a reference law you named (often N(0,1) or χ²_1). Sort y₍₁₎ ≤ ⋯ ≤ y₍ₙ₎. Choose plotting positions, commonly (i − 1/2)/n or (i − 3/8)/(n + 1/4), invert the reference CDF, and plot (F⁻¹(pᵢ), y₍ᵢ₎). Points on the line y = x (after location-scale matching) mean the bulk of the sample is behaving like that reference.",
-    "Read the geometry before you read the anecdote. A vertical shift is location: the sample is centred elsewhere than the reference. A slope other than 1 is scale: the sample is more or less spread than the reference (on a Normal plot, slope estimates σ if the intercept estimates μ). A smooth bow is skew. Both tails peeling off the diagonal in the same fan is heavier tails (or a mixture). The opposite S is lighter tails. A few off-diagonal points at the ends can be discoveries, contaminants, or a bad assay — the plot does not caption itself.",
-    "In a TB methods section the two honest Q–Q jobs are residual checks (log MIC, GLM Pearson residuals) and GWAS inflation (χ² or −log₁₀ p Q–Q, λ_GC as a median summary). The glossary card wiki-qq is the encyclopedia name. This plate is how you refuse “the points looked fairly straight” as a Methods sentence."
+    "Read the geometry before you read the anecdote. A vertical shift is location: the sample is centred elsewhere than the reference. A slope other than 1 is scale: the sample is more or less spread than the reference (on a Normal plot, slope estimates σ if the intercept estimates μ). A smooth bow is skew. Both tails peeling off the diagonal in the same fan is heavier tails (or a mixture). The opposite S is lighter tails. A few off-diagonal points at the ends can be discoveries, contaminants, or a bad assay, the plot does not caption itself.",
+    "In a TB methods section the two honest Q–Q jobs are residual checks (log MIC, GLM Pearson residuals) and GWAS inflation (χ² or −log₁₀ p Q–Q, λ_GC as a median summary). The glossary card is the encyclopedia name. This topic is how you refuse “the points looked fairly straight” as a Methods sentence."
   ],
   "deepTitle": "Plotting positions, what bows, and what you must not delete",
   "deep": [
     "Location-scale families (Normal, t after studentising) are judged after you allow an intercept and slope. A straight line with slope 2 on a standard Normal Q–Q is a variance problem, not a failed mean. Shape families (γ, χ²) are judged on curvature that location-scale cannot absorb.",
     "Tails are noisy: order statistics at p = 1/n have large sampling variance. Do not declare a science result from three points off the diagonal without a named alternative (outlier rule, mixture, unmodelled structure).",
-    "GWAS: a χ²_1 Q–Q with λ_GC = median(χ²)/0.456 ≫ 1 is bulk inflation — population structure, polygenicity, or a miscalibrated test — not two starred SNPs. Manhattan without Q–Q is incomplete; Q–Q without a scientific null is theatre (stats-gwas).",
-    "Residual Q–Q in OLS assumes the error law you claimed, usually Normal after the mean structure. Curvature can be missing nonlinearity, heteroscedasticity, or a heavy-tailed error. Straightening the plot by deleting the peak residuals is not a diagnostic; it is a cover-up (stats-ols-diagnostics).",
+    "GWAS: a χ²_1 Q–Q with λ_GC = median(χ²)/0.456 ≫ 1 is bulk inflation, population structure, polygenicity, or a miscalibrated test, not two starred SNPs. Manhattan without Q–Q is incomplete; Q–Q without a scientific null means little.",
+    "Residual Q–Q in OLS assumes the error law you claimed, usually Normal after the mean structure. Curvature can be missing nonlinearity, heteroscedasticity, or a heavy-tailed error. Straightening the plot by deleting the peak residuals is not a diagnostic; it is a cover-up.",
     "A probability plot that uses expected Normal scores (Blom, van der Waerden) is the same idea with a slightly different F⁻¹(pᵢ). The reading rules do not change."
   ],
   "formulas": [
     {
       "id": "qq-plotpos",
       "label": "A common plotting position",
-      "expression": "pᵢ = (i − 1/2) / n,    xᵢ = F₀⁻¹(pᵢ),    plot (xᵢ, y₍ᵢ₎)",
+      "expression": "pᵢ = (i − 1/2) / n, xᵢ = F₀⁻¹(pᵢ), plot (xᵢ, y₍ᵢ₎)",
       "note": "Other positions exist. Name which one software used if the n is tiny."
     },
     {
@@ -44,21 +44,74 @@
   ],
   "visual": {
     "kind": "flow-map",
-    "caption": "How a Q–Q plot is built and then read: sort the sample, pick plotting positions, invert the named reference, plot against the diagonal. Geometry after that is location, scale, shape, or tail — not a vibe.",
+    "caption": "How a Q–Q plot is built and then read: sort the sample, pick plotting positions, invert the named reference, plot against the diagonal. Geometry after that is location, scale, shape, or tail.",
     "nodes": [
-      { "id": "sort", "label": "Sort y₍i₎", "x": 8, "y": 50, "tone": "start" },
-      { "id": "p", "label": "pᵢ = (i−½)/n", "x": 28, "y": 50, "tone": "process" },
-      { "id": "inv", "label": "xᵢ = F₀⁻¹(pᵢ)", "x": 50, "y": 50, "tone": "process" },
-      { "id": "plot", "label": "Plot vs diagonal", "x": 70, "y": 50, "tone": "decision" },
-      { "id": "bulk", "label": "Bulk: location / scale", "x": 90, "y": 22, "tone": "end" },
-      { "id": "tail", "label": "Tails: shape / QC", "x": 90, "y": 78, "tone": "end" }
+      {
+        "id": "sort",
+        "label": "Sort y₍i₎",
+        "x": 8,
+        "y": 50,
+        "tone": "start"
+      },
+      {
+        "id": "p",
+        "label": "pᵢ = (i−½)/n",
+        "x": 28,
+        "y": 50,
+        "tone": "process"
+      },
+      {
+        "id": "inv",
+        "label": "xᵢ = F₀⁻¹(pᵢ)",
+        "x": 50,
+        "y": 50,
+        "tone": "process"
+      },
+      {
+        "id": "plot",
+        "label": "Plot vs diagonal",
+        "x": 70,
+        "y": 50,
+        "tone": "decision"
+      },
+      {
+        "id": "bulk",
+        "label": "Bulk: location / scale",
+        "x": 90,
+        "y": 22,
+        "tone": "end"
+      },
+      {
+        "id": "tail",
+        "label": "Tails: shape / QC",
+        "x": 90,
+        "y": 78,
+        "tone": "end"
+      }
     ],
     "edges": [
-      { "from": "sort", "to": "p" },
-      { "from": "p", "to": "inv" },
-      { "from": "inv", "to": "plot" },
-      { "from": "plot", "to": "bulk", "label": "line" },
-      { "from": "plot", "to": "tail", "label": "peel / bow" }
+      {
+        "from": "sort",
+        "to": "p"
+      },
+      {
+        "from": "p",
+        "to": "inv"
+      },
+      {
+        "from": "inv",
+        "to": "plot"
+      },
+      {
+        "from": "plot",
+        "to": "bulk",
+        "label": "line"
+      },
+      {
+        "from": "plot",
+        "to": "tail",
+        "label": "peel / bow"
+      }
     ]
   },
   "sources": [
@@ -77,12 +130,11 @@
     {
       "title": "OpenStax Introductory Statistics — the Normal distribution (probability plots in spirit)",
       "url": "https://openstax.org/books/introductory-statistics/pages/6-1-the-standard-normal-distribution",
-      "attribution": "CC BY 4.0. Normal quantiles only; this plate is original teaching notes, not a publisher lab.",
+      "attribution": "CC BY 4.0. Normal quantiles only; the notes here are original.",
       "license": "CC BY 4.0"
     }
   ],
   "related": [
-    "wiki-qq",
     "stats-normal-clt",
     "stats-ols-diagnostics",
     "stats-gwas",
@@ -95,7 +147,7 @@
     "steps": [
       {
         "title": "Straight line, slope ≈ 1.1, intercept ≈ 0",
-        "body": "Bulk matches Normal; slightly extra scale. Check whether residual s was computed with the same n you plotted, and whether one lab batch is noisier — not a reason to invent a new mean structure yet."
+        "body": "Bulk matches Normal; slightly extra scale. Check whether residual s was computed with the same n you plotted, and whether one lab batch is noisier, not a reason to invent a new mean structure yet."
       },
       {
         "title": "Both tails peel up/down, bulk still linear",
@@ -131,9 +183,14 @@
       "id": "qq-calc",
       "kind": "calculation",
       "prompt": "n = 10, i = 8, plotting position pᵢ = (i − 1/2)/n. What is p₈?",
-      "choices": ["0.8", "0.75", "0.85", "0.5"],
+      "choices": [
+        "0.8",
+        "0.75",
+        "0.85",
+        "0.5"
+      ],
       "answer": "0.75",
-      "why": "(8 − 0.5)/10 = 7.5/10 = 0.75. Using i/n = 0.8 is a different plotting convention; this plate named (i − 1/2)/n.",
+      "why": "(8 − 0.5)/10 = 7.5/10 = 0.75. Using i/n = 0.8 is a different plotting convention; this topic named (i − 1/2)/n.",
       "whyWrong": {
         "0.8": "That is i/n, not (i − 1/2)/n.",
         "0.85": "That would be (i − 0.5)/(n−1) or similar, not this formula.",
@@ -147,11 +204,11 @@
       "figureHint": "Two end nodes: bulk location/scale versus tails shape/QC.",
       "choices": [
         "A Q–Q plot only ever diagnoses means",
-        "A linear bulk and a peeled tail are different readings — location/scale versus shape, outliers, or QC",
+        "A linear bulk and a peeled tail are different readings, location/scale versus shape, outliers, or QC",
         "Plotting positions replace the reference law",
         "GWAS λ_GC is the intercept of every Q–Q"
       ],
-      "answer": "A linear bulk and a peeled tail are different readings — location/scale versus shape, outliers, or QC",
+      "answer": "A linear bulk and a peeled tail are different readings, location/scale versus shape, outliers, or QC",
       "why": "The construction ends at the scatter. Interpretation forks: line geometry in the bulk versus what the ends are doing.",
       "whyWrong": {
         "A Q–Q plot only ever diagnoses means": "Means are the intercept; scale and shape live here too.",

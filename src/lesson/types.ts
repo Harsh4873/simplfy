@@ -6,9 +6,10 @@ export type Analogy = {
 };
 
 export type LessonOverlay = {
-  analogy: Analogy;
+  /** Only where someone wrote one for the topic. */
+  analogy?: Analogy;
   plain: string[];
-  whyItMatters: string;
+  whyItMatters?: string;
   watchFor: string[];
   sayBackPrompt: string;
   sayBackModel: string;

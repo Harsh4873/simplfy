@@ -18,7 +18,7 @@
   ],
   "story": [
     "Fix a test, a Type I level α, a design (n, blocks, clusters), and a scientifically interesting alternative θ₁. Power is the probability of rejection when θ = θ₁. 80% is a convention, not a law of nature. Underpowered studies of a real effect mostly produce noisy estimates, not “proof of absence.”",
-    "Sample-size formulas from NIST and public-domain texts are inverted power calculations for simple Gaussian or binomial two-sample tests. They need an effect size in scientific units, a variance, and α. Inventing all three after the data exist is p-hacking’s cousin, post hoc power — a one-to-one function of the p-value, not new information.",
+    "Sample-size formulas from NIST and public-domain texts are inverted power calculations for simple Gaussian or binomial two-sample tests. They need an effect size in scientific units, a variance, and α. Inventing all three after the data exist is p-hacking’s cousin, post hoc power, a one-to-one function of the p-value, not new information.",
     "Clustered TB trials, rare mutations, and FDR across a genome change the arithmetic. Effective n is closer to the number of independent clusters or independent lineages. Bonferroni or BH spends α; power at a given alternative falls. Compute that, do not only compute a two-sample t as if you had iid people and one test."
   ],
   "deepTitle": "The operating curve, and clustered n",
@@ -109,7 +109,7 @@
       },
       {
         "title": "Grant sentence",
-        "body": "Power is computed at RD = 0.10 with ICC 0.1, 4 members, two-sided 5%. If the scientific δ is 0.03, this design is a precision study, not an 80% power study — say that."
+        "body": "Power is computed at RD = 0.10 with ICC 0.1, 4 members, two-sided 5%. If the scientific δ is 0.03, this design is a precision study, not an 80% power study, say that."
       }
     ],
     "takeaway": "Power lives at a named alternative and a named design. Clusters and multiple tests rewrite n."
@@ -154,7 +154,7 @@
     {
       "id": "pow-figure",
       "kind": "figure",
-      "prompt": "On the power density plate, the tiny-shift curve sits almost on the null. That picture is:",
+      "prompt": "On the power figure, the tiny-shift curve sits almost on the null. That picture is:",
       "figureHint": "Three laws of a test statistic; one barely shifted.",
       "choices": [
         "High power for that tiny θ",

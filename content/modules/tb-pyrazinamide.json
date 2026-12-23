@@ -20,12 +20,12 @@
   "story": [
     "Pyrazinamide shortens DS-TB from 9–18 months toward 6 by hitting bacilli in acidic, inflammatory, necrotic niches where INH looks ordinary. PncA makes pyrazinoic acid; activity collapses as pH rises toward 7. That is why broth DST is a pH protocol and why caseum is the pharmacological home.",
     "WHO intensive-phase dose ~25 mg/kg (child bands higher). Hepatotoxicity overlaps INH/RIF. Hyperuricemia and arthralgia are the other host notes (POA interferes with urate). Pregnancy: WHO keeps PZA; some older CDC overlays did not.",
-    "No RRDR. Sequence pncA. M. bovis/BCG intrinsic-R. See tb-pnca."
+    "No RRDR. Sequence pncA. M. bovis/BCG intrinsic-R. See pncA and pyrazinamide."
   ],
   "deepTitle": "Sterilizing does not mean always necessary",
   "deep": [
     "Continuation-phase DS-TB drops Z. HPMZ keeps Z only 2 months. Some 9-month DR recipes keep Z throughout if pncA is clean.",
-    "TBM: PZA is a CSF-friendly sterilizing companion — keep it unless the allele forbids.",
+    "TBM: PZA is a CSF-friendly sterilizing companion, keep it unless the allele forbids.",
     "PubChem CID 1046. ChEMBL2562.",
     "panD/clpC1 are uncommon extras. Do not lead with them."
   ],
@@ -145,7 +145,7 @@
     {
       "id": "pza-figure",
       "kind": "figure",
-      "prompt": "On the PZA pH plate, failed pH control sits to the right. That means:",
+      "prompt": "On the PZA pH topic, failed pH control sits to the right. That means:",
       "choices": [
         "More acid, more activity",
         "Near-neutral media where PZA activity collapses, wrecking pDST",

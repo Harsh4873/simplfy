@@ -24,9 +24,9 @@
   ],
   "deepTitle": "Weights, hyperparameters, and bias on purpose",
   "deep": [
-    "λⱼ is Fisher-information geometry: local precision nⱼ/σ² versus prior precision 1/τ². Empirical Bayes plugs in τ̂, μ̂. Fully Bayes puts a posterior on τ and so a posterior on each λⱼ. When J (number of units) is small, τ̂ is noisy and shrinkage is uncertain — show that.",
+    "λⱼ is Fisher-information geometry: local precision nⱼ/σ² versus prior precision 1/τ². Empirical Bayes plugs in τ̂, μ̂. Fully Bayes puts a posterior on τ and so a posterior on each λⱼ. When J (number of units) is small, τ̂ is noisy and shrinkage is uncertain, show that.",
     "MSE: shrinkage is biased for each θⱼ toward μ and often wins on MSE for the small j. It can lose for a true outlier unit. That is why you inspect residuals at the unit level and consider a mixture of types, not one Normal.",
-    "Complete pooling is partial pooling with τ² = 0. No pooling is τ² = ∞. LRT of τ = 0 is a boundary test (hierarchical plate). AIC on a no-pooling dummy model uses a dishonest n if you then interpret dummies as a population.",
+    "Complete pooling is partial pooling with τ² = 0. No pooling is τ² = ∞. LRT of τ = 0 is a boundary test (hierarchical topic). AIC on a no-pooling dummy model uses a dishonest n if you then interpret dummies as a population.",
     "In mutation catalogues, partial pooling across drugs in a class, or across genes in a pathway, is the same weights with a different index j. Do not pool across mechanisms you would never call exchangeable in lab meeting."
   ],
   "formulas": [
@@ -144,7 +144,7 @@
       "whyWrong": {
         "Decreases λⱼ, more shrinkage": "Opposite.",
         "Sets τ² to 0": "τ² is a hyperparameter, not a function of one nⱼ.",
-        "Makes OLS biased": "Unrelated slogan."
+        "Makes OLS biased": "Unrelated."
       }
     },
     {

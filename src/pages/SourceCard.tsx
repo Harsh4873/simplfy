@@ -48,23 +48,22 @@ export function SourceCard({
       ? "Lesson"
       : canvas.kind === "note"
         ? noteCards
-          ? `${paper ? "Paper" : "Deck"} · ${noteCards} card${noteCards === 1 ? "" : "s"}`
+          ? `${paper ? "Paper" : "Notes"}, ${noteCards} flashcard${noteCards === 1 ? "" : "s"}`
           : paper
             ? "Paper"
-            : "Note"
+            : "Notes"
         : canvas.kind === "class"
           ? "Class"
-          : "Catalogue lookup";
+          : "Papers by topic";
   return (
     <li className={cx("desk-card", canvas.pinned && "is-pinned")}>
       <button type="button" className="desk-open" onClick={() => openSourceCanvas(canvas, navigate)}>
         <span className="kicker">
           {kindLabel}
-          {canvas.step ? ` · ${canvas.step}` : ""}
-          {collectionName ? ` · ${collectionName}` : ""}
+          {collectionName ? `, ${collectionName}` : ""}
         </span>
         <span className="hit-title">{canvas.title}</span>
-        <span className="muted">{new Date(canvas.updatedAt).toLocaleString()}</span>
+        <span className="muted">{new Date(canvas.updatedAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>
       </button>
       <div className="step-nav">
         {canvas.kind === "note" && canvas.noteId && noteCards ? (
@@ -92,7 +91,7 @@ export function SourceCard({
               navigate({ name: "learn", id: lesson.moduleId!, step: learnStep });
             }}
           >
-            Open in Learn
+            Open the lesson
           </button>
         ) : null}
         {canvas.kind === "note" && canvas.noteId ? (
@@ -101,12 +100,12 @@ export function SourceCard({
             className="ghost"
             onClick={() => navigate(libraryNoteRoute(canvas.noteId!, canvas.collectionId))}
           >
-            Open source
+            Open the notes
           </button>
         ) : null}
         {canvas.kind === "class" && canvas.collectionId ? (
           <button type="button" className="ghost" onClick={() => navigate({ name: "notes", classId: canvas.collectionId })}>
-            Open source
+            Open the class
           </button>
         ) : null}
         <button type="button" className="ghost" onClick={() => void api.pinStudio(canvas.id, !canvas.pinned)}>
@@ -118,7 +117,7 @@ export function SourceCard({
           onClick={() => {
             if (canvas.kind === "note" && canvas.noteId) {
               const label = note?.name || canvas.title;
-              if (!window.confirm(`Remove "${label}" and its recall cards from this desk?`)) return;
+              if (!window.confirm(`Remove "${label}" and its flashcards?`)) return;
               void api.removeLibrary(canvas.noteId);
               return;
             }
@@ -127,7 +126,7 @@ export function SourceCard({
                 collectionName ||
                 api.collections.find((row) => row.id === canvas.collectionId)?.name ||
                 canvas.title;
-              if (!window.confirm(`Remove the class "${label}", its files, and their recall cards?`)) return;
+              if (!window.confirm(`Remove the class "${label}", its files and their flashcards?`)) return;
               void api.removeCollection(canvas.collectionId);
               return;
             }

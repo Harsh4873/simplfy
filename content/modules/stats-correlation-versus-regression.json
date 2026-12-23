@@ -17,16 +17,16 @@
   ],
   "story": [
     "Pearson’s r(X,Y) = Cov(X,Y) / (sd(X) sd(Y)) lives in [−1, 1]. It is symmetric: r(X,Y) = r(Y,X). It says nothing about how many MIC units you gain per milligram of drug until you put units back. Two standardised variables can correlate 0.8 while the raw slope is tiny or huge depending on scales.",
-    "A simple linear regression writes E[Y | X = x] = β₀ + β₁ x (or a linear projection if you refuse the conditional-mean story). The slope β₁ = Cov(X,Y)/Var(X) has the units of Y per unit X. Reverse the regression and you get a different slope. r² is the fraction of Y’s variance linearly associated with X in that projection — not a causal R² of “explained biology.”",
-    "The Wikipedia regression category plate is the family name. This plate is the beginner trap: quoting r as if it were β, quoting β as if it were a causal effect, and quoting r = 0 as “no relationship” when a curve is screaming in the scatterplot."
+    "A simple linear regression writes E[Y | X = x] = β₀ + β₁ x (or a linear projection if you refuse the conditional-mean story). The slope β₁ = Cov(X,Y)/Var(X) has the units of Y per unit X. Reverse the regression and you get a different slope. r² is the fraction of Y’s variance linearly associated with X in that projection, not a causal R² of “explained biology.”",
+    "The Wikipedia regression category topic is the family name. This topic is the beginner trap: quoting r as if it were β, quoting β as if it were a causal effect, and quoting r = 0 as “no relationship” when a curve is screaming in the scatterplot."
   ],
   "deepTitle": "Algebra, then the causal fork",
   "deep": [
     "Standardise X and Y to mean 0, variance 1. Then the OLS slope equals r. That is the only world in which the two numbers coincide. Reporting standardised β without saying so is how talks mix r and slope.",
     "Nonlinear association: Y = X² on a symmetric X can have r ≈ 0 and a useless linear β₁, with a perfect deterministic curve. Always plot.",
-    "Confounding: r and β both move if a common cause U pushes X and Y. DAGs and potential outcomes are other plates. Regression adjustment can close a backdoor or open a collider; correlation coefficients cannot see the difference.",
+    "Confounding: r and β both move if a common cause U pushes X and Y. DAGs and potential outcomes are other topics. Regression adjustment can close a backdoor or open a collider; correlation coefficients cannot see the difference.",
     "Attenuation: measurement error in X typically shrinks r and β₁ toward 0. Error in Y inflates residual variance and can shrink r without the same interpretation as error in X.",
-    "Ecological correlation: district-level r between poverty and TB incidence is not the person-level r. The sampling-unit plate applies."
+    "Ecological correlation: district-level r between poverty and TB incidence is not the person-level r. The sampling-unit topic applies."
   ],
   "formulas": [
     {
@@ -45,9 +45,22 @@
   "visual": {
     "kind": "nested-models",
     "caption": "Correlation is a single standardised covariance. Regression adds a mean map with units (and, in multiple regression, extra covariates). Causal reading is not granted by either box.",
-    "reduced": { "label": "Correlation", "params": ["r ∈ [−1,1]", "symmetric"] },
-    "full": { "label": "Regression mean map", "params": ["E[Y|X]=β₀+β₁x", "units", "± extra x’s"] },
-    "statistic": "r = β₁ sd(X)/sd(Y)  (simple linear)",
+    "reduced": {
+      "label": "Correlation",
+      "params": [
+        "r ∈ [−1,1]",
+        "symmetric"
+      ]
+    },
+    "full": {
+      "label": "Regression mean map",
+      "params": [
+        "E[Y|X]=β₀+β₁x",
+        "units",
+        "± extra x’s"
+      ]
+    },
+    "statistic": "r = β₁ sd(X)/sd(Y) (simple linear)",
     "reference": "neither box is a DAG"
   },
   "sources": [
@@ -71,12 +84,10 @@
     }
   ],
   "related": [
-    "wiki-regression",
     "stats-ols-geometry",
     "stats-ols-glm",
     "stats-confounding",
-    "stats-dag-literacy",
-    "wiki-odds-ratio"
+    "stats-dag-literacy"
   ],
   "example": {
     "title": "Standardise or don’t, but say which",
@@ -121,7 +132,12 @@
       "id": "cr-calc",
       "kind": "calculation",
       "prompt": "sd(X)=2, sd(Y)=10, r=0.5. Simple OLS slope of Y on X is:",
-      "choices": ["0.5", "2.5", "4", "10"],
+      "choices": [
+        "0.5",
+        "2.5",
+        "4",
+        "10"
+      ],
       "answer": "2.5",
       "why": "β₁ = r sd(Y)/sd(X) = 0.5 × 10 / 2 = 2.5.",
       "whyWrong": {
@@ -133,7 +149,7 @@
     {
       "id": "cr-figure",
       "kind": "figure",
-      "prompt": "On the nested plate, why is a DAG refused in the reference line?",
+      "prompt": "On the figure, why is a DAG refused in the reference line?",
       "figureHint": "Reference: neither box is a DAG.",
       "choices": [
         "Because regression cannot be written after a DAG",
@@ -142,7 +158,7 @@
         "Because OLS forbids covariates"
       ],
       "answer": "Because correlation and a mean map are association objects; closing backdoors is extra causal structure",
-      "why": "The plate separates standardised covariance, a conditional mean, and a causal reading.",
+      "why": "The topic separates standardised covariance, a conditional mean, and a causal reading.",
       "whyWrong": {
         "Because regression cannot be written after a DAG": "It can; that is adjusted regression, still not automatic.",
         "Because r already encodes confounding": "r mixes every path.",

@@ -148,7 +148,7 @@
     {
       "id": "quasi-figure",
       "kind": "figure",
-      "prompt": "On the nested plate, why is AIC listed in the outer (density) box?",
+      "prompt": "On the figure, why is AIC listed in the outer (density) box?",
       "figureHint": "Full box includes true ℓ and AIC/LRT.",
       "choices": [
         "Because AIC is a sandwich estimator",
@@ -157,7 +157,7 @@
         "Because φ̂ is the AIC penalty"
       ],
       "answer": "Because AIC is defined from a likelihood; quasi-deviance is not that object",
-      "why": "The plate is a licence map. Inner box: estimating equations. Outer box: genuine ℓ.",
+      "why": "The topic is a licence map. Inner box: estimating equations. Outer box: genuine ℓ.",
       "whyWrong": {
         "Because AIC is a sandwich estimator": "No.",
         "Because quasi-likelihood maximises AIC by construction": "It maximises a quasi-log-likelihood.",

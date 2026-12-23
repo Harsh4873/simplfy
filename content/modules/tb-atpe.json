@@ -19,7 +19,7 @@
   "story": [
     "Bedaquiline binds the c-subunit of mycobacterial F-ATP synthase, encoded by atpE, and uncouples/blocks ATP synthesis. Target-site substitutions (D28N, A63P, I66M and kin) produce high-level BDQ resistance. They are uncommon in programmatic surveys compared with Rv0678 loss-of-function.",
     "Because they are rare, a naive lab that only looks at atpE will systematically call BDQ-S in isolates that pump the drug out. Put atpE and Rv0678 (and pepQ) on the same line of the SOP.",
-    "ATP synthase is essential, which is probably why atpE missense is rare and often costly. That does not make the alleles unimportant when present — they veto BDQ hard."
+    "ATP synthase is essential, which is probably why atpE missense is rare and often costly. That does not make the alleles unimportant when present, they veto BDQ hard."
   ],
   "deepTitle": "What to put in the report",
   "deep": [
@@ -167,11 +167,11 @@
       "prompt": "WT atpE plus Rv0678 LOF should be summarised as:",
       "choices": [
         "BDQ fully cleared because the binding site is intact",
-        "Target site intact, but efflux-regulator loss — BDQ not automatically S",
+        "Target site intact, but efflux-regulator loss, BDQ not automatically S",
         "Linezolid resistance",
         "Proof of DS-TB"
       ],
-      "answer": "Target site intact, but efflux-regulator loss — BDQ not automatically S",
+      "answer": "Target site intact, but efflux-regulator loss, BDQ not automatically S",
       "why": "Two mechanisms.",
       "whyWrong": {
         "BDQ fully cleared because the binding site is intact": "The incomplete sentence.",
@@ -190,7 +190,7 @@
         "Because AtpE is inhA"
       ],
       "answer": "Because binding and efflux-regulation are different BDQ stories",
-      "why": "Same pedagogy as the second-line overview plate.",
+      "why": "Same pedagogy as the second-line overview topic.",
       "whyWrong": {
         "Because BDQ is a prodrug activated by both": "BDQ is direct-acting.",
         "Because Rv0678 is gyrB": "No.",

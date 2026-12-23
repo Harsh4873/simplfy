@@ -1,7 +1,7 @@
 {
   "id": "tb-hepatotoxicity",
   "title": "DILI on HRZE and friends",
-  "dek": "INH, RIF, and PZA share the liver. Stop the right drug, not the alphabet by panic. Reintroduction order is a protocol, not folklore.",
+  "dek": "INH, RIF, and PZA share the liver. Stop the right drug, not the alphabet by panic. Reintroduction order is set by a protocol.",
   "domain": "tb",
   "aliases": [
     "TB DILI",
@@ -18,7 +18,7 @@
   ],
   "story": [
     "First-line TB therapy is a hepatotoxicity machine: isoniazid (especially slow NAT2 acetylators, alcohol, pregnancy, HIV), pyrazinamide (dose and duration), and rifampin (cholestatic and mixed pictures). Ethambutol is the usual liver-spare companion. Combined DILI is why programmes check ALT/AST/bilirubin at baseline and when the patient turns yellow, nauseated, or just “off.”",
-    "Thresholds vary; a common teaching cut is ALT >3× ULN with symptoms or >5× without, or bilirubin rise — use the local SOP. Stop H, R, and Z together when the liver is in trouble. Do not keep PZA “because it’s only month two.” Bridge with liver-spare drugs (EMB, an FQ, sometimes AMK/LZD in ugly cases) so you never monotherapy a cavity.",
+    "Thresholds vary; a common teaching cut is ALT >3× ULN with symptoms or >5× without, or bilirubin rise, use the local SOP. Stop H, R, and Z together when the liver is in trouble. Do not keep PZA “because it’s only month two.” Bridge with liver-spare drugs (EMB, an FQ, sometimes AMK/LZD in ugly cases) so you never monotherapy a cavity.",
     "Reintroduction is staged (often R then H then Z last or never) once enzymes fall. PZA is the usual permanent casualty. Pretomanid and BDQ also have hepatic labels; BPaLM is not DILI-proof."
   ],
   "deepTitle": "Hy’s law and the other yellow",
@@ -109,7 +109,7 @@
     },
     {
       "title": "CDC Core Curriculum — adverse effects",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },

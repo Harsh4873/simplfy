@@ -17,9 +17,9 @@
     "fitness"
   ],
   "story": [
-    "Essential, in the microbial-genetics sense, means: loss of function is lethal or near-lethal in a named condition. Saturated transposon screens on rich plates mark a few hundred Mtb genes as required for axenic growth. Macrophage, hypoxia, cholesterol, and mouse spleen each move the set. Publishing “the essentialome” without the medium is like publishing a MIC without the drug.",
-    "Clinical importance is a different boolean. katG is dispensable on plates — that is why S315T and LOF exist in patients. inhA is essential in vitro; promoter mutants up-regulate it rather than knocking it out. pncA is dispensable; that is why PZA resistance is a scatter of LOF. An essentiality list is a prior for “this frameshift in a viable isolate is surprising,” not a synonym for “drug target.”",
-    "Computational use: if a viable clinical genome shows a high-quality frameshift in a core-essential gene (rpoB catalytic residues, rrs, an aminoacyl-tRNA synthetase), suspect contamination, mixed mapping, a wrong annotation, or a compensatory duplication — then look at the BAM. Do not silently drop the isolate from a transmission tree as “low quality” without saying why."
+    "Essential, in the microbial-genetics sense, means: loss of function is lethal or near-lethal in a named condition. Saturated transposon screens on rich topics mark a few hundred Mtb genes as required for axenic growth. Macrophage, hypoxia, cholesterol, and mouse spleen each move the set. Publishing “the essentialome” without the medium is like publishing a MIC without the drug.",
+    "Clinical importance is a different boolean. katG is dispensable on plates, that is why S315T and LOF exist in patients. inhA is essential in vitro; promoter mutants up-regulate it rather than knocking it out. pncA is dispensable; that is why PZA resistance is a scatter of LOF. An essentiality list is a prior for “this frameshift in a viable isolate is surprising,” not a synonym for “drug target.”",
+    "Computational use: if a viable clinical genome shows a high-quality frameshift in a core-essential gene (rpoB catalytic residues, rrs, an aminoacyl-tRNA synthetase), suspect contamination, mixed mapping, a wrong annotation, or a compensatory duplication, then look at the BAM. Do not silently drop the isolate from a transmission tree as “low quality” without saying why."
   ],
   "deepTitle": "Layers of the word",
   "deep": [
@@ -27,16 +27,43 @@
     "In vivo / infection essential: genes whose insertions drop in mice or macrophages (e.g. some iron-acquisition, gluconeogenesis). These are vaccine and drug-target priors, still not DST.",
     "Domain essential: a gene can have an essential N-terminus and a dispensable PE repeat tail. Whole-gene calls lie.",
     "Duplicate pathways: a “non-essential” gene may be essential in a different lineage if a paralogue is absent. H37Rv is not every L1 isolate.",
-    "CRISPRi hypomorphs (next plate) are how you study the essentials you cannot knock out with Himar1."
+    "CRISPRi hypomorphs (next topic) are how you study the essentials you cannot knock out with Himar1."
   ],
   "visual": {
     "kind": "hierarchy",
-    "caption": "The same gene can sit in different layers depending on the condition. Clinical importance (prodrug activators, sterilizing targets) is a separate column — KatG is the teaching example of dispensable-but-critical.",
+    "caption": "The same gene can sit in different layers depending on the condition. Clinical importance (prodrug activators, sterilizing targets) is a separate column, KatG is the teaching example of dispensable-but-critical.",
     "layers": [
-      { "title": "Axenic essential (stated medium)", "nodes": ["inhA", "rpoB core", "rrs"] },
-      { "title": "Condition-essential (Mϕ, mouse, hypoxia)", "nodes": ["some DosR", "iron/mycobactin", "gluconeogenesis"] },
-      { "title": "Dispensable on plates, clinically pivotal", "nodes": ["katG", "pncA", "ethA"] },
-      { "title": "Not a DST column", "nodes": ["TnSeq lists", "HMM calls"] }
+      {
+        "title": "Axenic essential (stated medium)",
+        "nodes": [
+          "inhA",
+          "rpoB core",
+          "rrs"
+        ]
+      },
+      {
+        "title": "Condition-essential (Mϕ, mouse, hypoxia)",
+        "nodes": [
+          "some DosR",
+          "iron/mycobactin",
+          "gluconeogenesis"
+        ]
+      },
+      {
+        "title": "Dispensable on plates, clinically pivotal",
+        "nodes": [
+          "katG",
+          "pncA",
+          "ethA"
+        ]
+      },
+      {
+        "title": "Not a DST column",
+        "nodes": [
+          "TnSeq lists",
+          "HMM calls"
+        ]
+      }
     ]
   },
   "sources": [
@@ -69,10 +96,10 @@
   ],
   "example": {
     "title": "katG LOF in a living patient",
-    "setup": "A clinical WGS shows a katG frameshift at AF 0.99, depth 120. The isolate grew in MGIT. A pipeline flags “essential-gene LOF, possible contamination” because an old plate-essential list included katG in error, or a student treated all annotated enzymes as essential.",
+    "setup": "A clinical WGS shows a katG frameshift at AF 0.99, depth 120. The isolate grew in MGIT. A pipeline flags “essential-gene LOF, possible contamination” because an old topic-essential list included katG in error, or a student treated all annotated enzymes as essential.",
     "steps": [
       {
-        "title": "Check the biology, not the slogan",
+        "title": "Check the biology",
         "body": "KatG is the INH activator and is dispensable in vitro. High-level INH-R via katG LOF is expected in living bacilli. This is not rrs."
       },
       {
@@ -111,14 +138,14 @@
       "prompt": "A gene is empty of insertions in a mouse screen but densely inserted on 7H10. The honest label is:",
       "choices": [
         "Essential (unqualified)",
-        "Condition-essential in the mouse screen; dispensable on that plate medium",
+        "Condition-essential in the mouse screen; dispensable on that topic medium",
         "Proof of contamination",
         "RIF-R"
       ],
-      "answer": "Condition-essential in the mouse screen; dispensable on that plate medium",
-      "why": "Two conditions, two boolean answers. The hierarchy plate is this sentence.",
+      "answer": "Condition-essential in the mouse screen; dispensable on that topic medium",
+      "why": "Two conditions, two boolean answers. The figure is this sentence.",
       "whyWrong": {
-        "Essential (unqualified)": "The plate layer disagrees.",
+        "Essential (unqualified)": "The topic layer disagrees.",
         "Proof of contamination": "Opposite pattern from a core-essential LOF in a viable isolate.",
         "RIF-R": "Wrong object."
       }

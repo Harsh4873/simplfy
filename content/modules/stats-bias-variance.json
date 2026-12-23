@@ -24,7 +24,7 @@
   ],
   "deepTitle": "When unbiasedness is the wrong god",
   "deep": [
-    "Cramér–Rao (regular, unbiased): Var(θ̂) ≥ 1 / I(θ). Attaining the bound is “efficiency” in that narrow class. MLEs do it asymptotically. A biased estimator may beat the bound in MSE — James–Stein, empirical Bayes, penalised likelihood.",
+    "Cramér–Rao (regular, unbiased): Var(θ̂) ≥ 1 / I(θ). Attaining the bound is “efficiency” in that narrow class. MLEs do it asymptotically. A biased estimator may beat the bound in MSE, James–Stein, empirical Bayes, penalised likelihood.",
     "Sample variance: s² = (n−1)⁻¹ ∑ (yᵢ − ȳ)² is unbiased for Gaussian σ²; the MLE uses n in the denominator and is biased low. For n = 8 MIC replicates, that distinction is not pedantry. For n = 800 WGS isolates on a well-estimated mean, it is.",
     "Shrinkage toward a hierarchical mean increases bias for each unit and cuts variance enough that MSE falls for the small units. That is the eight-districts geometry later in this wave. Calling it “biased therefore invalid” is a confusion of loss functions.",
     "Misspecification bias is not the same as estimator bias under a true model. Omitted variables bias OLS for a causal coefficient even when OLS is unbiased for the population projection coefficient. Name the target functional before you say “unbiased.”"
@@ -130,7 +130,7 @@
       },
       {
         "title": "MSE vs a constant",
-        "body": "A ridiculous estimator v̂ ≡ 0.16 is unbiased at this particular π and has zero variance — and is useless everywhere else. Unbiasedness at one parameter value is not a method."
+        "body": "A ridiculous estimator v̂ ≡ 0.16 is unbiased at this particular π and has zero variance, and is useless everywhere else. Unbiasedness at one parameter value is not a method."
       }
     ],
     "takeaway": "State the target functional. Unbiasedness is a property of a pair (procedure, functional), not a halo."
@@ -188,7 +188,7 @@
       "whyWrong": {
         "Because pooling has no bias": "Complete pooling is badly biased for heterogeneous units.",
         "Because MSE is undefined for n>30": "Nonsense.",
-        "Because no-pooling is always inadmissible": "James–Stein is a specific result; the plate is a cartoon of nⱼ."
+        "Because no-pooling is always inadmissible": "James–Stein is a specific result; the topic is a cartoon of nⱼ."
       }
     }
   ]

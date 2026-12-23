@@ -32,7 +32,7 @@
     {
       "id": "back",
       "label": "Backdoor sketch",
-      "expression": "A ← U → Y   and   A → Y",
+      "expression": "A ← U → Y   and A → Y",
       "note": "The U path is confounding. Blocking it (design or adjustment) is the job."
     },
     {

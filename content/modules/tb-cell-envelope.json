@@ -19,7 +19,7 @@
     "acid-fast"
   ],
   "story": [
-    "From cytosol outward: plasma membrane with phosphatidylinositol mannosides and lipoarabinomannan anchors; a peptidoglycan that still uses DAP but with unusual 3-3 cross-links; arabinogalactan covalently tethered to PG; mycolic acids esterified to the AG termini, forming the inner leaflet of an outer membrane; then extractable outer lipids — phthiocerol dimycocerosates (PDIM), sulfoglycolipids, trehalose dimycolate — sitting in the outer leaflet.",
+    "From cytosol outward: plasma membrane with phosphatidylinositol mannosides and lipoarabinomannan anchors; a peptidoglycan that still uses DAP but with unusual 3-3 cross-links; arabinogalactan covalently tethered to PG; mycolic acids esterified to the AG termini, forming the inner leaflet of an outer membrane; then extractable outer lipids, phthiocerol dimycocerosates (PDIM), sulfoglycolipids, trehalose dimycolate, sitting in the outer leaflet.",
     "That covalent AG–mycolate link is why envelope drugs are not interchangeable. Isoniazid (via InhA) stops meromycolate elongation. Ethambutol hits EmbCAB arabinosyltransferases. Neither is a β-lactam story, and BlaC plus a very different PG make carbapenems a salvage adjunct with clavulanate, not HRZE.",
     "Acid-fastness is a retention assay for carbol fuchsin in this lipid barrier. It is not viability, not species, and not DST. Dead bacilli stain. Nocardia is partially acid-fast. Smear grade is density."
   ],
@@ -37,7 +37,7 @@
       {
         "id": "pd",
         "label": "Extractable outer lipids",
-        "detail": "PDIM, TDM, SL-1 — virulence, hydrophobicity",
+        "detail": "PDIM, TDM, SL-1, virulence, hydrophobicity",
         "tone": "lipid"
       },
       {
@@ -76,7 +76,7 @@
   "sources": [
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -94,7 +94,7 @@
     },
     {
       "title": "Simplfy TB studio notes",
-      "attribution": "Envelope section drawn for lab teaching, not from a textbook plate.",
+      "attribution": "Envelope section drawn for lab teaching, not from a textbook topic.",
       "license": "Original teaching notes"
     }
   ],

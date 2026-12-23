@@ -18,7 +18,7 @@
   "story": [
     "A p-value answers: if this null sampling model were true, how often would a chosen discrepancy be this large or larger? It conditions on H₀ and randomises over hypothetical data. A posterior probability answers: given these data and a prior on θ (or on hypotheses), how to reweight those hypotheses? It conditions on the data and randomises over θ. Switching the conditioner is the inverse-probability error.",
     "A 95% confidence interval is a procedure with a coverage claim: in 95% of hypothetical replications, the random interval contains the fixed θ. Today’s interval either contains θ or it does not. A 95% credible interval is a posterior set with probability 0.95 under p(θ | y). Those can numerically coincide in happy Gaussian–Gaussian problems. They are still not the same sentence.",
-    "You may prefer tests, or you may prefer posteriors. What you may not do is caption a p = 0.04 as “4% chance H₀ is true,” or a p > 0.05 as “95% chance the null holds.” The p-value glossary and the credible-interval glossary sit nearby so that this plate can stay a comparison."
+    "You may prefer tests, or you may prefer posteriors. What you may not do is caption a p = 0.04 as “4% chance H₀ is true,” or a p > 0.05 as “95% chance the null holds.” The p-value glossary and the credible-interval glossary sit nearby so that this topic can stay a comparison."
   ],
   "deepTitle": "When they numerically agree, and when they must not",
   "deep": [
@@ -45,8 +45,22 @@
   "visual": {
     "kind": "nested-models",
     "caption": "Two conditioners. The reduced reading holds H₀ fixed and lets data vary (p-value, coverage). The full Bayesian reading holds y fixed and lets θ vary (posterior, credible set). Nested in the picture because they share a likelihood; not nested as procedures.",
-    "reduced": { "label": "Sampling-theory reading", "params": ["H₀ fixed", "Y random", "p-value / CI"] },
-    "full": { "label": "Posterior reading", "params": ["y fixed", "θ random", "prior × likelihood"] },
+    "reduced": {
+      "label": "Sampling-theory reading",
+      "params": [
+        "H₀ fixed",
+        "Y random",
+        "p-value / CI"
+      ]
+    },
+    "full": {
+      "label": "Posterior reading",
+      "params": [
+        "y fixed",
+        "θ random",
+        "prior × likelihood"
+      ]
+    },
     "statistic": "same f(y|θ), opposite freeze",
     "reference": "p ≠ P(H₀|y)"
   },
@@ -71,12 +85,9 @@
     }
   ],
   "related": [
-    "wiki-pvalue",
-    "wiki-credible-interval",
     "stats-bayesian",
     "stats-confidence-intervals",
-    "stats-hypothesis-testing",
-    "wiki-bayes-theorem"
+    "stats-hypothesis-testing"
   ],
   "example": {
     "title": "p = 0.04 is not 4%",
@@ -137,15 +148,15 @@
     {
       "id": "pp-figure",
       "kind": "figure",
-      "prompt": "On the nested plate, “same f(y|θ), opposite freeze” means:",
+      "prompt": "On the figure, “same f(y|θ), opposite freeze” means:",
       "figureHint": "Reduced box freezes H₀; full box freezes y.",
       "choices": [
         "Likelihoods are posteriors",
-        "Sampling-theory and Bayesian readings share the sampling model but freeze opposite arguments — data versus parameter",
+        "Sampling-theory and Bayesian readings share the sampling model but freeze opposite arguments, data versus parameter",
         "You must use both at once or neither is valid",
         "Priors are sampling distributions of Ȳ"
       ],
-      "answer": "Sampling-theory and Bayesian readings share the sampling model but freeze opposite arguments — data versus parameter",
+      "answer": "Sampling-theory and Bayesian readings share the sampling model but freeze opposite arguments, data versus parameter",
       "why": "The likelihood function is the shared bridge. The freeze is the culture.",
       "whyWrong": {
         "Likelihoods are posteriors": "Only after × prior and normalising.",

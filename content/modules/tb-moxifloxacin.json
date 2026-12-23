@@ -20,7 +20,7 @@
   "story": [
     "Moxifloxacin 400 mg daily is the usual adult TB dose. It is more active against Mtb in vitro than older FQs and is the FQ in BPaLM and in HPMZ. Levofloxacin is the FQ in many 9-month and BDLLfxC constructs and in 6Lfx TPT. They share the QRDR; they do not share every trial.",
     "Resistance: gyrA D94/A90 class. Do not keep MXF in BPaLM against D94G because “moxi MICs are a bit lower.” Do not put HPMZ on a gyrA mutant.",
-    "QTc prolongation stacks with BDQ, CFZ, DLM, ondansetron, methadone. Tendinopathy and CNS irritability are the other host notes. Avoid routine FQ monotherapy of mystery pneumonia in high TB-burden clinics — that is how you paint QRDR mutants before the first Xpert."
+    "QTc prolongation stacks with BDQ, CFZ, DLM, ondansetron, methadone. Tendinopathy and CNS irritability are the other host notes. Avoid routine FQ monotherapy of mystery pneumonia in high TB-burden clinics, that is how you paint QRDR mutants before the first Xpert."
   ],
   "deepTitle": "Letter collisions",
   "deep": [
@@ -116,7 +116,7 @@
     "steps": [
       {
         "title": "You may have missed the QRDR window",
-        "body": "Two weeks can start a minority. Baseline tNGS WT is not a lifetime warranty — repeat if cultures persist."
+        "body": "Two weeks can start a minority. Baseline tNGS WT is not a lifetime warranty, repeat if cultures persist."
       },
       {
         "title": "BPaLM still wants a live M at the start",

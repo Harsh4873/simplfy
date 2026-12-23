@@ -14,7 +14,14 @@
     "fluoroquinolone",
     "amikacin"
   ],
-  "tags": ["RR-TB", "MDR", "ATP synthase", "gyrase", "23S", "Ddn"],
+  "tags": [
+    "RR-TB",
+    "MDR",
+    "ATP synthase",
+    "gyrase",
+    "23S",
+    "Ddn"
+  ],
   "story": [
     "Once rifampin is lost, the classical HRZE backbone is gone. WHO-preferred all-oral regimens for eligible RR/MDR-TB now center on bedaquiline, pretomanid, linezolid, with or without moxifloxacin (BPaL / BPaLM). Older injectable-based MDR regimens are the historical layer you still read in genomes and in patients who failed them.",
     "Moxifloxacin (and levofloxacin) inhibit DNA gyrase (GyrA/GyrB). QRDR substitutions, especially gyrA A90V, D94G/N/Y, are the usual high-confidence resistance route. Bedaquiline binds the c-ring of ATP synthase (atpE); clinical resistance is more often efflux via MmpL5 overexpression after loss of the negative regulator Rv0678 (mmpR5), which also moves clofazimine MICs.",
@@ -23,8 +30,8 @@
   "deepTitle": "Regimen vs gene, and the efflux problem",
   "deep": [
     "BPaLM eligibility is a clinical/DST statement (FQ status changes BPaL vs BPaLM). A genome that is FQ-R is not a BPaLM genome. Read the gyrA QRDR before using the acronym.",
-    "atpE mutants are rare but high-level for BDQ. Rv0678 frameshifts are common-ish and give modest MIC shifts that can still matter under drug pressure. PepQ and atpE belong on the same plate. Reporting “no atpE mutation, therefore BDQ-S” is incomplete.",
-    "Linezolid resistance is still uncommon in many surveys; rrl and rplC are the first places to look. Myelosuppression and neuropathy, not resistance, often limit duration — a pharmacology fact that still changes the genomic prior (less drug exposure, less selection, until it doesn’t).",
+    "atpE mutants are rare but high-level for BDQ. Rv0678 frameshifts are common-ish and give modest MIC shifts that can still matter under drug pressure. PepQ and atpE belong together. Reporting “no atpE mutation, therefore BDQ-S” is incomplete.",
+    "Linezolid resistance is still uncommon in many surveys; rrl and rplC are the first places to look. Myelosuppression and neuropathy, not resistance, often limit duration, a pharmacology fact that still changes the genomic prior (less drug exposure, less selection, until it doesn’t).",
     "Cross-resistance: ETH/INH via inhA; BDQ/CFZ via Rv0678; kanamycin/amikacin via rrs; capreomycin additionally cares about tlyA methylation. Draw the Venn diagram before recycling an injectable from an old regimen.",
     "WHO 2025 adds BDLLfxC (bedaquiline, delamanid, linezolid, levofloxacin, clofazimine) as a 6-month Pa-sparing construct for pregnancy, age <14, or no pretomanid. Start five drugs if FQ DST is pending; drop CFZ if FQ-S, drop Lfx if FQ-R."
   ],
@@ -32,27 +39,126 @@
     "kind": "mechanism-map",
     "caption": "Second-line target map. Efflux (Rv0678 → MmpL5) is drawn as a drug-to-pump relationship because that is how most clinical BDQ resistance actually looks.",
     "nodes": [
-      { "id": "mxf", "label": "MXF/LFX", "group": "drug", "x": 10, "y": 18 },
-      { "id": "gyr", "label": "GyrA/GyrB", "group": "target", "x": 38, "y": 18, "sub": "QRDR" },
-      { "id": "bdq", "label": "BDQ", "group": "drug", "x": 10, "y": 42 },
-      { "id": "atpe", "label": "AtpE", "group": "target", "x": 38, "y": 38, "sub": "ATP synthase" },
-      { "id": "rv0678", "label": "Rv0678", "group": "enzyme", "x": 38, "y": 54, "sub": "mmpR5" },
-      { "id": "mmp", "label": "MmpL5 efflux", "group": "target", "x": 62, "y": 54 },
-      { "id": "lzd", "label": "LZD", "group": "drug", "x": 10, "y": 72 },
-      { "id": "rrl", "label": "rrl / rplC", "group": "target", "x": 38, "y": 72, "sub": "50S" },
-      { "id": "pa", "label": "Pa / DLM", "group": "drug", "x": 72, "y": 18, "sub": "prodrug" },
-      { "id": "ddn", "label": "Ddn / F420", "group": "enzyme", "x": 90, "y": 18 },
-      { "id": "amk", "label": "AMK", "group": "drug", "x": 72, "y": 72 },
-      { "id": "rrs", "label": "rrs 1401", "group": "target", "x": 90, "y": 72 }
+      {
+        "id": "mxf",
+        "label": "MXF/LFX",
+        "group": "drug",
+        "x": 10,
+        "y": 18
+      },
+      {
+        "id": "gyr",
+        "label": "GyrA/GyrB",
+        "group": "target",
+        "x": 38,
+        "y": 18,
+        "sub": "QRDR"
+      },
+      {
+        "id": "bdq",
+        "label": "BDQ",
+        "group": "drug",
+        "x": 10,
+        "y": 42
+      },
+      {
+        "id": "atpe",
+        "label": "AtpE",
+        "group": "target",
+        "x": 38,
+        "y": 38,
+        "sub": "ATP synthase"
+      },
+      {
+        "id": "rv0678",
+        "label": "Rv0678",
+        "group": "enzyme",
+        "x": 38,
+        "y": 54,
+        "sub": "mmpR5"
+      },
+      {
+        "id": "mmp",
+        "label": "MmpL5 efflux",
+        "group": "target",
+        "x": 62,
+        "y": 54
+      },
+      {
+        "id": "lzd",
+        "label": "LZD",
+        "group": "drug",
+        "x": 10,
+        "y": 72
+      },
+      {
+        "id": "rrl",
+        "label": "rrl / rplC",
+        "group": "target",
+        "x": 38,
+        "y": 72,
+        "sub": "50S"
+      },
+      {
+        "id": "pa",
+        "label": "Pa / DLM",
+        "group": "drug",
+        "x": 72,
+        "y": 18,
+        "sub": "prodrug"
+      },
+      {
+        "id": "ddn",
+        "label": "Ddn / F420",
+        "group": "enzyme",
+        "x": 90,
+        "y": 18
+      },
+      {
+        "id": "amk",
+        "label": "AMK",
+        "group": "drug",
+        "x": 72,
+        "y": 72
+      },
+      {
+        "id": "rrs",
+        "label": "rrs 1401",
+        "group": "target",
+        "x": 90,
+        "y": 72
+      }
     ],
     "edges": [
-      { "from": "mxf", "to": "gyr" },
-      { "from": "bdq", "to": "atpe" },
-      { "from": "bdq", "to": "rv0678", "label": "if regulator lost" },
-      { "from": "rv0678", "to": "mmp" },
-      { "from": "lzd", "to": "rrl" },
-      { "from": "pa", "to": "ddn" },
-      { "from": "amk", "to": "rrs" }
+      {
+        "from": "mxf",
+        "to": "gyr"
+      },
+      {
+        "from": "bdq",
+        "to": "atpe"
+      },
+      {
+        "from": "bdq",
+        "to": "rv0678",
+        "label": "if regulator lost"
+      },
+      {
+        "from": "rv0678",
+        "to": "mmp"
+      },
+      {
+        "from": "lzd",
+        "to": "rrl"
+      },
+      {
+        "from": "pa",
+        "to": "ddn"
+      },
+      {
+        "from": "amk",
+        "to": "rrs"
+      }
     ]
   },
   "sources": [
@@ -69,7 +175,21 @@
       "license": "CC BY-SA 4.0"
     }
   ],
-  "related": ["tb-first-line", "tb-bpalm", "tb-bdllfxc", "tb-9month-drtb", "tb-resistance", "tb-wgs-dst", "tb-rifampin", "tb-bedaquiline", "tb-linezolid", "tb-pretomanid", "tb-who-groups", "tb-kanamycin", "tb-carbapenems"],
+  "related": [
+    "tb-first-line",
+    "tb-bpalm",
+    "tb-bdllfxc",
+    "tb-9month-drtb",
+    "tb-resistance",
+    "tb-wgs-dst",
+    "tb-rifampin",
+    "tb-bedaquiline",
+    "tb-linezolid",
+    "tb-pretomanid",
+    "tb-who-groups",
+    "tb-kanamycin",
+    "tb-carbapenems"
+  ],
   "example": {
     "title": "FQ-R and the M in BPaLM",
     "setup": "An RR-TB isolate has gyrA D94G. atpE, Rv0678, rrl, rplC, ddn, fbiABC are wild type. The ward asks for BPaLM.",
@@ -138,7 +258,7 @@
         "Because AtpE methylates 16S rRNA"
       ],
       "answer": "Because the drug binds ATP synthase, while clinical resistance is often regulatory loss that upregulates efflux",
-      "why": "Two mechanisms, one drug. The plate is trying to stop the “no atpE mutation ⇒ susceptible” shortcut.",
+      "why": "Two mechanisms, one drug. The topic is trying to stop the “no atpE mutation ⇒ susceptible” shortcut.",
       "whyWrong": {
         "Because BDQ is a prodrug activated by both proteins": "BDQ is direct-acting; Pa/DLM are the nitroimidazole prodrugs.",
         "Because Rv0678 is a gyrase subunit": "GyrA/GyrB are the FQ nodes.",

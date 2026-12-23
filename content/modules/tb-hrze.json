@@ -1,6 +1,6 @@
 {
   "id": "tb-hrze",
-  "title": "2HRZE/4HR — the six-month spine",
+  "title": "2HRZE/4HR: the six-month regimen",
   "dek": "Isoniazid, rifampin, pyrazinamide, ethambutol for two months, then HR for four. Still the WHO default DS-TB regimen and the grammar every four-month alternative is measured against.",
   "domain": "tb",
   "aliases": [
@@ -19,12 +19,12 @@
   ],
   "story": [
     "Standard drug-susceptible pulmonary TB remains 2 months of isoniazid (H), rifampin/rifampicin (R), pyrazinamide (Z), and ethambutol (E), then 4 months of HR. The intensive phase covers high-burden replicating populations (INH) and lesions (PZA) while EMB guards against undetected resistance; the continuation phase is sterilizing rifamycin plus INH.",
-    "WHO 2024–2025 still lists 2HRZE/4HR as a core option. The 4-month HPMZ regimen (tb-hpzm) and the SHINE 4-month regimen for non-severe pediatric TB (tb-shine) are alternatives for eligible people, not a reason to forget why six months existed: relapse from persisters when you drop the rifamycin too soon.",
-    "HIV: treat TB at least as long as in HIV-negative people; ART timing is a separate clock (tb-hiv-art). Pregnancy: WHO uses HRZE including PZA; CDC historically hesitated on PZA and has moved closer to WHO — stamp the overlay, do not mix them silently. Meningitis and bone/joint disease still often need longer and different companions."
+    "WHO 2024–2025 still lists 2HRZE/4HR as a core option. The 4-month HPMZ regimen and the SHINE 4-month regimen for non-severe pediatric TB are alternatives for eligible people, not a reason to forget why six months existed: relapse from persisters when you drop the rifamycin too soon.",
+    "HIV: treat TB at least as long as in HIV-negative people; ART timing is a separate clock. Pregnancy: WHO uses HRZE including PZA; CDC historically hesitated on PZA and has moved closer to WHO, stamp the overlay, do not mix them silently. Meningitis and bone/joint disease still often need longer and different companions."
   ],
   "deepTitle": "Doses, FDC, and when the mnemonic breaks",
   "deep": [
-    "Adults: INH 5 mg/kg (max 300 mg), RIF 10 mg/kg (max 600 mg), PZA 25 mg/kg, EMB 15 mg/kg — WHO weight bands via FDC tablets. Children have higher mg/kg bands (INH 10 mg/kg-class, RIF 15 mg/kg-class).",
+    "Adults: INH 5 mg/kg (max 300 mg), RIF 10 mg/kg (max 600 mg), PZA 25 mg/kg, EMB 15 mg/kg, WHO weight bands via FDC tablets. Children have higher mg/kg bands (INH 10 mg/kg-class, RIF 15 mg/kg-class).",
     "Ethambutol can be dropped in the continuation phase when DS is confirmed. It is a companion, not a sterilizing star.",
     "Intermittent dosing in continuation is largely a historical CDC overlay; daily dosing is the WHO default.",
     "If RIF is lost, this mnemonic is over. Do not “continue HRZE without R.” That is how you invent MDR in public."
@@ -33,13 +33,13 @@
     {
       "id": "inh-dose",
       "label": "Adult INH daily dose",
-      "expression": "5 mg/kg  (usual cap 300 mg)",
+      "expression": "5 mg/kg (usual cap 300 mg)",
       "note": "A 60 kg adult is 300 mg, not 600 mg. Children use higher mg/kg."
     }
   ],
   "visual": {
     "kind": "flow-map",
-    "caption": "Six-month DS-TB: intensive HRZE, continuation HR. Eligibility forks to HPMZ or SHINE are other plates, not silent substitutions.",
+    "caption": "Six-month DS-TB: intensive HRZE, continuation HR. Eligibility forks to HPMZ or SHINE are other topics, not silent substitutions.",
     "nodes": [
       {
         "id": "ds",
@@ -120,7 +120,7 @@
     },
     {
       "title": "CDC 2025 DS-TB overlay — still knows HRZE",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/php/dear-colleague-letters/2025-treatment-guidelines.html"
     },
@@ -145,7 +145,7 @@
     "steps": [
       {
         "title": "INH",
-        "body": "5 × 60 = 300 mg daily — the usual tablet.",
+        "body": "5 × 60 = 300 mg daily, the usual tablet.",
         "expression": "5 mg/kg × 60 kg = 300 mg"
       },
       {
@@ -207,7 +207,7 @@
         "IGRAs"
       ],
       "answer": "Eligible alternative 4-month DS-TB forks, not silent replacements of 2HRZE/4HR for everyone",
-      "why": "The plate keeps the six-month spine as the default path.",
+      "why": "The topic keeps the six-month spine as the default path.",
       "whyWrong": {
         "NTM treatments": "No.",
         "Xpert probes": "No.",

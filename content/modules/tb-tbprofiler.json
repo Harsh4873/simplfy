@@ -137,7 +137,7 @@
     {
       "id": "tp-figure",
       "kind": "figure",
-      "prompt": "On the nested-models plate, catalogue edition lives in:",
+      "prompt": "On the figure, catalogue edition lives in:",
       "choices": [
         "The reduced model only",
         "The full report-grade parameter list",

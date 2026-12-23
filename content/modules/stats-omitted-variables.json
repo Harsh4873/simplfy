@@ -1,7 +1,7 @@
 {
   "id": "stats-omitted-variables",
   "title": "Omitted variables in linear models",
-  "dek": "Leave a relevant regressor out and OLS estimates a different functional — the projection onto the columns you kept. Call that bias only after you name the target.",
+  "dek": "Leave a relevant regressor out and OLS estimates a different functional, the projection onto the columns you kept. Call that bias only after you name the target.",
   "domain": "stats",
   "aliases": [
     "omitted variable bias",
@@ -18,13 +18,13 @@
   ],
   "story": [
     "Suppose the long regression is Y = Xβ + Zγ + ε with E[ε | X,Z] = 0. The short regression of Y on X only estimates δ in Y = Xδ + u, where δ = β + (XᵀX)⁻¹ Xᵀ Z γ in the sample (and a population analogue with covariances). The extra term is omitted-variable bias for β if β was the target.",
-    "If the target was the predictive projection onto X, there is no bias — you got that projection. The word “bias” smuggles a target. In a genomics lab this is the difference between “association with lineage” and “effect of a mutation holding lineage fixed.”",
+    "If the target was the predictive projection onto X, there is no bias, you got that projection. The word “bias” smuggles a target. In a genomics lab this is the difference between “association with lineage” and “effect of a mutation holding lineage fixed.”",
     "The sign of the bias is the product of (how Z enters Y) and (how Z correlates with X). A resistance mutation that tracks lineage will look like a lineage effect in a short model, and like a mutation effect in a long model, and like neither if you still omitted treatment history."
   ],
   "deepTitle": "Algebra, DAGs, and what OLS cannot see",
   "deep": [
     "Scalar formula: bias = γ · (coefficient of Z on X). If γ = 0 (Z does not enter the mean of Y) or Z is uncorrelated with X, the short coefficient equals β. Randomisation of X is the design way to force the second.",
-    "Including Z can also be wrong: if Z is a collider or a mediator you wanted to leave in the total effect, the long regression estimates a different causal functional. Omitted-variable folklore that “more controls are always better” is false in DAG language — see the causal plates.",
+    "Including Z can also be wrong: if Z is a collider or a mediator you wanted to leave in the total effect, the long regression estimates a different causal functional. The common advice that “more controls are always better” is false in DAG language, see the causal topics.",
     "Measurement error in X, not omission of Z, is a different bias (usually attenuation for classical error). Sandwich SEs do not fix either.",
     "In GLMs the algebra is not exactly (XᵀX)⁻¹ XᵀZγ, but the same moral holds: the coefficient is defined by the score of the model you fit. Nested LRTs compare those models; they do not tell you which target is scientific."
   ],
@@ -44,7 +44,7 @@
   ],
   "visual": {
     "kind": "mechanism-map",
-    "caption": "The omitted-variable path: X is correlated with Z, Z shifts Y, and a short regression of Y on X absorbs part of γ into δ. Randomising X would cut the X—Z association; controlling Z in the mean is the regression move, when Z is a confounder not a collider.",
+    "caption": "The omitted-variable path: X is correlated with Z, Z shifts Y, and a short regression of Y on X absorbs part of γ into δ. Randomising X would cut the X, Z association; controlling Z in the mean is the regression move, when Z is a confounder not a collider.",
     "nodes": [
       {
         "id": "x",
@@ -188,7 +188,7 @@
       "whyWrong": {
         "π is a p-value": "π is the auxiliary coefficient.",
         "X cannot affect Y if π ≠ 0": "β can still be nonzero.",
-        "This is a collider triangle by definition": "This drawing is the confounder / omitted-regressor picture; colliders are a different fork — see DAG literacy."
+        "This is a collider triangle by definition": "This drawing is the confounder / omitted-regressor picture; colliders are a different fork, see DAG literacy."
       }
     }
   ]

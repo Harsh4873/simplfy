@@ -26,7 +26,7 @@
     "If 80% of cases were not sequenced, a close pair in the tree may share an unsampled intermediary. Posterior probabilities on directed edges from software that assumes dense sampling will be overconfident. Put the sampling fraction in the methods, not only the SNP cutoff.",
     "Direction: time stamps and a clock can tilt an edge; without them, an undirected cluster is the honest object. Inferring that A infected B because A was diagnosed first is an extra assignment assumption (no delayed diagnosis, no A infected from B’s earlier unsampled infection).",
     "Within-host diversity: one colony pick is not the host’s pathogen population. Heteroresistance and mixed infection break both SNP distances and tree likelihoods that assume one sequence per host.",
-    "Population structure again: two patients in the same endemic lineage can be 20 SNPs apart without a recent transmission event. Compare distances to a lineage-specific background, not to a universal 5-SNP folklore."
+    "Population structure again: two patients in the same endemic lineage can be 20 SNPs apart without a recent transmission event. Compare distances to a lineage-specific background, not to a universal 5-SNP rule."
   ],
   "formulas": [
     {
@@ -44,7 +44,7 @@
   ],
   "visual": {
     "kind": "flow-map",
-    "caption": "From genomes to a transmission claim: tree or distances, then a sampling/latency model, then maybe directed edges. Skipping to a 5-SNP rule is the short-circuit the plate marks as an exit.",
+    "caption": "From genomes to a transmission claim: tree or distances, then a sampling/latency model, then maybe directed edges. Skipping to a 5-SNP rule is the short-circuit the topic marks as an exit.",
     "nodes": [
       {
         "id": "gen",
@@ -160,7 +160,7 @@
         "A q-value"
       ],
       "answer": "A decision rule that can screen clusters but does not by itself estimate P(i→j | data)",
-      "why": "Left-hand side of the plate’s inequality. Sampling and a transmission model sit on the right.",
+      "why": "Left-hand side of the topic’s inequality. Sampling and a transmission model sit on the right.",
       "whyWrong": {
         "The phylogenetic likelihood of a directed edge": "A tree likelihood is not a transmission likelihood.",
         "Unbiased regardless of sampling fraction": "Missing intermediaries wreck that.",
@@ -188,7 +188,7 @@
     {
       "id": "tx-figure",
       "kind": "figure",
-      "prompt": "On the transmission flow plate, the “SNP cutoff only” exit is labelled a short-circuit because:",
+      "prompt": "On the transmission figure, the “SNP cutoff only” exit is labelled a short-circuit because:",
       "figureHint": "Branch from tree/distances down to cutoff, bypassing sampling+clock.",
       "choices": [
         "Cutoffs incorporate the sampling model automatically",
@@ -197,7 +197,7 @@
         "Clocks require Bonferroni"
       ],
       "answer": "They skip the sampling and clock model that would turn distances into (possibly directed) transmission claims",
-      "why": "That is the geometry of the plate.",
+      "why": "That is the geometry of the topic.",
       "whyWrong": {
         "Cutoffs incorporate the sampling model automatically": "They do not.",
         "Trees are illegal in outbreaks": "No.",

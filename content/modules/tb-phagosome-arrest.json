@@ -1,7 +1,7 @@
 {
   "id": "tb-phagosome-arrest",
   "title": "Phagosome arrest and cytosolic access",
-  "dek": "Mtb is not a happy resident of a sealed, acidic, fusion-competent phagolysosome. ESX-1, lipids, and CpnT-family toxins rewrite the compartment — and sometimes the cytosol.",
+  "dek": "Mtb is not a happy resident of a sealed, acidic, fusion-competent phagolysosome. ESX-1, lipids, and CpnT-family toxins rewrite the compartment, and sometimes the cytosol.",
   "domain": "tb",
   "aliases": [
     "phagosome maturation",
@@ -20,7 +20,7 @@
   ],
   "story": [
     "A canonical phagosome acidifies, acquires Rab7 and LAMP, and fuses with lysosomes. Mtb delays that programme. Mannose-capped LAM, PDIM, and secreted effectors interfere with PI3P, Rab conversion, and v-ATPase assembly. The bacterium sits in a mildly acidic, fusion-poor niche that still communicates with the endocytic pathway.",
-    "ESX-1-dependent membrane damage — ESAT-6 is the named actor, the apparatus is the truth — lets bacterial products and sometimes bacilli access the cytosol. Cytosolic DNA then lights cGAS–STING; the host counter with ubiquitin, LC3, and xenophagy. The infection is a negotiation between damage and repair, not a static “intraphagosomal pathogen” cartoon from 1998.",
+    "ESX-1-dependent membrane damage, ESAT-6 is the named actor, the apparatus is the truth, lets bacterial products and sometimes bacilli access the cytosol. Cytosolic DNA then lights cGAS–STING; the host counter with ubiquitin, LC3, and xenophagy. The infection is a negotiation between damage and repair, not a static “intraphagosomal pathogen” cartoon from 1998.",
     "CpnT (and its C-terminal TNT NAD glycohydrolase in some models) and other contact-dependent toxins add to macrophage death. Necrosis, not tidy apoptosis, feeds the caseum. Genomics labs meeting “latency” should remember: the compartment is heterogeneous inside one granuloma."
   ],
   "deepTitle": "What this implies for drugs and screens",
@@ -110,7 +110,7 @@
   "sources": [
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -202,8 +202,8 @@
       "why": "cGAS–STING is the host side of a leaky phagosome.",
       "whyWrong": {
         "BCG replication in cytosol as the default": "BCG lacks ESX-1.",
-        "Xpert cartridge flow": "Wrong plate.",
-        "Rifampin binding RpoB": "Wrong plate."
+        "Xpert cartridge flow": "Wrong topic.",
+        "Rifampin binding RpoB": "Wrong topic."
       },
       "figureHint": "Bottom-right end node."
     }

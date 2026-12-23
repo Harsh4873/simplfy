@@ -1,7 +1,7 @@
 {
   "id": "stats-chi-square",
   "title": "The χ² family as a named sampling law",
-  "dek": "χ²_k is the law of a sum of k independent standard Normal squares. It is the reference for many LRTs, Pearson goodness-of-fit statistics, and sample variances — not a test by itself.",
+  "dek": "χ²_k is the law of a sum of k independent standard Normal squares. It is the reference for many LRTs, Pearson goodness-of-fit statistics, and sample variances, not a test by itself.",
   "domain": "stats",
   "aliases": [
     "chi-square distribution",
@@ -22,7 +22,7 @@
   ],
   "deepTitle": "df, noncentral cousins, and abuse",
   "deep": [
-    "Degrees of freedom k is not “n − 1” by slogan. It is the rank of a quadratic form, or the number of independent restrictions, or the dimension gap in a nested MLE — say which.",
+    "The degrees of freedom k are not always n − 1. It is the rank of a quadratic form, or the number of independent restrictions, or the dimension gap in a nested MLE, say which.",
     "Noncentral χ² appears in power calculations: if the Zⱼ have nonzero means, Q is noncentral with a noncentrality parameter that grows like n times a signal. Power of an LRT is not 1 − α.",
     "Sums: independent χ²_a and χ²_b add to χ²_{a+b}. That is why nested deviance gaps add in exponential families when the restrictions stack.",
     "t_ν is a Normal divided by √(χ²_ν/ν), independent numerator and denominator. z versus t is a Normal-versus-estimated-scale story, not a different philosophy of H₀.",
@@ -39,17 +39,32 @@
       "id": "wilks-ref",
       "label": "Wilks reference (regular, interior)",
       "expression": "2(ℓ̂_full − ℓ̂_red) →d χ²_k",
-      "note": "k = number of restrictions. Own LRT plate for the failures."
+      "note": "k = number of restrictions. Own LRT topic for the failures."
     }
   ],
   "visual": {
     "kind": "density-shift",
-    "caption": "χ²_k as k grows: a right-skewed law at k = 2, a broader law at k = 6, and a more symmetric mound at large k. Mean equals k, so the curves sit farther right as df increase — they are not a single “chi-square test shape.”",
+    "caption": "χ²_k as k grows: a right-skewed law at k = 2, a broader law at k = 6, and a more symmetric mound at large k. Mean equals k, so the curves sit farther right as df increase, they are not a single “chi-square test shape.”",
     "xLabel": "Q (schematic χ² scale)",
     "curves": [
-      { "id": "k2", "label": "χ²_2 (mean 2)", "mean": 2, "sd": 2 },
-      { "id": "k6", "label": "χ²_6 (mean 6)", "mean": 6, "sd": 3.46 },
-      { "id": "k20", "label": "χ²_20 (mean 20)", "mean": 20, "sd": 6.32 }
+      {
+        "id": "k2",
+        "label": "χ²_2 (mean 2)",
+        "mean": 2,
+        "sd": 2
+      },
+      {
+        "id": "k6",
+        "label": "χ²_6 (mean 6)",
+        "mean": 6,
+        "sd": 3.46
+      },
+      {
+        "id": "k20",
+        "label": "χ²_20 (mean 20)",
+        "mean": 20,
+        "sd": 6.32
+      }
     ]
   },
   "sources": [
@@ -68,8 +83,6 @@
   ],
   "related": [
     "stats-lrt",
-    "wiki-wilks",
-    "wiki-anova",
     "stats-normal-clt",
     "stats-wald-score",
     "stats-hypothesis-testing"
@@ -116,7 +129,12 @@
       "id": "chi-calc",
       "kind": "calculation",
       "prompt": "Z₁, Z₂ iid N(0,1). What is the law of Z₁² + Z₂²?",
-      "choices": ["N(0,2)", "χ²_2", "t_2", "Binomial(2, 1/2)"],
+      "choices": [
+        "N(0,2)",
+        "χ²_2",
+        "t_2",
+        "Binomial(2, 1/2)"
+      ],
       "answer": "χ²_2",
       "why": "Definition of χ² with k = 2. Mean 2, not a Normal on the original scale.",
       "whyWrong": {
@@ -128,7 +146,7 @@
     {
       "id": "chi-figure",
       "kind": "figure",
-      "prompt": "On the density plate, why do the curves sit farther right as the label’s k grows?",
+      "prompt": "On the figure, why do the curves sit farther right as the label’s k grows?",
       "figureHint": "Three χ² curves with means 2, 6, 20.",
       "choices": [
         "Because larger df shrink the mean toward 0",
@@ -137,7 +155,7 @@
         "Because software always uses k = 2"
       ],
       "answer": "Because E[χ²_k] = k, so the sampling law of the sum of more squared Normals is centred farther from 0",
-      "why": "The plate is teaching a family of laws, not one sacred test shape.",
+      "why": "The topic is teaching a family of laws, not one sacred test shape.",
       "whyWrong": {
         "Because larger df shrink the mean toward 0": "Opposite.",
         "Because χ² is a probability of H₀": "χ² is a sampling law for a statistic.",

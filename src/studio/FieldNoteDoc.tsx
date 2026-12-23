@@ -61,6 +61,15 @@ function BriefBody({
         if (block.kind === "paragraph") {
           return <p key={`p-${index}`}>{renderSpans(block.spans, modules, onOpen)}</p>;
         }
+        if (block.kind === "list") {
+          return (
+            <ul key={`l-${index}`}>
+              {block.items.map((spans, row) => (
+                <li key={row}>{renderSpans(spans, modules, onOpen)}</li>
+              ))}
+            </ul>
+          );
+        }
         if (block.kind === "table") {
           return (
             <div key={`t-${index}`} className="brief-table-wrap">
@@ -108,23 +117,19 @@ export function FieldNoteDoc({
   return (
     <>
       <header className="stage-head">
-        <p className="kicker">
-          <span className="domain library">Local</span>{" "}
-          {item.kind === "paper" ? "Paper" : item.collectionId ? "Class file" : "Deck"}
-        </p>
         <h1>{brief?.title ?? item.name}</h1>
-        <p className="dek">
-          {brief ? renderSpans(linkifyMarkdown(brief.dek, catalog), catalog, onOpen) : item.parseNote}
-        </p>
+        {brief?.hits.length ? (
+          <p className="dek">{renderSpans(linkifyMarkdown(brief.dek, catalog), catalog, onOpen)}</p>
+        ) : null}
       </header>
       {brief ? (
         <BriefBody brief={brief} modules={catalog} onOpen={onOpen} />
       ) : (
-        <p className="dek">No extractable text. The blob is still in the library.</p>
+        <p className="dek">There’s no text to read in this file.</p>
       )}
       {item.text ? (
         <details className="raw-dump">
-          <summary>Raw dump</summary>
+          <summary>Original text</summary>
           <pre>{item.text}</pre>
         </details>
       ) : null}

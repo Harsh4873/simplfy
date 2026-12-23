@@ -17,13 +17,13 @@
     "time"
   ],
   "story": [
-    "Branch length t_subst = rate × t_years (plus a unit choice). If you have sampling dates and enough substitutions, you can hope to estimate the rate and then date internal nodes. If everyone was sampled in the same month, the time origin and the rate trade off — a ridge, the Fisher-information plate again.",
+    "Branch length t_subst = rate × t_years (plus a unit choice). If you have sampling dates and enough substitutions, you can hope to estimate the rate and then date internal nodes. If everyone was sampled in the same month, the time origin and the rate trade off, a ridge, the Fisher-information topic again.",
     "Strict clock: one rate μ for all branches. Relaxed clock: μ_b ~ some distribution (log-normal, exponential) with a hyperparameter. That is a hierarchical model on branches. It is not a proof that evolution “relaxed”; it is extra parameters to absorb rate heterogeneity.",
-    "TB clocks are famously awkward: slow substitution, mixed sampling, possible rate variation in outbreaks versus latency. A dated tree with pretty 95% node bars can be a prior in costume. Report the sampling-date span and a sensitivity to clock model."
+    "TB clocks are famously awkward: slow substitution, mixed sampling, possible rate variation in outbreaks versus latency. A dated tree with pretty 95% node bars can mostly reflect the prior. Report the sampling-date span and a sensitivity to clock model."
   ],
   "deepTitle": "Identifiability and the likelihood",
   "deep": [
-    "Likelihood: P(alignment | T, μ, dates, Q). Dates enter by constraining tip times. Root time and μ often want a prior because the likelihood ridge is real. MCMC on this space is the MCMC plate with extra discrete topology moves.",
+    "Likelihood: P(alignment | T, μ, dates, Q). Dates enter by constraining tip times. Root time and μ often want a prior because the likelihood ridge is real. MCMC on this space is the MCMC topic with extra discrete topology moves.",
     "If the clock is wrong, dates are wrong even if the topology is right. A strict clock on a dataset with a fast outbreak clade and a slow background will smear both.",
     "Rate estimates from outbreak-only windows can be faster than long-term rates (time-dependent rates, purifying selection). Extrapolating an outbreak μ to date a 200-year-old lineage is a scientific leap, not a software default.",
     "Confidence/credible bars on node dates ignore some sources (recombination, alignment error, biased sampling of cases). Treat them as conditional on the model class."
@@ -38,7 +38,7 @@
     {
       "id": "relaxed",
       "label": "Relaxed clock (hierarchical)",
-      "expression": "μ_b ~ p(μ | λ),   t_subst,b = μ_b · t_years,b",
+      "expression": "μ_b ~ p(μ | λ), t_subst,b = μ_b · t_years,b",
       "note": "λ is a hyperparameter. Extra variance on dates."
     }
   ],
@@ -152,7 +152,7 @@
     {
       "id": "clock-figure",
       "kind": "figure",
-      "prompt": "On the clock density plate, the contemporaneous-tips curve is almost flat. That geometry is:",
+      "prompt": "On the clock figure, the contemporaneous-tips curve is almost flat. That geometry is:",
       "figureHint": "Wide sd curve labelled contemporaneous tips.",
       "choices": [
         "A highly identified rate",

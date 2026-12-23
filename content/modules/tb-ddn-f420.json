@@ -20,7 +20,7 @@
   ],
   "story": [
     "Delamanid and pretomanid (Pa-824) are bicyclic nitroimidazoles. They require reduction by Ddn using the cofactor F420-H2. Mutations that wreck ddn, fgd1, or F420 biosynthesis (fbiA, fbiB, fbiC, fbiD) prevent activation. That is a loss-of-function catalogue, more like pncA than like rpoB’s missense hotspot.",
-    "Cross-resistance between DLM and Pa is expected when the shared activation path is broken, but it is not always complete — some alleles shift one MIC more than the other. Do not assume DLM rescues a ddn knockout.",
+    "Cross-resistance between DLM and Pa is expected when the shared activation path is broken, but it is not always complete, some alleles shift one MIC more than the other. Do not assume DLM rescues a ddn knockout.",
     "WHO catalogue 2nd ed expanded DLM-associated variants substantially; Pa still has thinner phenotype pairing. Humility is part of the grade. A WT panel is a prior, not a promise, especially after prior nitroimidazole exposure."
   ],
   "deepTitle": "How to sequence this",

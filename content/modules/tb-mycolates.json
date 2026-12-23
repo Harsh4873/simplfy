@@ -1,7 +1,7 @@
 {
   "id": "tb-mycolates",
   "title": "Mycolic acids and FAS-II",
-  "dek": "C60–C90 α-alkyl-β-hydroxy acids built by FAS-I then FAS-II. InhA is the elongation choke point that INH and ethionamide both occupy — after different activators.",
+  "dek": "C60–C90 α-alkyl-β-hydroxy acids built by FAS-I then FAS-II. InhA is the elongation choke point that INH and ethionamide both occupy, after different activators.",
   "domain": "tb",
   "aliases": [
     "FAS-II",
@@ -25,7 +25,7 @@
   ],
   "deepTitle": "Why the cycle is a genomic object",
   "deep": [
-    "katG S315T is activation loss — high-level INH-R, InhA intact, ETH often spared. inhA c-15t is more enzyme — low-level INH-R plus ETH cross-R. Treat them as different vectors, not two spellings of INH-R.",
+    "katG S315T is activation loss, high-level INH-R, InhA intact, ETH often spared. inhA c-15t is more enzyme, low-level INH-R plus ETH cross-R. Treat them as different vectors, not two spellings of INH-R.",
     "Isoxyl and thiacetazone hit mycolate decoration (HadAB, MmaA4) and are historical; they still show up in papers and occasionally in salvage discussions. They are not HRZE.",
     "PcaA cyclopropane synthase mutants alter cord morphology and inflammatory tone. Lipid chemistry is immunology.",
     "Do not bulk-copy Mycobrowser annotations into a DST report. The clinically graded objects are katG, inhA (coding and promoter), and ethA for the ETH branch."
@@ -223,7 +223,7 @@
         "PncA is a fatty-acid synthase"
       ],
       "answer": "FAS-I makes the medium-chain primers; FAS-II elongates the meromycolate that is later condensed",
-      "why": "Two-stage synthesis is the point of the plate.",
+      "why": "Two-stage synthesis is the point of the topic.",
       "whyWrong": {
         "FAS-I alone makes mature C80 mycolates": "FAS-I stops far earlier.",
         "EmbB elongates fatty acids": "EmbB arabinosylates AG.",

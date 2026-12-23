@@ -20,7 +20,7 @@
   "story": [
     "Sensitivity: P(positive | disease). Specificity: P(negative | no disease). They do not know your prevalence. Positive predictive value: P(disease | positive) = Se·p / (Se·p + (1−Sp)·(1−p)). That is Bayes with a binary test, and it is why Ultra in a community survey is not Ultra in a TB ward.",
     "LF-LAM, CAD, TST, and even Xpert acquire different PPV as p changes. Publishing “Xpert PPV 98%” without p is an incomplete sentence. So is “LAM is insensitive” without CD4 stratum.",
-    "Likelihood ratios (Se/(1−Sp) and (1−Se)/Sp) let you move log-odds without re-deriving Bayes each time. They still assume the Se/Sp you measured apply to this person — spectrum bias is how HIV and pediatric TB punish you."
+    "Likelihood ratios (Se/(1−Sp) and (1−Se)/Sp) let you move log-odds without re-deriving Bayes each time. They still assume the Se/Sp you measured apply to this person, spectrum bias is how HIV and pediatric TB punish you."
   ],
   "deepTitle": "The actual identities",
   "deep": [
@@ -71,12 +71,12 @@
     },
     {
       "title": "Simplfy TB studio notes",
-      "attribution": "Bayes plate so CAD/LAM/Xpert are not quoted without p.",
+      "attribution": "Bayes topic so CAD/LAM/Xpert are not quoted without p.",
       "license": "Original teaching notes"
     },
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     }
@@ -121,7 +121,7 @@
         "A property of rpoB numbering"
       ],
       "answer": "P(disease | positive), hence prevalence-dependent",
-      "why": "Sensitivity is P(positive | disease) — the other direction.",
+      "why": "Sensitivity is P(positive | disease), the other direction.",
       "whyWrong": {
         "P(positive | disease)": "That is sensitivity.",
         "Always equal to sensitivity": "Only in degenerate cases.",
@@ -149,7 +149,7 @@
     {
       "id": "pv-figure",
       "kind": "figure",
-      "prompt": "On the density-shift plate, why does a single threshold yield different PPVs in a ward versus a survey?",
+      "prompt": "On the figure, why does a single threshold yield different PPVs in a ward versus a survey?",
       "choices": [
         "Because the no-disease curve has far more mass when prevalence is low, so most threshold-crossers are false positives",
         "Because rpoB changes",

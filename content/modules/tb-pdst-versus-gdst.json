@@ -16,9 +16,9 @@
     "catalogue"
   ],
   "story": [
-    "Phenotypic DST (pDST) is a growth assay: does this culture grow at a WHO-specified critical concentration in a named medium? It sees whatever mechanism is present — including ones not yet in a catalogue — and it can miss minorities that the susceptible majority outgrows. It is slow, medium-dependent, and historically noisy for EMB and PZA.",
+    "Phenotypic DST (pDST) is a growth assay: does this culture grow at a WHO-specified critical concentration in a named medium? It sees whatever mechanism is present, including ones not yet in a catalogue, and it can miss minorities that the susceptible majority outgrows. It is slow, medium-dependent, and historically noisy for EMB and PZA.",
     "Genotypic DST (gDST) from a cartridge, targeted NGS, or WGS infers resistance from graded mutations. It is fast on the rifampin window, scalable to many drugs, and only as complete as the catalogue and the depth. New efflux alleles, unknown gyrase mutations, and phylogenetic look-alikes are the failure modes.",
-    "The working algorithm is not a contest. NAAT first for MTBC + RRDR. Follow-on tNGS/WGS for INH, FQ, BDQ, LZD and friends. pDST (and MIC) when the catalogue is silent, when the allele is uncertain, when you need a new drug’s phenotype, or when assays disagree. The individual pDST and WGS plates own the machinery; this plate is the comparison."
+    "The working algorithm is not a contest. NAAT first for MTBC + RRDR. Follow-on tNGS/WGS for INH, FQ, BDQ, LZD and friends. pDST (and MIC) when the catalogue is silent, when the allele is uncertain, when you need a new drug’s phenotype, or when assays disagree. The individual pDST and WGS topics own the machinery; this topic is the comparison."
   ],
   "deepTitle": "Discordance is data",
   "deep": [
@@ -26,27 +26,85 @@
     "Xpert S / MGIT R: I491F and other non-RRDR rpoB, or mixed samples. WGS outside the cartridge window.",
     "Catalogue “uncertain” plus a clear MIC shift: believe the MIC for that patient and feed the allele back to the catalogue process. Do not wait for a PDF to treat.",
     "BDQ and LZD: MIC methods plus full-gene Rv0678/rplC beat a single blunt CC and a hotspot panel.",
-    "Speciation first. gDST catalogues on an NTM MGIT are theatre."
+    "Speciation first. gDST catalogues do not apply to an NTM grown in MGIT."
   ],
   "visual": {
     "kind": "flow-map",
     "caption": "Two windows on the same isolate. NAAT opens RRDR. gDST (tNGS/WGS) grades the rest. pDST/MIC sits beside, not below, for uncertain alleles and new mechanisms. Discordance is a decision, not a mean.",
     "nodes": [
-      { "id": "iso", "label": "Isolate / sputum", "x": 8, "y": 48, "tone": "start" },
-      { "id": "naat", "label": "NAAT RRDR", "x": 30, "y": 28, "tone": "process" },
-      { "id": "gdst", "label": "tNGS / WGS gDST", "x": 30, "y": 70, "tone": "process" },
-      { "id": "agree", "label": "Concordant", "x": 56, "y": 28, "tone": "end" },
-      { "id": "disc", "label": "Discordant / uncertain", "x": 56, "y": 70, "tone": "decision" },
-      { "id": "mic", "label": "MIC / pDST / BAM", "x": 82, "y": 70, "tone": "end" }
+      {
+        "id": "iso",
+        "label": "Isolate / sputum",
+        "x": 8,
+        "y": 48,
+        "tone": "start"
+      },
+      {
+        "id": "naat",
+        "label": "NAAT RRDR",
+        "x": 30,
+        "y": 28,
+        "tone": "process"
+      },
+      {
+        "id": "gdst",
+        "label": "tNGS / WGS gDST",
+        "x": 30,
+        "y": 70,
+        "tone": "process"
+      },
+      {
+        "id": "agree",
+        "label": "Concordant",
+        "x": 56,
+        "y": 28,
+        "tone": "end"
+      },
+      {
+        "id": "disc",
+        "label": "Discordant / uncertain",
+        "x": 56,
+        "y": 70,
+        "tone": "decision"
+      },
+      {
+        "id": "mic",
+        "label": "MIC / pDST / BAM",
+        "x": 82,
+        "y": 70,
+        "tone": "end"
+      }
     ],
     "edges": [
-      { "from": "iso", "to": "naat" },
-      { "from": "iso", "to": "gdst" },
-      { "from": "naat", "to": "agree", "label": "match" },
-      { "from": "gdst", "to": "agree" },
-      { "from": "naat", "to": "disc" },
-      { "from": "gdst", "to": "disc" },
-      { "from": "disc", "to": "mic" }
+      {
+        "from": "iso",
+        "to": "naat"
+      },
+      {
+        "from": "iso",
+        "to": "gdst"
+      },
+      {
+        "from": "naat",
+        "to": "agree",
+        "label": "match"
+      },
+      {
+        "from": "gdst",
+        "to": "agree"
+      },
+      {
+        "from": "naat",
+        "to": "disc"
+      },
+      {
+        "from": "gdst",
+        "to": "disc"
+      },
+      {
+        "from": "disc",
+        "to": "mic"
+      }
     ]
   },
   "sources": [
@@ -81,7 +139,7 @@
       },
       {
         "title": "pDST CC can still say S",
-        "body": "If the CC sits above this MIC, MGIT S and MIC-up coexist. That is why MIC methods were asked for BDQ. The CC plate already growled."
+        "body": "If the CC sits above this MIC, MGIT S and MIC-up coexist. That is why MIC methods were asked for BDQ. The CC topic already growled."
       },
       {
         "title": "Feed the allele back",

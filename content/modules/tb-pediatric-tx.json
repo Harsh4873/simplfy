@@ -18,20 +18,20 @@
     "FDC"
   ],
   "story": [
-    "Children are not small adults in the intensive-care sense, but a 16-year-old with a cavity is pharmacologically closer to Study 31 than to a 9-month-old with a Ghon focus. WHO child dosing uses higher mg/kg than adult caps (INH ~10 mg/kg, RIF ~15 mg/kg, PZA ~35 mg/kg, EMB ~20 mg/kg — weight bands, not napkin maths).",
+    "Children are not small adults in the intensive-care sense, but a 16-year-old with a cavity is pharmacologically closer to Study 31 than to a 9-month-old with a Ghon focus. WHO child dosing uses higher mg/kg than adult caps (INH ~10 mg/kg, RIF ~15 mg/kg, PZA ~35 mg/kg, EMB ~20 mg/kg, weight bands, not napkin maths).",
     "DS non-severe: SHINE 4-month. DS severe pulmonary: 6-month HRZ(E). TBM/osteoarticular: longer, sometimes intensified. RR/MDR under 14: BPaLM evidence is thin; 2025 BDLLfxC and all-oral BDQ/DLM-based regimens are the designed path. TPT: 3HR is the child-friendly short course; 3HP exists down to certain ages with dispersible RPT when available.",
     "Always treat the child’s disease using the source case’s DST when the child’s own NAAT is negative. That single habit outperforms a dozen negative gastric aspirates."
   ],
   "deepTitle": "Formulations beat fractions",
   "deep": [
     "Dispersible FDCs exist so you do not quarter adult 600 mg RIF tablets into a 6 kg infant.",
-    "Ethambutol optic neuropathy monitoring is impractical in toddlers — still use EMB when the algorithm says so, at correct mg/kg.",
+    "Ethambutol optic neuropathy monitoring is impractical in toddlers, still use EMB when the algorithm says so, at correct mg/kg.",
     "BDQ and DLM have pediatric weight-band tables. Off-label crushing without PK is how you get mystery failures.",
     "IRIS in children with HIV exists. ART timing follows the same two-week / TBM 4–8 week logic."
   ],
   "visual": {
     "kind": "hierarchy",
-    "caption": "Child TB treatment forks on severity, site, and DST — with source-case genotype filling empty pediatric NAATs.",
+    "caption": "Child TB treatment forks on severity, site, and DST, with source-case genotype filling empty pediatric NAATs.",
     "layers": [
       {
         "title": "DS non-severe",
@@ -71,7 +71,7 @@
     },
     {
       "title": "CDC Core Curriculum — TB in children",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -155,7 +155,7 @@
         "As smear microscopy"
       ],
       "answer": "As “not routine BPaLM,” with BDLLfxC as the named 6-month alternative",
-      "why": "Bottom layer of the plate.",
+      "why": "Bottom layer of the topic.",
       "whyWrong": {
         "As the default first row": "That row is SHINE.",
         "As TPT": "No.",

@@ -1,6 +1,6 @@
 import type { VisualSpec } from "../catalog/types";
 
-export const BRIEF_VERSION = 2;
+export const BRIEF_VERSION = 3;
 
 export type InlineSpan =
   | { kind: "text"; text: string; strong?: boolean }
@@ -31,6 +31,11 @@ export type BriefParagraph = {
   spans: InlineSpan[];
 };
 
+export type BriefList = {
+  kind: "list";
+  items: InlineSpan[][];
+};
+
 export type BriefTable = {
   kind: "table";
   caption?: string;
@@ -44,7 +49,7 @@ export type BriefFigure = {
   kicker: string;
 };
 
-export type BriefBlock = BriefHeading | BriefParagraph | BriefTable | BriefFigure;
+export type BriefBlock = BriefHeading | BriefParagraph | BriefList | BriefTable | BriefFigure;
 
 export type LabBrief = {
   version: number;

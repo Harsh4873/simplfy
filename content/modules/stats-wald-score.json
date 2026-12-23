@@ -18,7 +18,7 @@
   ],
   "story": [
     "The trinity: LRT = 2(ℓ₁ − ℓ₀). Wald = (θ̂ − θ₀)ᵀ J(θ̂) (θ̂ − θ₀). Score = S(θ₀)ᵀ I(θ₀)⁻¹ S(θ₀). Under regularity they share a χ²_k limit. They are not the same number in your GLM output.",
-    "Wald needs the unrestricted MLE and a covariance at that point. If θ̂ exploded (separation) or se is junk, Wald is junk. Score needs only the restricted fit — attractive when the alternative is messy (extra random effect, extra mixture component).",
+    "Wald needs the unrestricted MLE and a covariance at that point. If θ̂ exploded (separation) or se is junk, Wald is junk. Score needs only the restricted fit, attractive when the alternative is messy (extra random effect, extra mixture component).",
     "Near 0/1 probabilities, Wald intervals from logit models are the ones that overshoot the parameter space. Score (Wilson) intervals for a single proportion are the textbook repair. The same geometry shows up in multiparameter GLMs."
   ],
   "deepTitle": "Which χ², and when they quarrel",
@@ -143,7 +143,7 @@
         "0"
       ],
       "answer": "2",
-      "why": "z = β̂/se = 2. W = z² = 4 would be the χ²_1 form — not asked.",
+      "why": "z = β̂/se = 2. W = z² = 4 would be the χ²_1 form, not asked.",
       "whyWrong": {
         "1": "se, not z.",
         "4": "That is W = z².",
@@ -153,7 +153,7 @@
     {
       "id": "ws-figure",
       "kind": "figure",
-      "prompt": "On the trinity plate, Wald is described as using curvature at θ̂. That fails when:",
+      "prompt": "On the trinity topic, Wald is described as using curvature at θ̂. That fails when:",
       "figureHint": "Full box: Wald uses curvature here.",
       "choices": [
         "ℓ is exactly quadratic",

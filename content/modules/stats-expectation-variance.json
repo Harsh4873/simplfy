@@ -19,14 +19,14 @@
   ],
   "story": [
     "If Y is a random variable with sampling law f, the expectation E[Y] is the centre of mass of that law: ∑ y f(y) in the discrete case, ∫ y f(y) dy in the continuous case. It is a property of the model, not of yesterday’s sample mean. Linearity does not need independence: E[aU + bV] = a E[U] + b E[V] even when U and V share a household.",
-    "Variance is the second central moment, Var(Y) = E[(Y − E[Y])²] = E[Y²] − (E[Y])². It is always nonnegative. Scaling is quadratic: Var(cY) = c² Var(Y). That is why a log transform and a unit change are not cosmetic — they rewrite the variance you will later invert into a standard error.",
+    "Variance is the second central moment, Var(Y) = E[(Y − E[Y])²] = E[Y²] − (E[Y])². It is always nonnegative. Scaling is quadratic: Var(cY) = c² Var(Y). That is why a log transform and a unit change are not cosmetic, they rewrite the variance you will later invert into a standard error.",
     "Covariance Cov(U,V) = E[(U − E[U])(V − E[V])] is the extra term when you add: Var(U+V) = Var(U) + Var(V) + 2 Cov(U,V). Independent implies uncorrelated (covariance zero) for finite-variance variables; the converse is false. A genomics talk that says “uncorrelated, hence independent” has skipped a lemma that is not optional for Gaussians-without-saying-so."
   ],
   "deepTitle": "Operators, not adjectives",
   "deep": [
     "E[g(Y)] is not g(E[Y]) unless g is linear (or you are very lucky). Jensen’s inequality is the adult reminder: for convex φ, φ(E[Y]) ≤ E[φ(Y)]. Geometric-mean CFU and log-MIC analyses live here.",
     "The sample mean Ȳ_n is a different random variable from Y. E[Ȳ_n] = E[Y] under iid sampling (unbiasedness of the mean). Var(Ȳ_n) = Var(Y)/n under iid. That 1/n is the whole point of replication; clustering replaces n with an effective sample size.",
-    "Standard deviation sd(Y) = √Var(Y) is on the scale of Y. A standard error is an estimated sd of an estimator, not of Y. Confusing those two is the next plate.",
+    "Standard deviation sd(Y) = √Var(Y) is on the scale of Y. A standard error is an estimated sd of an estimator, not of Y. Confusing those two is the next topic.",
     "Indicator variables are the bridge to probability: if I_A = 1{A occurs}, then E[I_A] = P(A) and Var(I_A) = P(A)(1 − P(A)). Bernoulli means are probabilities. That is not a pun.",
     "Existence: Cauchy laws have no mean; some heavy-tailed read-count models have infinite variance. Software that always prints a mean is assuming a moment you did not check."
   ],
@@ -46,9 +46,21 @@
   ],
   "visual": {
     "kind": "nested-models",
-    "caption": "The mean is a one-parameter summary of the law of Y. Variance adds a second moment around that mean. Estimators (Ȳ, s²) are different random variables sitting on top of the same law — they are not extra axioms.",
-    "reduced": { "label": "First moment", "params": ["μ = E[Y]"] },
-    "full": { "label": "Second-moment model", "params": ["μ = E[Y]", "σ² = Var(Y)", "Cov if a sum"] },
+    "caption": "The mean is a one-parameter summary of the law of Y. Variance adds a second moment around that mean. Estimators (Ȳ, s²) are different random variables sitting on top of the same law, they are not extra axioms.",
+    "reduced": {
+      "label": "First moment",
+      "params": [
+        "μ = E[Y]"
+      ]
+    },
+    "full": {
+      "label": "Second-moment model",
+      "params": [
+        "μ = E[Y]",
+        "σ² = Var(Y)",
+        "Cov if a sum"
+      ]
+    },
     "statistic": "MSE = bias² + variance",
     "reference": "moments live on the law, not on one cell"
   },
@@ -123,7 +135,12 @@
       "id": "ev-scale",
       "kind": "calculation",
       "prompt": "Var(Y) = 4. What is Var(3Y + 7)?",
-      "choices": ["4", "12", "36", "43"],
+      "choices": [
+        "4",
+        "12",
+        "36",
+        "43"
+      ],
       "answer": "36",
       "why": "Var(cY + d) = c² Var(Y) = 9×4 = 36. Adding 7 does not change variance.",
       "whyWrong": {
@@ -135,7 +152,7 @@
     {
       "id": "ev-figure",
       "kind": "figure",
-      "prompt": "On the nested-moment plate, why is μ drawn as a reduced model inside a second-moment box?",
+      "prompt": "On the nested-moment topic, why is μ drawn as a reduced model inside a second-moment box?",
       "figureHint": "Inner box labelled first moment.",
       "choices": [
         "Because the mean does not exist until you specify a variance",

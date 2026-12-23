@@ -16,9 +16,9 @@ describe("hash routes", () => {
     });
     expect(toHash({ name: "learn", id: "note-9", step: "teach", kind: "file" })).toBe("#/learn/file/note-9/teach");
     expect(parseHash("#/learn")).toEqual({ name: "shelf" });
-    expect(routeDocumentTitle({ name: "home" })).toBe("Home · Simplfy");
+    expect(routeDocumentTitle({ name: "home" })).toBe("Simplfy: statistics and TB biology lessons");
     expect(routeDocumentTitle({ name: "learn", id: "stats-lrt", step: "teach" }, "Likelihood ratio test")).toBe(
-      "Likelihood ratio test · Simplfy",
+      "Likelihood ratio test - Simplfy",
     );
     expect(parseHash("#/learn/stats-lrt/practice")).toEqual({
       name: "learn",
@@ -111,9 +111,9 @@ describe("lessons", () => {
     const lrt = modules.find((module) => module.id === "stats-lrt")!;
     const tnseq = modules.find((module) => module.id === "tb-tnseq-transit")!;
     const clt = modules.find((module) => module.id === "stats-normal-clt")!;
-    expect(lessonFromModule(lrt).overlay.analogy.title).toMatch(/pizza/i);
-    expect(lessonFromModule(tnseq).overlay.analogy.title).toMatch(/broken keys/i);
-    expect(lessonFromModule(clt).overlay.analogy.title).toMatch(/dice/i);
+    expect(lessonFromModule(lrt).overlay.analogy?.title).toMatch(/pizza/i);
+    expect(lessonFromModule(tnseq).overlay.analogy?.title).toMatch(/broken keys/i);
+    expect(lessonFromModule(clt).overlay.analogy?.title).toMatch(/dice/i);
   });
 
   it("derives a lesson spine for every other plate", () => {
@@ -121,12 +121,10 @@ describe("lessons", () => {
     for (const module of modules) {
       const lesson = lessonFromModule(module);
       expect(lesson.overlay.plain.length).toBeGreaterThan(0);
-      expect(lesson.overlay.analogy.title.length).toBeGreaterThan(4);
       expect(lesson.overlay.sayBackPrompt.length).toBeGreaterThan(20);
       expect(lesson.overlay.watchFor.length).toBeGreaterThan(0);
-      if (LESSON_OVERLAYS[module.id]) {
-        expect(lesson.overlay.analogy.body).toBe(LESSON_OVERLAYS[module.id].analogy.body);
-      }
+      // An analogy shows up only where someone wrote one for that topic.
+      expect(lesson.overlay.analogy).toBe(LESSON_OVERLAYS[module.id]?.analogy);
     }
   });
 

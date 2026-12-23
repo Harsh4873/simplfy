@@ -1,6 +1,6 @@
 {
   "id": "stats-independence",
-  "title": "Independence is a factorisation, not a vibe",
+  "title": "Independence is a factorisation",
   "dek": "A and B are independent when P(A ∩ B) = P(A)P(B). Random variables are independent when the joint density factors. Uncorrelated is weaker. A spreadsheet with one row per row is not a licence.",
   "domain": "stats",
   "aliases": [
@@ -17,9 +17,9 @@
     "dependence"
   ],
   "story": [
-    "Independence is a statement about a joint law. Events: P(A ∩ B) = P(A)P(B), equivalently P(A | B) = P(A) when P(B) > 0. Random variables: f_{U,V}(u,v) = f_U(u) f_V(v). The iid working model is this factorisation n times. If you write a product likelihood, you have claimed independence given the parameters — not “we randomised,” not “n is large,” not “the columns look unrelated on a PCA plot.”",
+    "Independence is a statement about a joint law. Events: P(A ∩ B) = P(A)P(B), equivalently P(A | B) = P(A) when P(B) > 0. Random variables: f_{U,V}(u,v) = f_U(u) f_V(v). The iid working model is this factorisation n times. If you write a product likelihood, you have claimed independence given the parameters, not “we randomised,” not “n is large,” not “the columns look unrelated on a PCA plot.”",
     "Uncorrelated means Cov(U,V) = 0. Independent (with finite variances) implies uncorrelated. The converse is false in general: a mean-zero symmetric X and Y = X² can have covariance zero and be deterministically dependent. Joint Normal is the famous exception where uncorrelated does imply independent. Most DST indicators are not jointly Normal.",
-    "TB data fail independence on purpose: household contacts, serial isolates, SNPs in linkage, reads from one library, districts in a survey. The repair is a different joint — mixed models, sandwich, copulas, trees — not a smaller α."
+    "TB data fail independence on purpose: household contacts, serial isolates, SNPs in linkage, reads from one library, districts in a survey. The repair is a different joint, mixed models, sandwich, copulas, trees, not a smaller α."
   ],
   "deepTitle": "Conditional independence is the grown-up version",
   "deep": [
@@ -45,16 +45,38 @@
   ],
   "visual": {
     "kind": "model-plate",
-    "caption": "iid plate: each yᵢ depends on a shared π and not on the other y’s. Drawing a dependence arrow between y’s (household, lab, tree) is a different joint — the product likelihood is then the wrong model, not a robust SE waiting to happen.",
+    "caption": "iid topic: each yᵢ depends on a shared π and not on the other y’s. Drawing a dependence arrow between y’s (household, lab, tree) is a different joint, the product likelihood is then the wrong model, not a robust SE waiting to happen.",
     "plates": [
-      { "id": "n", "label": "i = 1…n  (iid claim)", "x": 28, "y": 18, "w": 50, "h": 64 }
+      {
+        "id": "n",
+        "label": "i = 1…n (iid claim)",
+        "x": 28,
+        "y": 18,
+        "w": 50,
+        "h": 64
+      }
     ],
     "nodes": [
-      { "id": "pi", "label": "π", "x": 12, "y": 48, "shape": "param" },
-      { "id": "y", "label": "yᵢ", "x": 50, "y": 48, "shape": "obs" }
+      {
+        "id": "pi",
+        "label": "π",
+        "x": 12,
+        "y": 48,
+        "shape": "param"
+      },
+      {
+        "id": "y",
+        "label": "yᵢ",
+        "x": 50,
+        "y": 48,
+        "shape": "obs"
+      }
     ],
     "edges": [
-      { "from": "pi", "to": "y" }
+      {
+        "from": "pi",
+        "to": "y"
+      }
     ]
   },
   "sources": [
@@ -121,7 +143,12 @@
       "id": "ind-calc",
       "kind": "calculation",
       "prompt": "P(A)=0.3, P(B)=0.5. If A and B are independent, P(A ∩ B) equals:",
-      "choices": ["0.8", "0.15", "0.2", "0"],
+      "choices": [
+        "0.8",
+        "0.15",
+        "0.2",
+        "0"
+      ],
       "answer": "0.15",
       "why": "Product of the marginals: 0.3×0.5 = 0.15.",
       "whyWrong": {
@@ -133,8 +160,8 @@
     {
       "id": "ind-figure",
       "kind": "figure",
-      "prompt": "On the plate diagram, why is there no arrow between replicated yᵢ nodes (they share only π)?",
-      "figureHint": "One parameter π pointing into yᵢ inside an iid plate.",
+      "prompt": "On the figure diagram, why is there no arrow between replicated yᵢ nodes (they share only π)?",
+      "figureHint": "One parameter π pointing into yᵢ inside an iid topic.",
       "choices": [
         "Because iid means the observations are independent given π, so the joint factors as a product",
         "Because parameters cannot point at data",
@@ -142,10 +169,10 @@
         "Because independence forbids a shared π"
       ],
       "answer": "Because iid means the observations are independent given π, so the joint factors as a product",
-      "why": "Shared parameters are allowed. Dependence among the y’s given π would need extra edges (or a random effect inside the plate).",
+      "why": "Shared parameters are allowed. Dependence among the y’s given π would need extra edges (or a random effect inside the topic).",
       "whyWrong": {
         "Because parameters cannot point at data": "That is exactly a sampling model.",
-        "Because n = 1 always": "The plate is n-fold.",
+        "Because n = 1 always": "The topic is n-fold.",
         "Because independence forbids a shared π": "iid shares the law; it does not share residual noise."
       }
     }

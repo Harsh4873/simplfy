@@ -18,7 +18,7 @@
     "ESX"
   ],
   "story": [
-    "PE and PPE proteins are named for N-terminal Pro-Glu and Pro-Pro-Glu motifs. They occupy a startling fraction of the Mtb coding genome. Subfamilies (PE_PGRS, PPE-MPTR) are GC-rich and full of repeats — exactly the sequence that short-read mappers duplicate, drop, or misalign.",
+    "PE and PPE proteins are named for N-terminal Pro-Glu and Pro-Pro-Glu motifs. They occupy a startling fraction of the Mtb coding genome. Subfamilies (PE_PGRS, PPE-MPTR) are GC-rich and full of repeats, exactly the sequence that short-read mappers duplicate, drop, or misalign.",
     "Several PE/PPE proteins are ESX substrates (ESX-1, ESX-5 especially). They contribute to cell-wall remodelling, macrophage signalling, and antigenic variation. That is biology. It is also why a 20-SNP “cluster” that lives entirely inside PE_PGRS genes is usually a mapping artefact.",
     "gDST catalogues mostly ignore PE/PPE for resistance grading. Phylogeny pipelines mask them. Immunology papers live in them. A lab that uses one BAM for all three tasks without saying so will lie at least once."
   ],
@@ -135,7 +135,7 @@
     {
       "id": "pe-figure",
       "kind": "figure",
-      "prompt": "On the nested-models plate, what does the inner “masked core” box represent?",
+      "prompt": "On the figure, what does the inner “masked core” box represent?",
       "choices": [
         "The WHO mutation catalogue",
         "The restricted SNP set used for relatedness after dropping PE/PPE and repeats",
@@ -145,7 +145,7 @@
       "answer": "The restricted SNP set used for relatedness after dropping PE/PPE and repeats",
       "why": "Nested models here are nested genome uses, not nested DST.",
       "whyWrong": {
-        "The WHO mutation catalogue": "Different plate.",
+        "The WHO mutation catalogue": "Different topic.",
         "Xpert RRDR probes": "Different assay.",
         "A plasmid": "No."
       },

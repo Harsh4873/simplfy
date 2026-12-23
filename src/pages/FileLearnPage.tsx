@@ -22,7 +22,7 @@ function FileStepNav({
       className="step-track"
       data-steps={FILE_LESSON_STEPS.length}
       role="tablist"
-      aria-label="File lesson steps"
+      aria-label="Lesson steps"
       onKeyDown={onTabListKeyDown}
     >
       {FILE_LESSON_STEPS.map((item) => (
@@ -76,8 +76,7 @@ export function FileLearnPage({
     <article className="page learn-page">
       <header className="lesson-head">
         <p className="kicker">
-          <span className="domain library">Local</span>
-          <span className="pill">{className ? `Class file · ${className}` : "Your file"}</span>
+          <span className="pill">{className ? `From ${className}` : "Your file"}</span>
         </p>
         <h1>{lesson.title}</h1>
         <p className="dek">{lesson.dek}</p>
@@ -87,7 +86,6 @@ export function FileLearnPage({
       {step === "teach" ? (
         <div className="lesson-body">
           <section>
-            <p className="kicker">In plain speech</p>
             {lesson.plain.map((para, index) => (
               <p key={textKey(para, index)} className="prose">
                 {para}
@@ -96,7 +94,7 @@ export function FileLearnPage({
           </section>
           {lesson.figure ? <VisualPlate spec={lesson.figure.spec} kicker={lesson.figure.kicker} /> : null}
           <section>
-            <p className="kicker">Watch for</p>
+            <h2>What it covers</h2>
             <ul className="watch-list">
               {lesson.watchFor.map((row, index) => (
                 <li key={textKey(row, index)}>{row}</li>
@@ -104,7 +102,7 @@ export function FileLearnPage({
             </ul>
           </section>
           <button type="button" className="solid" onClick={() => go("example")}>
-            Next: walk this file
+            Go through it section by section
           </button>
         </div>
       ) : null}
@@ -144,12 +142,10 @@ function FileExample({
   const current = lesson.steps[Math.min(index, lesson.steps.length - 1)];
   return (
     <div className="lesson-body">
-      <p className="kicker">Walk the file</p>
       <h2>{lesson.title}</h2>
-      <p className="prose">These steps are the headings in this file — not a catalogue plate.</p>
-      <div className="step-nav">
+            <div className="step-nav">
         <button type="button" className="ghost" onClick={() => setShowAll((value) => !value)}>
-          {showAll ? "Step through" : "Show all sections"}
+          {showAll ? "One at a time" : "Show all sections"}
         </button>
       </div>
       {showAll ? (
@@ -164,7 +160,7 @@ function FileExample({
       ) : current ? (
         <div className="step">
           <p className="kicker">
-            Step {index + 1} / {lesson.steps.length}
+            Section {index + 1} of {lesson.steps.length}
           </p>
           <h3>{current.title}</h3>
           <p>{current.body}</p>
@@ -187,7 +183,7 @@ function FileExample({
       ) : null}
       {showAll || index >= lesson.steps.length - 1 ? <p className="takeaway">{lesson.takeaway}</p> : null}
       <button type="button" className="solid" onClick={onNext}>
-        Your turn — practice
+        Practice
       </button>
     </div>
   );
@@ -215,12 +211,12 @@ function FilePractice({
     return (
       <div className="lesson-body">
         <p className="kicker">Practice</p>
-        <h2>No flip cards yet</h2>
+        <h2>No flashcards yet</h2>
         <p className="lede">
-          Add ## headings or longer paragraphs in this file and we will cut practice from those notes.
+          Add headings or longer paragraphs to this file to get practice questions.
         </p>
         <button type="button" className="solid" onClick={onNext}>
-          Say it back in your own words
+          Explain it in your own words
         </button>
       </div>
     );
@@ -228,14 +224,14 @@ function FilePractice({
   return (
     <div className="lesson-body">
       <p className="kicker">
-        Practice · {index + 1} / {cards.length}
+        Question {index + 1} of {cards.length}
       </p>
       <h2>From this file</h2>
       <p className="prompt">{card.prompt}</p>
-      {flipped ? <p className="prose">{card.answer}</p> : <p className="hint">Say it, then reveal.</p>}
+      {flipped ? <p className="prose">{card.answer}</p> : <p className="hint">Answer it yourself, then check.</p>}
       <div className="step-nav">
         <button type="button" className="ghost" onClick={() => setFlipped((value) => !value)}>
-          {flipped ? "Hide answer" : "Reveal"}
+          {flipped ? "Hide the answer" : "Show the answer"}
         </button>
         <button
           type="button"
@@ -260,11 +256,11 @@ function FilePractice({
           Next card
         </button>
         <button type="button" className="ghost" onClick={onStudy}>
-          Flip the whole deck
+          Study all the flashcards
         </button>
       </div>
       <button type="button" className="solid" onClick={onNext}>
-        Say it back in your own words
+        Explain it in your own words
       </button>
     </div>
   );
@@ -285,8 +281,7 @@ function FileSayBack({
   }, [lesson.title]);
   return (
     <div className="lesson-body">
-      <p className="kicker">Rhetorical check</p>
-      <h2>Now you explain this file</h2>
+      <h2>Explain this file in your own words</h2>
       <p className="prompt">{lesson.sayBackPrompt}</p>
       <label className="scratch">
         Your words
@@ -294,12 +289,12 @@ function FileSayBack({
           rows={7}
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          placeholder="Teach a tired classmate from this file only."
+          placeholder="Write a few sentences."
         />
       </label>
       <div className="step-nav">
         <button type="button" className="ghost" onClick={() => setRevealed(true)} disabled={revealed}>
-          Reveal a model answer
+          Show a sample answer
         </button>
         <button type="button" className="solid" onClick={onSource}>
           Back to the file

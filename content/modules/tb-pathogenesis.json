@@ -11,10 +11,15 @@
     "aerosol",
     "pathogenesis"
   ],
-  "tags": ["immunology", "macrophage", "hypoxia", "transmission"],
+  "tags": [
+    "immunology",
+    "macrophage",
+    "hypoxia",
+    "transmission"
+  ],
   "story": [
     "Infection starts with droplet nuclei small enough to reach the alveolus. Mtb is taken up by alveolar macrophages. It is adapted to live there: ESX-1 (and ESAT-6) help it damage the phagosomal membrane; lipids and LAM modulate recognition; it can replicate in the cytosol-adjacent niche and in necrotic debris.",
-    "The characteristic lesion is the granuloma — macrophages, foamy cells, epithelioid cells, a lymphocytic cuff, often a caseous necrotic core. This is not a museum piece that either contains or fails. Bacilli persist in multiple physiologic states, including a hypoxic, lipid-rich, slowly replicating core that first-line drugs reach poorly.",
+    "The characteristic lesion is the granuloma, macrophages, foamy cells, epithelioid cells, a lymphocytic cuff, often a caseous necrotic core. This is not a museum piece that either contains or fails. Bacilli persist in multiple physiologic states, including a hypoxic, lipid-rich, slowly replicating core that first-line drugs reach poorly.",
     "Most infected people never develop disease (classically ~5–10% lifetime risk, higher with HIV, anti-TNF, silicosis, malnutrition). “Latent TB infection” is an IGRA/TST operational category, not a microbiologic proof of living bacilli in a named lesion."
   ],
   "deepTitle": "What a granuloma implies for drugs and for models",
@@ -23,27 +28,93 @@
     "Cavitation into an airway turns a contained lesion into a transmission engine: high smear grade, high aerosol, high mutation supply. Genomic clustering studies are downstream of this anatomy.",
     "Animal models disagree. Mouse lesions are poorly necrotic unless you pick the right strain; rabbit and nonhuman primate granulomas are closer to human caseation. Do not overfit a mouse CFU curve to a human four-month regimen.",
     "HIV collapses the CD4-dependent architecture of the granuloma. Disseminated and extrapulmonary disease become common; smear can be negative while burden is high. That is a pathogenesis fact with diagnostic consequences.",
-    "LTBI remains an IGRA/TST operational label. DosR physiology, caseum persisters, and a positive infection test are overlapping but not identical objects — treat them on separate plates."
+    "LTBI remains an IGRA/TST operational label. DosR physiology, caseum persisters, and a positive infection test are overlapping but not identical objects, treat them on separate topics."
   ],
   "visual": {
     "kind": "flow-map",
-    "caption": "From aerosol to a necrotic granuloma that may cavity. Latency, in this picture, is persistence inside a structured lesion — not a separate species of bacterium with a different genome.",
+    "caption": "From aerosol to a necrotic granuloma that may cavity. Latency, in this picture, is persistence inside a structured lesion, not a separate species of bacterium with a different genome.",
     "nodes": [
-      { "id": "air", "label": "Droplet nucleus", "x": 8, "y": 50, "tone": "start", "detail": "1–5 µm" },
-      { "id": "alv", "label": "Alveolar Mϕ", "x": 28, "y": 32, "tone": "process", "detail": "phagocytosis" },
-      { "id": "esx", "label": "Phagosome stress / ESX-1", "x": 50, "y": 32, "tone": "process" },
-      { "id": "gran", "label": "Granuloma", "x": 72, "y": 32, "tone": "decision", "detail": "cuff + caseum" },
-      { "id": "lat", "label": "Contained / LTBI label", "x": 88, "y": 18, "tone": "end" },
-      { "id": "cav", "label": "Cavity + aerosol out", "x": 88, "y": 62, "tone": "end" },
-      { "id": "diss", "label": "Dissemination", "x": 50, "y": 78, "tone": "process" }
+      {
+        "id": "air",
+        "label": "Droplet nucleus",
+        "x": 8,
+        "y": 50,
+        "tone": "start",
+        "detail": "1–5 µm"
+      },
+      {
+        "id": "alv",
+        "label": "Alveolar Mϕ",
+        "x": 28,
+        "y": 32,
+        "tone": "process",
+        "detail": "phagocytosis"
+      },
+      {
+        "id": "esx",
+        "label": "Phagosome stress / ESX-1",
+        "x": 50,
+        "y": 32,
+        "tone": "process"
+      },
+      {
+        "id": "gran",
+        "label": "Granuloma",
+        "x": 72,
+        "y": 32,
+        "tone": "decision",
+        "detail": "cuff + caseum"
+      },
+      {
+        "id": "lat",
+        "label": "Contained / LTBI label",
+        "x": 88,
+        "y": 18,
+        "tone": "end"
+      },
+      {
+        "id": "cav",
+        "label": "Cavity + aerosol out",
+        "x": 88,
+        "y": 62,
+        "tone": "end"
+      },
+      {
+        "id": "diss",
+        "label": "Dissemination",
+        "x": 50,
+        "y": 78,
+        "tone": "process"
+      }
     ],
     "edges": [
-      { "from": "air", "to": "alv" },
-      { "from": "alv", "to": "esx" },
-      { "from": "esx", "to": "gran" },
-      { "from": "gran", "to": "lat", "label": "control" },
-      { "from": "gran", "to": "cav", "label": "necrosis to airway" },
-      { "from": "esx", "to": "diss", "label": "early / HIV" }
+      {
+        "from": "air",
+        "to": "alv"
+      },
+      {
+        "from": "alv",
+        "to": "esx"
+      },
+      {
+        "from": "esx",
+        "to": "gran"
+      },
+      {
+        "from": "gran",
+        "to": "lat",
+        "label": "control"
+      },
+      {
+        "from": "gran",
+        "to": "cav",
+        "label": "necrosis to airway"
+      },
+      {
+        "from": "esx",
+        "to": "diss",
+        "label": "early / HIV"
+      }
     ]
   },
   "sources": [
@@ -60,7 +131,15 @@
       "license": "CC BY-SA 4.0"
     }
   ],
-  "related": ["tb-organism", "tb-granuloma", "tb-latency-dosr", "tb-diagnosis", "tb-hiv-synergy", "tb-first-line", "tb-caseum"],
+  "related": [
+    "tb-organism",
+    "tb-granuloma",
+    "tb-latency-dosr",
+    "tb-diagnosis",
+    "tb-hiv-synergy",
+    "tb-first-line",
+    "tb-caseum"
+  ],
   "example": {
     "title": "Why INH-monotherapy LTBI treatment is a different pharmacologic object",
     "setup": "A contacts clinic wants to know why six months of isoniazid can be used for LTBI while active cavitary disease needs a rifamycin-based combination.",
@@ -131,7 +210,7 @@
       "answer": "Necrotic lesion eroding into an airway, enabling transmission",
       "why": "Cavitation is the anatomic event that turns a contained focus into a transmitter. BCG and IGRA are not that arrow.",
       "whyWrong": {
-        "Successful BCG vaccination": "Not on this plate.",
+        "Successful BCG vaccination": "Not on this figure.",
         "IGRA conversion": "An immune assay, not an anatomic branch.",
         "PZA activation by PncA": "A drug-activation fact, not pathogenesis geometry."
       }

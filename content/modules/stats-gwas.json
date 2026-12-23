@@ -19,7 +19,7 @@
   "story": [
     "At one SNP, a typical model is g(E[Y | G, C]) = β₀ + β_G G + Cᵀγ, with G a dosage 0/1/2 and C a handful of principal components or a kinship matrix. That is a GLM you already know. The mountain is m ≈ 10⁵–10⁷ such tests, dependent through LD.",
     "A Manhattan plot is a display of −log10 p against genomic position. It is not a likelihood. Genomic inflation λ_GC is a median-based check of whether the bulk of tests looks like the null χ² they claim. λ > 1 can be structure, polygenicity, or a bad test.",
-    "TB bacterial GWAS is not human GWAS with smaller n. Clonality, recombination deserts, and lineage-tagging SNPs make “independent tests” a fiction. Linear mixed models with a kinship matrix, or phylogeny-aware models, are the structure plates — not a Bonferroni of iid χ²."
+    "TB bacterial GWAS is not human GWAS with smaller n. Clonality, recombination deserts, and lineage-tagging SNPs make “independent tests” a fiction. Linear mixed models with a kinship matrix, or phylogeny-aware models, are the structure topics, not a Bonferroni of iid χ²."
   ],
   "deepTitle": "The per-SNP likelihood, and what the peak is not",
   "deep": [
@@ -115,7 +115,7 @@
       },
       {
         "title": "Adjust",
-        "body": "Put lineage or a kinship random effect in the mean / G. If the peak dies, it was structure. If it lives in gyrA QRDR, you may have a mechanism — still not a functional proof."
+        "body": "Put lineage or a kinship random effect in the mean / G. If the peak dies, it was structure. If it lives in gyrA QRDR, you may have a mechanism, still not a functional proof."
       },
       {
         "title": "Error rate",
@@ -164,7 +164,7 @@
     {
       "id": "gwas-figure",
       "kind": "figure",
-      "prompt": "On the locus track, the functional mark is not at the lead SNP. The plate is teaching:",
+      "prompt": "On the locus track, the functional mark is not at the lead SNP. The topic is teaching:",
       "figureHint": "lead SNP vs functional? inside an LD block.",
       "choices": [
         "Lead p-values identify nucleotides",
@@ -175,7 +175,7 @@
       "answer": "LD can make the smallest-p SNP a neighbour of the functional allele rather than the allele itself",
       "why": "That is why peaks are windows. Fine-mapping is another model.",
       "whyWrong": {
-        "Lead p-values identify nucleotides": "The plate contradicts that.",
+        "Lead p-values identify nucleotides": "The topic contradicts that.",
         "Gene tracks forbid GLMs": "No.",
         "Bonferroni moves the functional mark": "Multiplicity does not move biology."
       }

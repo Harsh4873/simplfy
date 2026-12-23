@@ -1,7 +1,7 @@
 {
   "id": "tb-granuloma",
   "title": "Granuloma architecture",
-  "dek": "Macrophage core, lymphocytic cuff, often caseum. A structured lesion with gradients of oxygen, lipid, and drug — not a solid ball of latency.",
+  "dek": "Macrophage core, lymphocytic cuff, often caseum. A structured lesion with gradients of oxygen, lipid, and drug, not a solid ball of latency.",
   "domain": "tb",
   "aliases": [
     "caseum",
@@ -20,7 +20,7 @@
   "story": [
     "The tuberculous granuloma is a spatially organised lesion: infected and uninfected macrophages (including epithelioid and foamy cells), a cuff of CD4/CD8 T cells and B-cell follicles in some human lesions, fibroblasts, and often a necrotic caseous core. It is a living tissue programme, not a prison that either succeeds or fails in binary.",
     "Caseum is hypoxic, acidic, and full of host lipids. Bacilli there are slowly replicating or non-replicating, with altered drug susceptibility. Pyrazinamide’s clinical sterilizing role and rifamycin persistence both have lesion-pharmacology explanations. Isoniazid looks brilliant on log-phase broth and ordinary in caseum.",
-    "Cavitation is a granuloma that has emptied into an airway. High smear, high mutation supply, high transmission. HIV and anti-TNF dissolve the architecture toward poorly formed, multibacillary, disseminated disease — a pathogenesis fact with a diagnostic smear-negative pattern."
+    "Cavitation is a granuloma that has emptied into an airway. High smear, high mutation supply, high transmission. HIV and anti-TNF dissolve the architecture toward poorly formed, multibacillary, disseminated disease, a pathogenesis fact with a diagnostic smear-negative pattern."
   ],
   "deepTitle": "Models, drugs, and spatial DST",
   "deep": [
@@ -69,7 +69,7 @@
   "sources": [
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },

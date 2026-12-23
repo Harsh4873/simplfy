@@ -24,7 +24,7 @@
   ],
   "deepTitle": "Kanamycin and capreomycin",
   "deep": [
-    "KAN is essentially a worse AMK with more eis problems. CAP needs tlyA methylation. See tb-eis-rrs.",
+    "KAN is essentially a worse AMK with more eis problems. CAP needs tlyA methylation. See rrs, eis, and the injectables.",
     "PubChem CID 37768. ChEMBL177.",
     "Ototoxicity can be delayed and permanent. That sentence retired a drug class.",
     "If you use it, it is a designed salvage regimen, not a nostalgia tour."
@@ -147,7 +147,7 @@
       },
       {
         "title": "Find another salvage axis",
-        "body": "Carbapenem+clavulanate, surgery, trials — not a 16S that is already mutant."
+        "body": "Carbapenem+clavulanate, surgery, trials, not a 16S that is already mutant."
       },
       {
         "title": "Document the no",

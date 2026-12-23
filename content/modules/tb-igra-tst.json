@@ -21,18 +21,18 @@
   "story": [
     "The tuberculin skin test (Mantoux) injects PPD intradermally and reads millimetres of induration at 48–72 h. Cut-points shift with HIV, contacts, and BCG policy. PPD contains antigens shared with BCG and many NTM, so false positives follow vaccination and environmental mycobacteria.",
     "IGRAs (QFT-Plus, T-SPOT.TB) stimulate blood with ESAT-6 and CFP-10 (RD1 peptides BCG lacks). They are in-tube ELISA or ELISPOT IFN-γ readouts. They avoid most BCG false positives. They still fail in anergy, very young infants, and some extrapulmonary/overwhelming disease.",
-    "Mycobacterium tuberculosis antigen-based skin tests (TBST) are the new WHO-permitted skin-test class using Mtb-specific antigens. Same job as IGRA: infer infection after disease is excluded. Serial testing, conversion, and boosting still require a protocol, not vibes."
+    "Mycobacterium tuberculosis antigen-based skin tests (TBST) are the new WHO-permitted skin-test class using Mtb-specific antigens. Same job as IGRA: infer infection after disease is excluded. Serial testing, conversion, and boosting still require a protocol."
   ],
   "deepTitle": "How programmes actually use them",
   "deep": [
-    "WHO 2024 TPT module: test for infection when it changes the TPT decision. In high-transmission HIV clinics, TPT may proceed without a test if disease is ruled out — do not weaponise IGRA stockouts against prevention.",
+    "WHO 2024 TPT module: test for infection when it changes the TPT decision. In high-transmission HIV clinics, TPT may proceed without a test if disease is ruled out, do not weaponise IGRA stockouts against prevention.",
     "QFT-Plus split CD4/CD8 tubes are not a CD4 count and not a disease test.",
     "Two-step TST for baseline in serial-testing adults (HCWs) reduces boosting misread as conversion. IGRAs have their own reproducibility noise around the cut-point; grey-zone policies exist for a reason.",
     "A positive infection test plus a cavity is still a disease work-up, not “LTBI with a funny X-ray.”"
   ],
   "visual": {
     "kind": "small-multiples",
-    "caption": "Schematic specificity against BCG and sensitivity in advanced HIV — teaching bars, not a pooled meta-analysis. Disease diagnosis is a different test class.",
+    "caption": "Schematic specificity against BCG and sensitivity in advanced HIV, teaching bars, not a pooled meta-analysis. Disease diagnosis is a different test class.",
     "panels": [
       {
         "title": "BCG-vaccinated specificity",
@@ -84,7 +84,7 @@
     },
     {
       "title": "CDC Core Curriculum on Tuberculosis",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/hcp/education/core-curriculum-on-tuberculosis.html"
     },
@@ -119,7 +119,7 @@
         "body": "Symptom/CXR screen before you argue about millimetres."
       }
     ],
-    "takeaway": "Skin tests remember BCG; IGRAs remember RD1 — neither remembers a cavity."
+    "takeaway": "Skin tests remember BCG; IGRAs remember RD1, neither remembers a cavity."
   },
   "check": [
     {
@@ -161,14 +161,14 @@
     {
       "id": "it-figure",
       "kind": "figure",
-      "prompt": "On the small-multiples plate, what are the “diagnose disease?” bars teaching?",
+      "prompt": "On the figure, what are the “diagnose disease?” bars teaching?",
       "choices": [
         "That IGRAs are twice as good as NAAT at diagnosing cavities",
-        "That neither TST nor IGRA is a disease diagnostic — both bars sit at the floor",
+        "That neither TST nor IGRA is a disease diagnostic, both bars sit at the floor",
         "That TST is a WRD",
         "That BCG raises IGRA specificity above TST"
       ],
-      "answer": "That neither TST nor IGRA is a disease diagnostic — both bars sit at the floor",
+      "answer": "That neither TST nor IGRA is a disease diagnostic, both bars sit at the floor",
       "why": "Look at panel three.",
       "whyWrong": {
         "That IGRAs are twice as good as NAAT at diagnosing cavities": "Opposite class of test.",

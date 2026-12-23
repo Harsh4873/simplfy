@@ -19,12 +19,12 @@
   "story": [
     "Once isolates are related, the iid product ∏ f(yᵢ | θ) is the wrong joint. A tree T plus a substitution model Q defines a joint law on the alignment by running a Markov chain down branches and mixing at internal nodes. That joint is the phylogenetic likelihood L(T, Q, times | data).",
     "Topology is a discrete parameter (or a posterior on trees). Branch lengths are usually in expected substitutions, not years, until a clock model maps them. Bootstrapping columns of the alignment is a common uncertainty ritual; it answers a different question than resampling independent outbreaks.",
-    "In TB, trees are used as pictures of lineage and as inputs to transmission inference. A pretty tree is not a likelihood. If the substitution model ignores recombination, long branches and mixed ancestry will still be drawn — confidently."
+    "In TB, trees are used as pictures of lineage and as inputs to transmission inference. A pretty tree is not a likelihood. If the substitution model ignores recombination, long branches and mixed ancestry will still be drawn, confidently."
   ],
   "deepTitle": "Pruning, and what the bootstrap is not",
   "deep": [
     "Felsenstein pruning: the likelihood at a parent node is a sum over child states of emission × transition(Q, t). Complexity linear in sites × states × nodes, not exponential in isolates. That is why trees are computable and why misspecified Q still gives you a number.",
-    "Comparing two nested substitution models (HKY vs GTR extra parameters) can be an LRT if the trees and other bits are handled honestly — often they are not, because T is itself estimated. AIC on a fixed tree is a partial comparison. Posterior model probabilities need priors on trees, which are a research field, not a checkbox.",
+    "Comparing two nested substitution models (HKY vs GTR extra parameters) can be an LRT if the trees and other bits are handled honestly, often they are not, because T is itself estimated. AIC on a fixed tree is a partial comparison. Posterior model probabilities need priors on trees, which are a research field, not a checkbox.",
     "Recombination: a single tree is the wrong geometry when different genomic windows have different ancestries. Networks, ancestral recombination graphs, or “don’t pretend this is a tree” are the adult moves in a recombining region.",
     "Independence of sites is another product you may not have (RNA structure, mutational hotspots). Composite likelihoods still produce peaks; SEs need sandwich or block bootstrap."
   ],
@@ -44,7 +44,7 @@
   ],
   "visual": {
     "kind": "hierarchy",
-    "caption": "A tree as nested correlation: a root process splits, each branch runs a substitution Markov chain, tips are the observed genomes. Isolates in a clade are dependent because they share the path to the clade ancestor — the opposite of an iid product.",
+    "caption": "A tree as nested correlation: a root process splits, each branch runs a substitution Markov chain, tips are the observed genomes. Isolates in a clade are dependent because they share the path to the clade ancestor, the opposite of an iid product.",
     "layers": [
       {
         "title": "Root process",
@@ -170,7 +170,7 @@
         "Because bootstrapping deletes internal nodes"
       ],
       "answer": "Because shared internal branches are the dependence the iid product forgot",
-      "why": "The plate is nested correlation, the hierarchical-model cousin with a tree index.",
+      "why": "The topic is nested correlation, the hierarchical-model cousin with a tree index.",
       "whyWrong": {
         "Because clades are observed like fasta files": "Clades are latent (usually).",
         "Because Q lives only at the tips": "Q runs on every branch.",

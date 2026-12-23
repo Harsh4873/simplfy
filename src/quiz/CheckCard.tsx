@@ -20,7 +20,6 @@ export function CheckCard({
 
   return (
     <div className="check-card">
-      <p className="kicker">{item.kind}</p>
       <p className="prompt">{item.prompt}</p>
       {item.figureHint ? <p className="hint">{item.figureHint}</p> : null}
       <div className="choices" role="group" aria-label="Answers">

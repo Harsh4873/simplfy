@@ -19,8 +19,8 @@
   ],
   "story": [
     "Graduate probability is full of inequalities that look like homework until you need a sample-size floor, a multiple-testing union bound, or a reason that E[log L] is not log E[L]. The ones that actually show up in a genomics lab are few, and they are worth keeping sharp.",
-    "Markov: for Y ≥ 0 and t > 0, P(Y ≥ t) ≤ E[Y]/t. Chebyshev is Markov applied to (Y − μ)²: P(|Y − μ| ≥ kσ) ≤ 1/k². These bounds are often loose. Their job is existence and scaling — n in a denominator — not a pretty 95% interval.",
-    "Hoeffding-type bounds control tails of bounded independent sums and underwrite many “n log p” multiple-testing sample-size slogans. Jensen says that for convex φ, φ(E[Y]) ≤ E[φ(Y)]. Log-likelihoods, KL, and log-transforms of CFU all live or die on that convexity."
+    "Markov: for Y ≥ 0 and t > 0, P(Y ≥ t) ≤ E[Y]/t. Chebyshev is Markov applied to (Y − μ)²: P(|Y − μ| ≥ kσ) ≤ 1/k². These bounds are often loose. Their job is existence and scaling, n in a denominator, not a pretty 95% interval.",
+    "Hoeffding-type bounds control tails of bounded independent sums and underwrite many “n log p” multiple-testing sample-size rules. Jensen says that for convex φ, φ(E[Y]) ≤ E[φ(Y)]. Log-likelihoods, KL, and log-transforms of CFU all live or die on that convexity."
   ],
   "deepTitle": "Four bounds, written so you can use them",
   "deep": [
@@ -136,7 +136,7 @@
       },
       {
         "title": "Name the cost",
-        "body": "A true resistance gene with modest n will often fail 0.0025. FDR (next plates) spends the error budget on the expected fraction of false discoveries among rejections, which is a different operating characteristic — not a tighter union bound."
+        "body": "A true resistance gene with modest n will often fail 0.0025. FDR (next topics) spends the error budget on the expected fraction of false discoveries among rejections, which is a different operating characteristic, not a tighter union bound."
       }
     ],
     "takeaway": "Use Markov/Chebyshev/union when you need a guarantee without a shape. Buy a shape (Normal, permutation) when you need power."
@@ -181,7 +181,7 @@
     {
       "id": "ineq-figure",
       "kind": "figure",
-      "prompt": "On the small-multiples plate, why is the Chebyshev bar always taller?",
+      "prompt": "On the figure, why is the Chebyshev bar always taller?",
       "figureHint": "Panels for k = 2, 3, 4 with Cheb vs Normal.",
       "choices": [
         "Because Chebyshev assumes lighter tails than Normal",
@@ -190,7 +190,7 @@
         "Because kσ is defined only for Chebyshev"
       ],
       "answer": "Because Chebyshev is a distribution-free upper bound, while the Normal bar is a specific tail probability",
-      "why": "The plate is a reminder that a bound is not a tail. You may use the bound when you refuse a shape.",
+      "why": "The topic is a reminder that a bound is not a tail. You may use the bound when you refuse a shape.",
       "whyWrong": {
         "Because Chebyshev assumes lighter tails than Normal": "It assumes almost nothing; that is why it is larger.",
         "Because Normal inequalities are illegal": "They are assumptions, not crimes.",

@@ -9,8 +9,8 @@ export type StudyPath = {
 export const STUDY_PATHS: StudyPath[] = [
   {
     id: "stats-basics",
-    title: "Stats from zero",
-    dek: "Probability, expectation, the Normal law, then tests and p-values — Wikipedia-style essentials before likelihood.",
+    title: "Statistics basics",
+    dek: "Probability, expectation, the normal distribution, then tests and p-values.",
     domain: "stats",
     ids: [
       "stats-probability-axioms",
@@ -30,8 +30,8 @@ export const STUDY_PATHS: StudyPath[] = [
   },
   {
     id: "stats-spine",
-    title: "Stats, in order",
-    dek: "From “what is a likelihood” through nested tests, regression, Bayes, and shrinkage.",
+    title: "Statistical models",
+    dek: "Likelihood, nested tests, regression, Bayes, and hierarchical models.",
     domain: "stats",
     ids: [
       "stats-foundations",
@@ -44,15 +44,15 @@ export const STUDY_PATHS: StudyPath[] = [
   },
   {
     id: "tb-spine",
-    title: "TB, in order",
-    dek: "The bug, the lesion, how we see it, rifampin / rpoB, first-line drugs, then WGS as DST.",
+    title: "TB from the start",
+    dek: "The organism, the lesion, diagnosis, rifampin and rpoB, first-line drugs, then sequencing for resistance.",
     domain: "tb",
     ids: ["tb-organism", "tb-granuloma", "tb-diagnosis", "tb-rifampin", "tb-first-line", "tb-wgs-dst"],
   },
   {
     id: "tb-methods",
-    title: "TB methods",
-    dek: "TnSeq / TRANSIT, essentiality, cholesterol as a condition, CRISPRi, pDST vs gDST, lineages.",
+    title: "TB lab and sequencing methods",
+    dek: "TnSeq, essentiality, CRISPRi, resistance testing, and lineages.",
     domain: "tb",
     ids: [
       "tb-tnseq-transit",
@@ -66,8 +66,8 @@ export const STUDY_PATHS: StudyPath[] = [
   },
   {
     id: "tb-host",
-    title: "Host and lesion",
-    dek: "Innate versus adaptive, the PRR cartoon, primary versus post-primary, then the walled city.",
+    title: "Immunity and the lesion",
+    dek: "Innate and adaptive immunity, primary and later disease, then the granuloma.",
     domain: "tb",
     ids: [
       "tb-innate-adaptive",

@@ -19,8 +19,8 @@
     "16S"
   ],
   "story": [
-    "Second-line injectables are no longer preferred WHO therapy, but they remain salvage and they remain in BAMs. 16S rRNA rrs a1401g (E. coli 1408-adjacent numbering fights happen — state Mtb rrs coordinates) confers high-level kanamycin/amikacin resistance and often capreomycin. g1484t is a sibling allele.",
-    "eis promoter mutations (c-14t, g-10a, …) overexpress Eis aminoglycoside acetyltransferase. That is primarily a kanamycin story; amikacin may shift less. L2/Beijing has a higher prior on some eis promoters — lineage as covariate, still grade the allele.",
+    "Second-line injectables are no longer preferred WHO therapy, but they remain salvage and they remain in BAMs. 16S rRNA rrs a1401g (E. coli 1408-adjacent numbering fights happen, state Mtb rrs coordinates) confers high-level kanamycin/amikacin resistance and often capreomycin. g1484t is a sibling allele.",
+    "eis promoter mutations (c-14t, g-10a, …) overexpress Eis aminoglycoside acetyltransferase. That is primarily a kanamycin story; amikacin may shift less. L2/Beijing has a higher prior on some eis promoters, lineage as covariate, still grade the allele.",
     "tlyA loss-of-function blocks 16S/23S methylation needed for capreomycin (and viomycin) binding. Cross-resistance Venn: rrs 1401 hits the broad injectable set; eis is KAN-leaning; tlyA is CAP-leaning. Draw it before recycling an old injectable."
   ],
   "deepTitle": "Streptomycin is a different rpsL/rrs/gid story",
@@ -109,7 +109,7 @@
       },
       {
         "title": "CAP is a different Venn slice",
-        "body": "tlyA WT, rrs WT: CAP might still be on the table genetically — toxicity and WHO rank are separate objections."
+        "body": "tlyA WT, rrs WT: CAP might still be on the table genetically, toxicity and WHO rank are separate objections."
       }
     ],
     "takeaway": "eis ≠ rrs. Name the injectable."
@@ -139,11 +139,11 @@
       "prompt": "You see “rrs A1408G (E. coli)” in a paper and “rrs a1401g (Mtb)” in a catalogue. These are likely:",
       "choices": [
         "Unrelated bases on different planets",
-        "The same canonical 16S injectable allele under two numbering systems — label which",
+        "The same canonical 16S injectable allele under two numbering systems, label which",
         "A pncA codon",
         "Proof of BCG"
       ],
-      "answer": "The same canonical 16S injectable allele under two numbering systems — label which",
+      "answer": "The same canonical 16S injectable allele under two numbering systems, label which",
       "why": "Numbering hygiene, same as rpoB 450/531.",
       "whyWrong": {
         "Unrelated bases on different planets": "Usually the same hit.",

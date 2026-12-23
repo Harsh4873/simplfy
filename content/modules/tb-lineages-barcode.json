@@ -19,7 +19,7 @@
   ],
   "story": [
     "Coll’s SNP barcode (and later expansions) assigns MTBC to numbered lineages. The four lineages that dominate global human tuberculosis caused by M. tuberculosis sensu stricto are L1 (Indo-Oceanic), L2 (East-Asian, including Beijing families), L3 (East-African–Indian), and L4 (Euro-American). L5 and L6 are M. africanum; L7 is associated with Ethiopia; L8/L9 are rare African lineages added as sampling improved. Animal-adapted ecotypes sit off this four-colour map.",
-    "Lineage is a successful human-adapted clade, not a MIC. L2/Beijing is over-represented in many MDR datasets; that is transmission of resistant clones plus possibly mutation supply — tested on its own plate. L4 is globally scattered with named sublineages (Haarlem, LAM/L4.3, T, X). L1 and L3 have their own phylogenetic markers that naive catalogues once graded as resistance.",
+    "Lineage is a successful human-adapted clade, not a MIC. L2/Beijing is over-represented in many MDR datasets; that is transmission of resistant clones plus possibly mutation supply, tested on its own topic. L4 is globally scattered with named sublineages (Haarlem, LAM/L4.3, T, X). L1 and L3 have their own phylogenetic markers that naive catalogues once graded as resistance.",
     "A clinical report should put lineage next to SNP distance and next to known phylogenetic not-associated variants. It should not put lineage in the BDQ column. Sublineage names from old spoligotyping (Beijing, LAM, Haarlem) are coarser than a barcode; map them before comparing papers."
   ],
   "deepTitle": "What the barcode is for",
@@ -33,14 +33,38 @@
     "kind": "constellation",
     "caption": "Four common human Mtb lineages as named stars, plus africanum and rare African leaves that a barcode must still assign. Weight is schematic global burden, not a MIC.",
     "terms": [
-      { "label": "L4 Euro-American", "weight": 5 },
-      { "label": "L2 Beijing / East-Asian", "weight": 5 },
-      { "label": "L1 Indo-Oceanic", "weight": 4 },
-      { "label": "L3 EAI", "weight": 4 },
-      { "label": "L5/L6 africanum", "weight": 3 },
-      { "label": "L7 Ethiopia", "weight": 2 },
-      { "label": "barcode SNPs", "weight": 3 },
-      { "label": "not a drug", "weight": 4 }
+      {
+        "label": "L4 Euro-American",
+        "weight": 5
+      },
+      {
+        "label": "L2 Beijing / East-Asian",
+        "weight": 5
+      },
+      {
+        "label": "L1 Indo-Oceanic",
+        "weight": 4
+      },
+      {
+        "label": "L3 EAI",
+        "weight": 4
+      },
+      {
+        "label": "L5/L6 africanum",
+        "weight": 3
+      },
+      {
+        "label": "L7 Ethiopia",
+        "weight": 2
+      },
+      {
+        "label": "barcode SNPs",
+        "weight": 3
+      },
+      {
+        "label": "not a drug",
+        "weight": 4
+      }
     ]
   },
   "sources": [
@@ -53,7 +77,7 @@
     {
       "title": "WHO TB lineage / surveillance context (open modules)",
       "url": "https://www.who.int/teams/global-tuberculosis-programme",
-      "attribution": "Epidemiologic context only; this plate does not copy WHO tables.",
+      "attribution": "Epidemiologic context only; this topic does not copy WHO tables.",
       "license": "CC BY-NC-SA 3.0 IGO"
     }
   ],
@@ -62,8 +86,7 @@
     "tb-lineage-beijing",
     "tb-h37rv-genome",
     "stats-population-structure",
-    "tb-who-catalogue",
-    "wiki-m-africanum"
+    "tb-who-catalogue"
   ],
   "example": {
     "title": "An L1 phylogenetic SNP in a DST column",
@@ -71,7 +94,7 @@
     "steps": [
       {
         "title": "Lineage first",
-        "body": "Assign the barcode. L1 is a prior for some not-associated embB/pncA-neighbourhood SNPs. The Beijing plate is the L2 analogue of this reflex."
+        "body": "Assign the barcode. L1 is a prior for some not-associated embB/pncA-neighbourhood SNPs. The Beijing topic is the L2 analogue of this reflex."
       },
       {
         "title": "Grade, don’t regex",
@@ -133,7 +156,7 @@
         "L1 means PZA-R always"
       ],
       "answer": "Lineage assignment should not be written as a susceptibility call",
-      "why": "The plate’s hygiene line. L2’s MDR over-representation is epidemiology, not a MIC.",
+      "why": "The topic’s hygiene line. L2’s MDR over-representation is epidemiology, not a MIC.",
       "whyWrong": {
         "L4 is bedaquiline": "L4 is Euro-American.",
         "Barcodes replace rpoB": "They do not.",

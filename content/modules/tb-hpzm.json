@@ -19,8 +19,8 @@
     "DS-TB"
   ],
   "story": [
-    "Study 31/A5349 showed a 4-month daily regimen of isoniazid, rifapentine (1200 mg), moxifloxacin, and pyrazinamide (2HPMZ/2HPM — PZA in the first two months) was non-inferior to 2HRZE/4HR for eligible pulmonary DS-TB. WHO made this a conditional recommendation for people aged ≥12. CDC/ATS/IDSA 2025 endorses the same skeleton as a preferred 4-month US option.",
-    "Eligibility is not a vibe: known or presumed drug-susceptible pulmonary disease, age gate, ability to take a fluoroquinolone and high-dose rifapentine, attention to drug–drug induction (rifapentine is still a CYP3A4 inducer). Extra-pulmonary disease, pregnancy, and many children under 12 are not this trial population.",
+    "Study 31/A5349 showed a 4-month daily regimen of isoniazid, rifapentine (1200 mg), moxifloxacin, and pyrazinamide (2HPMZ/2HPM, PZA in the first two months) was non-inferior to 2HRZE/4HR for eligible pulmonary DS-TB. WHO made this a conditional recommendation for people aged ≥12. CDC/ATS/IDSA 2025 endorses the same skeleton as a preferred 4-month US option.",
+    "Eligibility has clear criteria: known or presumed drug-susceptible pulmonary disease, age gate, ability to take a fluoroquinolone and high-dose rifapentine, attention to drug–drug induction (rifapentine is still a CYP3A4 inducer). Extra-pulmonary disease, pregnancy, and many children under 12 are not this trial population.",
     "Moxifloxacin here is a first-line companion. The same molecule is a Group A DR-TB drug in other sentences. Do not recycle a gyrA mutant into HPMZ because the acronym looks modern."
   ],
   "deepTitle": "What the letters hide",
@@ -78,7 +78,7 @@
     },
     {
       "title": "CDC/IDSA 2025 — 2HPZM/2HPM",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/php/dear-colleague-letters/2025-treatment-guidelines.html"
     },

@@ -30,7 +30,7 @@
   ],
   "visual": {
     "kind": "layered-section",
-    "caption": "From airway to necrotic core: oxygen, replication, and drug effect fall together. Sterilizing drugs are judged at the core, not in log-phase MIC plates.",
+    "caption": "From airway to necrotic core: oxygen, replication, and drug effect fall together. Sterilizing drugs are judged at the core, not in log-phase MIC topics.",
     "layers": [
       {
         "id": "air",

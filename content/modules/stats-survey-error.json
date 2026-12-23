@@ -18,7 +18,7 @@
     "weights"
   ],
   "story": [
-    "A TB prevalence survey is usually stratified, clustered, and weighted. Each person has an inclusion probability π_i. The Horvitz–Thompson total is ∑ y_i / π_i. Software that runs an unweighted iid logit on the same rows estimates a different functional — the superpopulation of listed respondents, not the finite-population mean the protocol wrote.",
+    "A TB prevalence survey is usually stratified, clustered, and weighted. Each person has an inclusion probability π_i. The Horvitz–Thompson total is ∑ y_i / π_i. Software that runs an unweighted iid logit on the same rows estimates a different functional, the superpopulation of listed respondents, not the finite-population mean the protocol wrote.",
     "Clustering (enumeration areas, households) induces positive correlation. Design effect DEFF ≈ 1+(m−1)ρ again. Report SEs that use the clusters as the resampling units (sandwich, bootstrap of PSUs, or a mixed model). n = 50,000 individuals with 400 clusters is not n = 50,000 for a district mean.",
     "Nonresponse is not missing completely at random because households that refuse may differ in disease and in risk. Weights and imputation are models of that missingness. A 70% response rate with silence in the methods is a bias story, not a precision story."
   ],
@@ -26,7 +26,7 @@
   "deep": [
     "Design-based: inference is over the randomisation of the sample from a finite population. Model-based: a superpopulation model for Y, with the design maybe entering via weights or as part of the likelihood (cluster random effects). You can use both; you cannot ignore both.",
     "Weights in a GLM: weighted IRLS estimates a weighted score. That can target a census mean. It is not the same as a mixed model of clustering. People often need both: weights for unequal π_i, clusters for SEs.",
-    "Stratification, if used in selection, should appear in the analysis (strata as fixed effects or as part of the survey design object). Post-stratification after the fact is a calibration model — useful, and another assumption.",
+    "Stratification, if used in selection, should appear in the analysis (strata as fixed effects or as part of the survey design object). Post-stratification after the fact is a calibration model, useful, and another assumption.",
     "Lab surveys of isolates inherit the clinic’s sampling: only diagnosed, only cultured, only sequenced. That is a survey error stack on top of the household survey stack. Transmission-genomics caveats were this problem in a different coat."
   ],
   "formulas": [
@@ -40,12 +40,12 @@
       "id": "deff2",
       "label": "Cluster design effect",
       "expression": "DEFF ≈ 1 + (m − 1) ρ",
-      "note": "Same geometry as the power plate. Here it inflates SEs of a survey mean."
+      "note": "Same geometry as the power topic. Here it inflates SEs of a survey mean."
     }
   ],
   "visual": {
     "kind": "hierarchy",
-    "caption": "A prevalence survey’s error stack: country design, strata, clusters (PSUs), households, persons — then nonresponse sitting as a missingness layer. An iid Bernoulli likelihood lives only at the bottom and pretends the upper layers were a simple random sample.",
+    "caption": "A prevalence survey’s error stack: country design, strata, clusters (PSUs), households, persons, then nonresponse sitting as a missingness layer. An iid Bernoulli likelihood lives only at the bottom and pretends the upper layers were a simple random sample.",
     "layers": [
       {
         "title": "Strata",
@@ -121,7 +121,7 @@
     "steps": [
       {
         "title": "Wrong n",
-        "body": "SEs use n = 50,000. With ρ even 0.02 and m ≈ 125, DEFF is huge. Age may still matter; the stars are theatre."
+        "body": "SEs use n = 50,000. With ρ even 0.02 and m ≈ 125, DEFF is huge. Age may still matter; the stars don’t settle it."
       },
       {
         "title": "Wrong mean",
@@ -183,7 +183,7 @@
         "Because HT sets missing y to 0 without comment"
       ],
       "answer": "Because nonresponse is a missingness mechanism that can bias means, not only a smaller n",
-      "why": "The plate is an error stack. Precision and bias live on different layers.",
+      "why": "The topic is an error stack. Precision and bias live on different layers.",
       "whyWrong": {
         "Because refusing people have π_i = 1 always": "No.",
         "Because clusters forbid nonresponse": "No.",

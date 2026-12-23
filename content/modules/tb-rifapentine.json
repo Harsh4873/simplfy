@@ -18,8 +18,8 @@
     "induction"
   ],
   "story": [
-    "Rifapentine binds the same RpoB target as rifampin. rpoB RRDR (and I491F) resistance is class-level for practical purposes — a S450L strain is not a rifapentine opportunity. Pharmacokinetics are the reason it exists as a separate tablet: longer half-life enables weekly TPT (3HP: 900 mg RPT + 900 mg INH weekly × 12) and daily high-dose DS-TB (Study 31: 1200 mg).",
-    "Induction of CYP3A4/UGT still happens. Dolutegravir, DOACs, calcineurin inhibitors, and hormonal contraception care. Food increases RPT absorption — Study 31 was not a fasting ritual.",
+    "Rifapentine binds the same RpoB target as rifampin. rpoB RRDR (and I491F) resistance is class-level for practical purposes, a S450L strain is not a rifapentine opportunity. Pharmacokinetics are the reason it exists as a separate tablet: longer half-life enables weekly TPT (3HP: 900 mg RPT + 900 mg INH weekly × 12) and daily high-dose DS-TB (Study 31: 1200 mg).",
+    "Induction of CYP3A4/UGT still happens. Dolutegravir, DOACs, calcineurin inhibitors, and hormonal contraception care. Food increases RPT absorption, Study 31 was not a fasting ritual.",
     "Do not substitute RPT 600 mg for RIF 600 mg and call it 2HRZE. Do not use weekly 3HP doses as daily HPMZ. Orange body fluids still happen. Hepatotoxicity still happens."
   ],
   "deepTitle": "Where CDC and WHO agree",
@@ -83,7 +83,7 @@
     },
     {
       "title": "CDC 2025 2HPZM/2HPM and 3HP overlay",
-      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the plate says so.",
+      "attribution": "U.S. public-domain overlay. Where WHO and CDC diverge, the topic says so.",
       "license": "U.S. Government work, public domain",
       "url": "https://www.cdc.gov/tb/php/dear-colleague-letters/2025-treatment-guidelines.html"
     },
@@ -165,7 +165,7 @@
     {
       "id": "rpt-figure",
       "kind": "figure",
-      "prompt": "On the small-multiples plate, which panel is weekly rather than daily?",
+      "prompt": "On the figure, which panel is weekly rather than daily?",
       "choices": [
         "DS 6-mo RIF",
         "HPMZ RPT",

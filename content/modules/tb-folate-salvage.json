@@ -1,7 +1,7 @@
 {
   "id": "tb-folate-salvage",
   "title": "Folate pathway: PAS, dfrA, thyA",
-  "dek": "PAS is old, ugly, and a folate-pathway drug. Resistance genetics (thyA, folC, dfrA, ribD) are real salvage genomics. INH also nicks folate indirectly; do not fuse the plates.",
+  "dek": "PAS is old, ugly, and a folate-pathway drug. Resistance genetics (thyA, folC, dfrA, ribD) are real salvage genomics. INH also nicks folate indirectly; do not fuse the topics.",
   "domain": "tb",
   "aliases": [
     "para-aminosalicylic acid",
@@ -20,14 +20,14 @@
   "story": [
     "Para-aminosalicylic acid is a sulfonamide-adjacent antimetabolite from the pre-rifampin era. It poisons folate/thymidylate metabolism (FolC, dihydrofolate pathways) and is still a Group C salvage drug when Group A/B are exhausted. It is not a BPaLM ingredient and it is not first-line.",
     "Resistance: thyA (thymidylate synthase) loss-of-function, folC missense, dfrA (dihydrofolate reductase) changes, and ribD overexpression stories appear in catalogues with uneven confidence. This is a pncA-like scatter plus metabolic bypass, not an RRDR.",
-    "INH has a side-conversation with folate (NAD adducts, ndh) that is not PAS resistance. Keep the genes on their plates. Do not bulk-copy Mycobrowser folate annotations into a PAS column."
+    "INH has a side-conversation with folate (NAD adducts, ndh) that is not PAS resistance. Keep the genes on their topics. Do not bulk-copy Mycobrowser folate annotations into a PAS column."
   ],
   "deepTitle": "When PAS still appears",
   "deep": [
     "Longer individualised regimens when BDQ/LZD/Pa/FQ are gone. GI intolerance and hypothyroidism (especially with ETH) are the host taxes.",
     "PAS-sodium vs PAS acid formulations change PK; follow the handbook if you actually use it.",
     "dfrA is essential-ish; some “resistance” alleles are MIC nudges. MIC if you have it.",
-    "Sulfonamides/cotrimoxazole are not PAS, though folate is the shared neighbourhood — HIV prophylaxis is not TB salvage."
+    "Sulfonamides/cotrimoxazole are not PAS, though folate is the shared neighbourhood, HIV prophylaxis is not TB salvage."
   ],
   "visual": {
     "kind": "mechanism-map",
@@ -129,7 +129,7 @@
       },
       {
         "title": "You are in true salvage",
-        "body": "Carbapenems+clavulanate, linezolid if any residual, surgery, trials — not another historical oral for theatre."
+        "body": "Carbapenems+clavulanate, linezolid if any residual, surgery, trials, not another historical oral drug that adds nothing."
       },
       {
         "title": "Do not also blame INH genes",

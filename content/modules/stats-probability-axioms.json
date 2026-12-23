@@ -1,7 +1,7 @@
 {
   "id": "stats-probability-axioms",
   "title": "Probability as a finitely additive measure",
-  "dek": "A probability is a number on events that is nonnegative, normalised, and additive on disjoint pieces. Everything later — likelihoods, p-values, posteriors — is a reading of this object, not a replacement for it.",
+  "dek": "A probability is a number on events that is nonnegative, normalised, and additive on disjoint pieces. Everything later, likelihoods, p-values, posteriors, is a reading of this object, not a replacement for it.",
   "domain": "stats",
   "aliases": [
     "Kolmogorov axioms",
@@ -20,21 +20,21 @@
   "story": [
     "Before a sampling model or a posterior, there is a sample space Ω of outcomes you are willing to treat as the universe of the experiment, a collection of events (subsets of Ω) you will assign numbers to, and a function P that sends those events to [0, 1]. Kolmogorov’s three working rules are: P(A) ≥ 0; P(Ω) = 1; and if A and B are disjoint, P(A ∪ B) = P(A) + P(B). Countable additivity is the same sentence with a countable disjoint union.",
     "Those rules are not a theory of belief and they are not a theory of long-run frequency. They are the grammar both cultures speak. A p-value is P(discrepancy as large as observed | H₀). A posterior is P(θ in a set | data). A diagnostic predictive value is P(disease | test+). If two numbers refuse to add on a partition, at least one of them is not a probability in this sense.",
-    "In a TB lab the sample space is a modelling choice: isolates in a survey, reads at a site, households in a cluster. Changing Ω changes every probability downstream. “The probability of rifampin resistance” without saying among whom, in which year, under which sampling rule, is a slogan, not an event."
+    "In a TB lab the sample space is a modelling choice: isolates in a survey, reads at a site, households in a cluster. Changing Ω changes every probability downstream. “The probability of rifampin resistance” without saying among whom, in which year, under which sampling rule, does not describe an event."
   ],
   "deepTitle": "Consequences you actually use",
   "deep": [
-    "Complement: P(Aᶜ) = 1 − P(A). This is why a test with sensitivity 0.90 still has a 10% false-negative rate among the diseased — that 0.10 is P(T− | D+), not a property of the whole waiting room.",
+    "Complement: P(Aᶜ) = 1 − P(A). This is why a test with sensitivity 0.90 still has a 10% false-negative rate among the diseased, that 0.10 is P(T− | D+), not a property of the whole waiting room.",
     "Inclusion–exclusion for two events: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Adding two overlapping prevalences as if they were disjoint is how comorbidity slides exceed 100%.",
     "Monotonicity: A ⊂ B implies P(A) ≤ P(B). A 12-SNP transmission window cannot be more probable than a 5-SNP window on the same data and the same model unless you changed the event.",
-    "Conditional probability is not a fourth axiom. It is a derived construction: P(A | B) := P(A ∩ B)/P(B) when P(B) > 0. Independence is the special case P(A ∩ B) = P(A)P(B). Both live on later plates; they are not extra axioms.",
-    "A density or mass function is a way of specifying P, not a different kind of number. Discrete: P(Y = y) = f(y). Continuous: P(Y ∈ A) = ∫_A f. The axioms constrain the integral or the sum, which is why a “probability” of 1.3 on a pie chart is not a rounding error — it is a broken measure."
+    "Conditional probability is not a fourth axiom. It is a derived construction: P(A | B) := P(A ∩ B)/P(B) when P(B) > 0. Independence is the special case P(A ∩ B) = P(A)P(B). Both live on later topics; they are not extra axioms.",
+    "A density or mass function is a way of specifying P, not a different kind of number. Discrete: P(Y = y) = f(y). Continuous: P(Y ∈ A) = ∫_A f. The axioms constrain the integral or the sum, which is why a “probability” of 1.3 on a pie chart is not a rounding error, it is a broken measure."
   ],
   "formulas": [
     {
       "id": "kolmogorov",
       "label": "Working axioms",
-      "expression": "P(A) ≥ 0,   P(Ω) = 1,   A ∩ B = ∅ ⇒ P(A ∪ B) = P(A) + P(B)",
+      "expression": "P(A) ≥ 0, P(Ω) = 1, A ∩ B = ∅ ⇒ P(A ∪ B) = P(A) + P(B)",
       "note": "Countable additivity replaces the last line with a countable disjoint union."
     },
     {
@@ -48,18 +48,67 @@
     "kind": "flow-map",
     "caption": "From a named sample space to a number on an event. Disjoint pieces add. Overlapping pieces do not. Conditional probability is a later reweighting, not a fourth axiom.",
     "nodes": [
-      { "id": "omega", "label": "Sample space Ω", "x": 8, "y": 48, "tone": "start", "detail": "outcomes" },
-      { "id": "event", "label": "Event A ⊂ Ω", "x": 32, "y": 48, "tone": "process" },
-      { "id": "add", "label": "Disjoint additivity", "x": 56, "y": 28, "tone": "decision", "detail": "P(A∪B)=P(A)+P(B)" },
-      { "id": "overlap", "label": "Overlap: subtract ∩", "x": 56, "y": 70, "tone": "decision" },
-      { "id": "num", "label": "P(A) ∈ [0,1]", "x": 82, "y": 48, "tone": "end" }
+      {
+        "id": "omega",
+        "label": "Sample space Ω",
+        "x": 8,
+        "y": 48,
+        "tone": "start",
+        "detail": "outcomes"
+      },
+      {
+        "id": "event",
+        "label": "Event A ⊂ Ω",
+        "x": 32,
+        "y": 48,
+        "tone": "process"
+      },
+      {
+        "id": "add",
+        "label": "Disjoint additivity",
+        "x": 56,
+        "y": 28,
+        "tone": "decision",
+        "detail": "P(A∪B)=P(A)+P(B)"
+      },
+      {
+        "id": "overlap",
+        "label": "Overlap: subtract ∩",
+        "x": 56,
+        "y": 70,
+        "tone": "decision"
+      },
+      {
+        "id": "num",
+        "label": "P(A) ∈ [0,1]",
+        "x": 82,
+        "y": 48,
+        "tone": "end"
+      }
     ],
     "edges": [
-      { "from": "omega", "to": "event" },
-      { "from": "event", "to": "add", "label": "partition" },
-      { "from": "event", "to": "overlap", "label": "not disjoint" },
-      { "from": "add", "to": "num" },
-      { "from": "overlap", "to": "num" }
+      {
+        "from": "omega",
+        "to": "event"
+      },
+      {
+        "from": "event",
+        "to": "add",
+        "label": "partition"
+      },
+      {
+        "from": "event",
+        "to": "overlap",
+        "label": "not disjoint"
+      },
+      {
+        "from": "add",
+        "to": "num"
+      },
+      {
+        "from": "overlap",
+        "to": "num"
+      }
     ]
   },
   "sources": [
@@ -78,7 +127,7 @@
     {
       "title": "OpenStax Introductory Statistics",
       "url": "https://openstax.org/books/introductory-statistics/pages/3-introduction",
-      "attribution": "CC BY 4.0 open text. Probability rules only. This plate is original teaching notes, not a publisher-branded derivative.",
+      "attribution": "CC BY 4.0 open text. Probability rules only. This topic is original teaching notes, not a publisher-branded derivative.",
       "license": "CC BY 4.0"
     }
   ],
@@ -86,8 +135,7 @@
     "stats-random-variables",
     "stats-conditional-probability",
     "stats-independence",
-    "stats-expectation-variance",
-    "wiki-bayes-theorem"
+    "stats-expectation-variance"
   ],
   "example": {
     "title": "Two overlapping resistance events",
@@ -132,7 +180,12 @@
       "id": "ax-calc",
       "kind": "calculation",
       "prompt": "P(A) = 0.40, P(B) = 0.25, P(A ∩ B) = 0.10. What is P(A ∪ B)?",
-      "choices": ["0.65", "0.55", "0.10", "0.75"],
+      "choices": [
+        "0.65",
+        "0.55",
+        "0.10",
+        "0.75"
+      ],
       "answer": "0.55",
       "why": "0.40 + 0.25 − 0.10 = 0.55. The intersection is removed once.",
       "whyWrong": {
@@ -144,7 +197,7 @@
     {
       "id": "ax-figure",
       "kind": "figure",
-      "prompt": "On the flow plate, why does overlap take a different path from disjoint additivity?",
+      "prompt": "On the figure, why does overlap take a different path from disjoint additivity?",
       "figureHint": "Two decision nodes after Event A.",
       "choices": [
         "Because overlapping events are not allowed in Kolmogorov’s axioms",

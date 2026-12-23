@@ -17,11 +17,11 @@
     "variance"
   ],
   "story": [
-    "Gauss–Markov: if E[ε | X] = 0 and Var(ε | X) = σ² I, then OLS is BLUE — best linear unbiased estimator of any linear functional cᵀβ. “Best” means smallest variance in the class of estimators that are linear in Y and unbiased.",
+    "Gauss–Markov: if E[ε | X] = 0 and Var(ε | X) = σ² I, then OLS is BLUE, best linear unbiased estimator of any linear functional cᵀβ. “Best” means smallest variance in the class of estimators that are linear in Y and unbiased.",
     "The theorem does not say OLS is maximum likelihood (that needs Gaussianity). It does not say OLS is best among nonlinear estimators (James–Stein, ridge, lasso live outside the class). It does not say the coefficient is causal (that is E[ε | X] as a structural residual, a different fight).",
-    "When Var(ε | X) is not spherical — heteroskedasticity, clustering — OLS can remain unbiased for the linear projection and stop being BLUE. GLS, mixed models, or sandwich SEs are the three usual responses, and they are not interchangeable."
+    "When Var(ε | X) is not spherical, heteroskedasticity, clustering, OLS can remain unbiased for the linear projection and stop being BLUE. GLS, mixed models, or sandwich SEs are the three usual responses, and they are not interchangeable."
   ],
-  "deepTitle": "The assumption list, without folklore",
+  "deepTitle": "The assumptions, one by one",
   "deep": [
     "Linearity here means E[Y | X] = Xβ, or at least that you are targeting the population linear projection. Unbiasedness of β̂ needs E[Xᵀε] = 0, which follows from E[ε | X] = 0.",
     "No multicollinearity in the theorem’s unique-BLUE form: X full column rank. Near-collinearity does not break unbiasedness; it inflates Var(β̂) = σ² (XᵀX)⁻¹.",
@@ -121,7 +121,7 @@
       },
       {
         "title": "What not to claim",
-        "body": "BLUE is not a causal badge. Even with spherical errors, dose was not randomised in this notebook."
+        "body": "BLUE says nothing about causation. Even with spherical errors, dose was not randomised in this notebook."
       }
     ],
     "takeaway": "Name the class: projection, BLUE, MLE, or causal. Gauss–Markov is only the second."
@@ -166,7 +166,7 @@
     {
       "id": "gm-figure",
       "kind": "figure",
-      "prompt": "On the hierarchy plate, causal β sits on the bottom layer because:",
+      "prompt": "On the figure, causal β sits on the bottom layer because:",
       "figureHint": "Four layers from projection to structural residual.",
       "choices": [
         "Causality is implied by BLUE",
@@ -175,7 +175,7 @@
         "Projection matrices are directed acyclic graphs"
       ],
       "answer": "A structural E[ε|X]=0 is an extra scientific claim, not granted by the Gauss–Markov algebra",
-      "why": "The plate separates geometry, BLUE, Gaussian MLE, and causal interpretation.",
+      "why": "The topic separates geometry, BLUE, Gaussian MLE, and causal interpretation.",
       "whyWrong": {
         "Causality is implied by BLUE": "It is not.",
         "t-tests require DAGs": "t-tests require Gaussianity or large n, not DAGs.",

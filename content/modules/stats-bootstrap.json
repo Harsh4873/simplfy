@@ -1,7 +1,7 @@
 {
   "id": "stats-bootstrap",
   "title": "Bootstrap",
-  "dek": "Replace the unknown sampling distribution of T(Y) with the distribution of T(Y*) under resampling from a fitted world — empirical or parametric.",
+  "dek": "Replace the unknown sampling distribution of T(Y) with the distribution of T(Y*) under resampling from a fitted world, empirical or parametric.",
   "domain": "stats",
   "aliases": [
     "bootstrap",
@@ -25,14 +25,14 @@
   "deep": [
     "IID rows: resample isolates. Clustered surveys: resample districts, keeping isolates inside a district together. Phylogenies: a naive site bootstrap is a different scientific claim (uncertainty in the alignment given a tree model) than resampling independent lineages.",
     "Failure modes: n too small, T not Hadamard-differentiable (sample quantiles at 0, MLE on a boundary, max statistic), and dependence you did not resample. If 30% of bootstrap MLEs hit π* = 0, the percentile interval is a portrait of the boundary, not a 95% coverage machine.",
-    "Parametric bootstrap of an LRT: simulate from the fitted null, recompute Λ*, and use the simulated tail instead of χ². This is often the right reference when regularity is doubtful and n is modest — more honest than a starred p from software defaults.",
+    "Parametric bootstrap of an LRT: simulate from the fitted null, recompute Λ*, and use the simulated tail instead of χ². This is often the right reference when regularity is doubtful and n is modest, more honest than a starred p from software defaults.",
     "Bayesian posterior sampling is not a bootstrap. You can compare a posterior interval to a bootstrap interval as a robustness check; you may not caption a bootstrap histogram as p(θ | y)."
   ],
   "formulas": [
     {
       "id": "plugin",
       "label": "Bootstrap plug-in",
-      "expression": "L(F̂)  ≈  law of T(Y*) − T(Y)  as a stand-in for  law of T(Y) − θ",
+      "expression": "L(F̂)  ≈  law of T(Y*) − T(Y) as a stand-in for law of T(Y) − θ",
       "note": "Y* ~ F̂. Choose F̂ empirical or parametric."
     },
     {
@@ -139,7 +139,7 @@
     "steps": [
       {
         "title": "Wrong resample",
-        "body": "Drawing isolates with replacement ignores the district cluster. The bootstrap SE will be too small if within-district correlation is positive — the usual TB-survey fact."
+        "body": "Drawing isolates with replacement ignores the district cluster. The bootstrap SE will be too small if within-district correlation is positive, the usual TB-survey fact."
       },
       {
         "title": "Right resample",
@@ -193,7 +193,7 @@
     {
       "id": "boot-figure",
       "kind": "figure",
-      "prompt": "On the bootstrap flow plate, the loop labelled “B times” is there because:",
+      "prompt": "On the bootstrap figure, the loop labelled “B times” is there because:",
       "figureHint": "Arrow from draw y* back toward F̂.",
       "choices": [
         "One resample already is the sampling distribution",

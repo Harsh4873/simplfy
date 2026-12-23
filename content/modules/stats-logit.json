@@ -17,15 +17,15 @@
     "binary"
   ],
   "story": [
-    "Write Yᵢ ~ Bernoulli(πᵢ), logit πᵢ = xᵢᵀβ. The likelihood is the product π^y (1−π)^{1−y}. That is the whole model. Everything else — odds ratios, ROC plots, p-values — is a reading of this likelihood or a different target grafted onto it.",
+    "Write Yᵢ ~ Bernoulli(πᵢ), logit πᵢ = xᵢᵀβ. The likelihood is the product π^y (1−π)^{1−y}. That is the whole model. Everything else, odds ratios, ROC plots, p-values, is a reading of this likelihood or a different target grafted onto it.",
     "exp(β_k) multiplies the odds π/(1−π), not the risk π, unless π is small enough that odds ≈ risk. In pulmonary TB, smear-positivity is not rare; do not caption an odds ratio as a risk ratio.",
     "Complete separation (a covariate perfectly predicts y) drives |β̂| → ∞ and IRLS weights to 0. That is an infinite MLE, not a huge effect you should publish as 400.0. Penalisation or a prior is the statistical response; “drop the covariate” is a scientific decision."
   ],
   "deepTitle": "Likelihood, OR vs RR, and sparse events",
   "deep": [
-    "Log-likelihood: ℓ(β) = ∑ᵢ { yᵢ ηᵢ − log(1+e^{ηᵢ}) } with η = xᵀβ (no extra φ). Score: Xᵀ(y − π) = 0. At the MLE, predicted frequencies match observed totals in the column space of X — the exponential-family mean match.",
+    "Log-likelihood: ℓ(β) = ∑ᵢ { yᵢ ηᵢ − log(1+e^{ηᵢ}) } with η = xᵀβ (no extra φ). Score: Xᵀ(y − π) = 0. At the MLE, predicted frequencies match observed totals in the column space of X, the exponential-family mean match.",
     "Risk ratio from a logit model is a function of x, not a single exp(β). If you want a risk ratio or risk difference as the scientific parameter, fit a log or identity binomial (checking that μ stays in range) or report derived predictions.",
-    "Rare events: Firth penalty, exact methods, or a weakly informative prior on β. Wald intervals on huge β̂ are theatre. Profile or posterior intervals keep the shape of ℓ.",
+    "Rare events: Firth penalty, exact methods, or a weakly informative prior on β. Wald intervals on a huge β̂ are unreliable. Profile or posterior intervals keep the shape of ℓ.",
     "Clustered binary data: the Bernoulli product is wrong. Use a mixed logit, GEE with sandwich, or a survey design. An LRT that ignores clustering is anti-conservative."
   ],
   "formulas": [
@@ -120,11 +120,11 @@
       "prompt": "An odds ratio from a logit GLM equals a risk ratio when:",
       "choices": [
         "Always, by invariance",
-        "Approximately when the outcome is rare, or exactly only in special designs/limits — not in general at moderate π",
+        "Approximately when the outcome is rare, or exactly only in special designs/limits, not in general at moderate π",
         "Never",
         "When n>30"
       ],
-      "answer": "Approximately when the outcome is rare, or exactly only in special designs/limits — not in general at moderate π",
+      "answer": "Approximately when the outcome is rare, or exactly only in special designs/limits, not in general at moderate π",
       "why": "Odds = π/(1−π). If π is small, 1−π ≈ 1 and OR ≈ RR. Smear-positivity is often not rare.",
       "whyWrong": {
         "Always, by invariance": "Invariance maps MLEs, it does not make OR = RR.",
@@ -153,7 +153,7 @@
     {
       "id": "logit-figure",
       "kind": "figure",
-      "prompt": "On the density plate the three curves sit at different means but stay as proper densities. The logistic lesson is:",
+      "prompt": "On the figure the three curves sit at different means but stay as proper densities. The logistic lesson is:",
       "figureHint": "Three profiles labelled with different π.",
       "choices": [
         "The linear predictor can shift π without leaving (0,1), unlike an unconstrained identity mean",

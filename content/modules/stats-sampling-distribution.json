@@ -1,7 +1,7 @@
 {
   "id": "stats-sampling-distribution",
   "title": "Sampling distributions of estimators",
-  "dek": "An estimator is a function of the data. Its sampling distribution is the law of that function under repeated draws from the model — not the histogram of yesterday’s point estimates.",
+  "dek": "An estimator is a function of the data. Its sampling distribution is the law of that function under repeated draws from the model, not the histogram of yesterday’s point estimates.",
   "domain": "stats",
   "aliases": [
     "sampling distribution",
@@ -18,14 +18,14 @@
   ],
   "story": [
     "θ̂ = T(Y₁,…,Yₙ) is a random variable because the data are. A sampling distribution is the law of T under the model you claimed. A standard error is an estimated standard deviation of that law. A confidence interval is a set-valued function of the data with a coverage claim under that same law.",
-    "You do not get to see the sampling distribution from one experiment. You approximate it with asymptotics (Normal, χ²), with a bootstrap, or with simulation from a fitted model. Mixing those three without naming which one you used is how methods sections become folklore.",
+    "You do not get to see the sampling distribution from one experiment. You approximate it with asymptotics (Normal, χ²), with a bootstrap, or with simulation from a fitted model. Mixing those three without naming which one you used makes a methods section impossible to check.",
     "Bias, variance, and MSE are properties of the sampling distribution. “This estimate is biased” said about a single number is a category error unless you mean “this procedure is biased.” In a TB survey with n = 12 districts, the procedure’s bias can dwarf the pretty SE printed by software."
   ],
   "deepTitle": "SE, coverage, and simulation",
   "deep": [
     "If θ̂ is approximately N(θ, v/n), then se = √v̂/n is a plug-in. Coverage of θ̂ ± 1.96 se is a statement about the procedure, P(interval covers θ) → 1−α, not about the posterior probability that θ sits in today’s interval.",
     "Monte Carlo check: draw Y^(b) from f(·|θ₀), compute T^(b), look at the histogram. If your analytic SE does not match sd(T^(b)), believe the simulation for that finite n and go find the regularity you broke (boundary, sparse events, dependence).",
-    "The bootstrap (next plate) resamples the empirical distribution instead of the parametric f. Parametric bootstrap resamples f(·|θ̂). They answer related but not identical questions, especially under model misspecification.",
+    "The bootstrap (next topic) resamples the empirical distribution instead of the parametric f. Parametric bootstrap resamples f(·|θ̂). They answer related but not identical questions, especially under model misspecification.",
     "In WGS–DST, the sampling unit is usually the isolate, not the SNP. A sampling distribution that pretends 400,000 sites are iid observations of one scientific parameter is a fiction; the relevant n is closer to the number of independent lineages."
   ],
   "formulas": [
@@ -83,7 +83,7 @@
     {
       "title": "Introduction to Modern Statistics, 2nd edition",
       "url": "https://openintro-ims.netlify.app/",
-      "attribution": "CC BY-SA 3.0 open text (Diez, Çetinkaya-Rundel, Barr). Probability and sampling facts only. This plate is original Simplfy teaching notes and is not a publisher-branded derivative.",
+      "attribution": "CC BY-SA 3.0 open text (Diez, Çetinkaya-Rundel, Barr). Probability and sampling facts only. This topic is original Simplfy teaching notes and is not a publisher-branded derivative.",
       "license": "CC BY-SA 3.0"
     },
     {
@@ -115,7 +115,7 @@
       },
       {
         "title": "Monte Carlo check",
-        "body": "Simulate Binomial(25, 0.2) a few thousand times. If the histogram’s SD is ~0.08, the formula matched the model. If isolates are household-clustered, the simulated SD from a hierarchical draw will exceed 0.08 — that is the missing covariance."
+        "body": "Simulate Binomial(25, 0.2) a few thousand times. If the histogram’s SD is ~0.08, the formula matched the model. If isolates are household-clustered, the simulated SD from a hierarchical draw will exceed 0.08, that is the missing covariance."
       }
     ],
     "takeaway": "Name the law of the estimator. The printed SE is only as honest as that law."
@@ -160,16 +160,16 @@
     {
       "id": "samp-figure",
       "kind": "figure",
-      "prompt": "On the sampling-distribution plate, the x-axis is the estimator. What would be a misreading?",
+      "prompt": "On the sampling-distribution topic, the x-axis is the estimator. What would be a misreading?",
       "figureHint": "Three curves labelled as laws of θ̂.",
       "choices": [
         "Treating those curves as the sampling model of a single observation Yᵢ",
         "Noticing that bigger n tightens the law of θ̂",
         "Noticing small-n skew",
-        "Using the plate to remember that θ̂ is random"
+        "Using the topic to remember that θ̂ is random"
       ],
       "answer": "Treating those curves as the sampling model of a single observation Yᵢ",
-      "why": "The plate is about T(Y), not about Yᵢ. Conflating them is the classic “histogram of the data versus histogram of the estimator” error.",
+      "why": "The topic is about T(Y), not about Yᵢ. Conflating them is the classic “histogram of the data versus histogram of the estimator” error.",
       "whyWrong": {
         "Noticing that bigger n tightens the law of θ̂": "That is the point of the third curve.",
         "Noticing small-n skew": "That is the second curve.",

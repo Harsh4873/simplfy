@@ -25,28 +25,48 @@
     "Version the mask in the methods the way you version the WHO catalogue. Changing PE_PGRS handling moves outbreak membership.",
     "Long reads recover some PE structure. Do not mix an Illumina-masked distance with an unmasked Nanopore PE distance in one table.",
     "Coverage holes in GC-rich genes can look like SNPs if the caller is naive. Depth filters belong with the mask.",
-    "Essentiality and CRISPRi lists are not a mask. They are priors for interpreting LOF, a different plate."
+    "Essentiality and CRISPRi lists are not a mask. They are priors for interpreting LOF, a different topic."
   ],
   "visual": {
     "kind": "gene-track",
-    "caption": "Schematic genome window: a unique core CDS kept for distance, a PE_PGRS block dropped, an rpoB RRDR that you may keep for DST and drop for clustering. The mask is a set of intervals, not a vibe.",
+    "caption": "Schematic genome window: a unique core CDS kept for distance, a PE_PGRS block dropped, an rpoB RRDR that you may keep for DST and drop for clustering. The mask is a set of intervals.",
     "gene": "schematic H37Rv window",
     "start": 0,
     "end": 12000,
     "unit": "bp",
     "regions": [
-      { "start": 500, "end": 2800, "label": "core CDS (kept)" },
-      { "start": 4000, "end": 7800, "label": "PE_PGRS (masked)" }
+      {
+        "start": 500,
+        "end": 2800,
+        "label": "core CDS (kept)"
+      },
+      {
+        "start": 4000,
+        "end": 7800,
+        "label": "PE_PGRS (masked)"
+      }
     ],
     "marks": [
-      { "pos": 1600, "label": "SNP kept", "note": "distance" },
-      { "pos": 5900, "label": "masked SNP", "note": "not a cluster count" },
-      { "pos": 10200, "label": "rpoB", "note": "DST vs mask choice" }
+      {
+        "pos": 1600,
+        "label": "SNP kept",
+        "note": "distance"
+      },
+      {
+        "pos": 5900,
+        "label": "masked SNP",
+        "note": "not a cluster count"
+      },
+      {
+        "pos": 10200,
+        "label": "rpoB",
+        "note": "DST vs mask choice"
+      }
     ]
   },
   "sources": [
     {
-      "title": "PE/PPE families as mapping problems (Simplfy PE plate + Wikipedia overlay)",
+      "title": "PE/PPE families as mapping problems",
       "url": "https://en.wikipedia.org/wiki/PE/PPE_family",
       "attribution": "Family naming under CC BY-SA where available. Mask teaching is original.",
       "license": "CC BY-SA 4.0"
@@ -97,7 +117,7 @@
         "They contain RRDR"
       ],
       "answer": "They are GC-rich and repeat-rich, so short-read SNPs there are often mapping artefacts rather than phylogeny",
-      "why": "That is the mapping story on the PE plate. Immunology still lives in those genes; clustering does not.",
+      "why": "That is the mapping story on the PE topic. Immunology still lives in those genes; clustering does not.",
       "whyWrong": {
         "They are the only resistance genes": "They are mostly not DST loci.",
         "WHO requires PE SNPs for BDQ": "False.",
