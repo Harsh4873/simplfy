@@ -26,6 +26,9 @@ export function readStoredTheme(): Theme {
 export function paintTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", theme === "light" ? "#ffffff" : "#1b1d21");
 }
 
 export function applyTheme(theme: Theme) {

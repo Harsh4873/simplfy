@@ -210,25 +210,10 @@ a:hover {
 }
 
 .mast-mark {
-  width: 28px;
-  height: 28px;
+  display: block;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
-}
-
-.mark-bg {
-  fill: var(--fg);
-}
-
-.mark-paper {
-  fill: var(--bg);
-}
-
-.mark-ink {
-  stroke: var(--fg);
-}
-
-.mark-accent {
-  stroke: var(--accent);
 }
 
 .wordmark {

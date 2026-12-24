@@ -154,17 +154,7 @@ export function TopBar({
         Skip to content
       </a>
       <button type="button" className="brand" onClick={() => navigate({ name: "home" })}>
-        <svg className="mast-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" fill="currentColor" className="mark-bg" />
-          <rect x="12" y="14" width="40" height="36" className="mark-paper" />
-          <path
-            d="M18 20h8M18 20v8M46 20h-8M46 20v8M18 44h8M18 44v-8M46 44h-8M46 44v-8"
-            fill="none"
-            className="mark-ink"
-            strokeWidth="1.4"
-          />
-          <path d="M20 40h24" fill="none" className="mark-accent" strokeWidth="1.6" />
-        </svg>
+        <img className="mast-mark" src={`${import.meta.env.BASE_URL}favicon.png`} alt="" width="32" height="32" />
         <span>
           <span className="wordmark">Simplfy</span>
         </span>
