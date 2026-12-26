@@ -3,7 +3,7 @@ rules_version = '2';
 // Complete Firestore ruleset for every private harsh.bet app in the shared
 // `pickledgerpro` Firebase project. Deploying one rules file replaces the
 // project rules, so this file must stay identical in Gym, Daymark, Slate,
-// Fare, Notes, Research, Degree, Radar, Goals, Recipes, and Simplfy. The retired Studies
+// Fare, Notes, Research, Degree, Radar, Goals, Recipes, Simplfy, Ledger, Stage, and Convert. The retired Studies
 // namespace remains here for recovery. Approved verified Google
 // identities resolve through a private membership document to one shared
 // owner vault. Legacy UID roots remain readable recovery archives; migration
@@ -1189,6 +1189,84 @@ service cloud.firestore {
       allow create: if canWritePrivateData(userId) && isValidCarsHistory();
       allow update: if canWritePrivateData(userId)
         && isValidCarsHistory()
+        && request.resource.data.updatedAtMs >= resource.data.updatedAtMs;
+      allow delete: if false;
+    }
+
+
+    // Shared owner-vault record envelope for Ledger, Stage, and Convert.
+    function isValidVaultRecordEnvelope(recordId) {
+      return request.resource.data.keys().hasAll([
+          'schemaVersion', 'id', 'updatedAtMs', 'clientId', 'deleted'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'schemaVersion', 'id', 'updatedAtMs', 'clientId', 'deleted', 'data'
+        ])
+        && request.resource.data.schemaVersion == 1
+        && request.resource.data.id == recordId
+        && request.resource.data.id is string
+        && request.resource.data.id.size() > 0
+        && request.resource.data.id.size() <= 200
+        && request.resource.data.updatedAtMs is int
+        && request.resource.data.updatedAtMs >= 0
+        && request.resource.data.clientId is string
+        && request.resource.data.clientId.size() >= 8
+        && request.resource.data.clientId.size() <= 128
+        && request.resource.data.clientId.matches('^[A-Za-z0-9_-]+$')
+        && request.resource.data.deleted is bool
+        && (
+          (request.resource.data.deleted == true && !('data' in request.resource.data))
+          || (request.resource.data.deleted == false && request.resource.data.data is map)
+        );
+    }
+
+    // Ledger (personal cashflow, folders, grocery price book) -------
+    function isValidLedgerStore(store) {
+      return store in ['transactions', 'folders', 'priceBook', 'recurring', 'incomeStreams', 'splits', 'meta'];
+    }
+
+    match /ledger_users/{userId}/{store}/{recordId} {
+      allow read: if canReadPrivateData(userId) && isValidLedgerStore(store);
+      allow create: if canWritePrivateData(userId)
+        && isValidLedgerStore(store)
+        && isValidVaultRecordEnvelope(recordId);
+      allow update: if canWritePrivateData(userId)
+        && isValidLedgerStore(store)
+        && isValidVaultRecordEnvelope(recordId)
+        && request.resource.data.updatedAtMs >= resource.data.updatedAtMs;
+      allow delete: if false;
+    }
+
+    // Stage (camera teleprompter, scripts, rehearsal sessions) -----
+    function isValidStageStore(store) {
+      return store in ['scripts', 'sessions', 'meta'];
+    }
+
+    match /stage_users/{userId}/{store}/{recordId} {
+      allow read: if canReadPrivateData(userId) && isValidStageStore(store);
+      allow create: if canWritePrivateData(userId)
+        && isValidStageStore(store)
+        && isValidVaultRecordEnvelope(recordId);
+      allow update: if canWritePrivateData(userId)
+        && isValidStageStore(store)
+        && isValidVaultRecordEnvelope(recordId)
+        && request.resource.data.updatedAtMs >= resource.data.updatedAtMs;
+      allow delete: if false;
+    }
+
+    // Convert (saved parsing presets; files stay strictly local) ---
+    function isValidConvertStore(store) {
+      return store in ['presets', 'meta'];
+    }
+
+    match /convert_users/{userId}/{store}/{recordId} {
+      allow read: if canReadPrivateData(userId) && isValidConvertStore(store);
+      allow create: if canWritePrivateData(userId)
+        && isValidConvertStore(store)
+        && isValidVaultRecordEnvelope(recordId);
+      allow update: if canWritePrivateData(userId)
+        && isValidConvertStore(store)
+        && isValidVaultRecordEnvelope(recordId)
         && request.resource.data.updatedAtMs >= resource.data.updatedAtMs;
       allow delete: if false;
     }
