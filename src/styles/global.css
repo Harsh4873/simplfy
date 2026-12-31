@@ -450,7 +450,7 @@ kbd {
 }
 
 .page {
-  max-width: 980px;
+  max-width: 1200px;
   margin: 0 auto;
   min-width: 0;
 }
@@ -854,7 +854,7 @@ kbd {
 }
 
 .source-tabs-wrap {
-  max-width: 980px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 4px 0 0;
 }
@@ -1093,9 +1093,9 @@ kbd {
 }
 
 .notes-page {
-  max-width: 980px;
+  max-width: 1200px;
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: 300px minmax(0, 1fr);
   gap: 28px;
   align-items: start;
 }
